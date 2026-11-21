@@ -4529,9 +4529,7 @@ export function startPlaceholderScene(
   /** Take the basketball from the cart (the one ball everyone shares comes to your hands) */
   function grabBallFromCart(): boolean {
     if (bballHeld) return false;
-    if (mp && !ballSync.basket.own && ballSync.basket.held) return false; // someone is playing with it right now
-    claimBall("basket");
-    bballHeld = true;
+    bballHeld = true; // everyone gets their own basketball from the cart
     bballShootAnimTimer = 0;
     bballPos.set(player.position.x, player.position.y + 1.0, player.position.z);
     bballVel.set(0, 0, 0);
@@ -5370,6 +5368,8 @@ export function startPlaceholderScene(
       const pz = alongZ ? along : outerMax ? deck.maxZ - 0.2 : deck.minZ + 0.2;
       // Skip posts that would land inside the other joined deck.
       if (decks.some((d) => d !== deck && px >= d.minX && px <= d.maxX && pz >= d.minZ && pz <= d.maxZ)) continue;
+      // no post in front of the Learning Center door (x = -4): the walkway spans that gap on its own
+      if (!alongZ && Math.abs(px - -2.7) < 0.6 && Math.abs(pz - 0.8) < 0.4) continue;
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, floor2 - DECK_THICKNESS, 0.3), railingMaterial);
       post.position.set(px, (floor2 - DECK_THICKNESS) / 2, pz);
       post.castShadow = true;
@@ -8832,7 +8832,8 @@ export function startPlaceholderScene(
           if (inst.campusDoor.floor === pFloor) {
             const d = Math.hypot(player.position.x - inst.campusDoor.x, player.position.z - inst.campusDoor.z);
             if (d <= 2.4) {
-              if (DOOR_TALK[cId]) showDialog(DOOR_TALK[cId].speaker, DOOR_TALK[cId].tree); // a closed room whose teacher greets you at the door
+              if (cId === "eld") openEldDoor(); // the ELD room isn't entered: its door is where you turn in your work
+              else if (DOOR_TALK[cId]) showDialog(DOOR_TALK[cId].speaker, DOOR_TALK[cId].tree); // a closed room whose teacher greets you at the door
               else if (roomById(cId)?.type === "stamp" || ENTERABLE_ROOMS.has(cId)) enterClassroom(cId); // the Learning Center stays closed (the hint says so)
               return;
             }
@@ -8865,7 +8866,7 @@ export function startPlaceholderScene(
       let nearestChair: ChairSlot | null = null;
       let minChairDist = 1.8;
       for (const c of chairSlots) {
-        if (c.bench && (player.position.y > 1.5 || presence?.seatTaken(c.chairX - Math.sin(c.facingAngle) * 0.08, c.chairZ - Math.cos(c.facingAngle) * 0.08))) continue; // not from the walkway above, not an occupied seat
+        if ((c.bench && player.position.y > 1.5) || presence?.seatTaken(seatedPosX(c), seatedPosZ(c))) continue; // not a bench from the walkway above; never a seat someone is sitting in
         const d = Math.hypot(player.position.x - c.chairX, player.position.z - c.chairZ);
         if (d < minChairDist) {
           minChairDist = d;
@@ -9170,8 +9171,9 @@ export function startPlaceholderScene(
     resetBall();
     resetBanner.textContent = which === "soccer" ? "⚽ The soccer ball was reset!" : "⚽ All balls were reset! 🏀";
     if (which === "all") {
-      ballSync.basket.own = !mp;
+      ballSync.basket.own = true; // your basketball is always yours
       ballSync.basket.ownerId = null;
+      if (mp) mp.emit("world:pball:gone"); // back on the court: the others stop seeing it
       ballSync.basket.hasState = false;
       ballSync.basket.held = false;
       bballHeld = false;
@@ -9201,12 +9203,36 @@ export function startPlaceholderScene(
   const mp = isMultiplayerActive() ? getSocket() : null;
   type BallSync = { own: boolean; ownerId: string | null; target: THREE.Vector3; vel: THREE.Vector3; held: boolean; hasState: boolean; lastSend: number; lastClaim: number };
   const newBallSync = (): BallSync => ({ own: !mp, ownerId: null, target: new THREE.Vector3(), vel: new THREE.Vector3(), held: false, hasState: false, lastSend: 0, lastClaim: 0 });
-  const ballSync = { soccer: newBallSync(), basket: newBallSync() };
+  // Basketballs: every player has their own (from the cart or the court), which only they simulate; the others see
+  // it through "world:pball:*" (remoteBalls below). The soccer ball stays one shared ball with an owner.
+  const ballSync = { soccer: newBallSync(), basket: { ...newBallSync(), own: true } };
   /** This player was the last to kick the soccer ball / shoot the basketball (for the optional objectives) */
   const touchedByMe = { soccer: false, basket: false };
   /** A basket or goal counts for this player's optional objective if they sent the ball there themselves */
   const myScore = (which: "soccer" | "basket"): boolean => touchedByMe[which] && (!mp || ballSync[which].own);
   let carSendTimer = 0;
+
+  /** Other players' basketballs: a plain ball (and shadow) each, gliding to the positions their owners send */
+  const remoteBalls = new Map<string, { mesh: THREE.Mesh; shadow: THREE.Mesh; target: THREE.Vector3; fresh: boolean }>();
+  const dropRemoteBall = (id: string): void => {
+    const rb = remoteBalls.get(id);
+    if (!rb) return;
+    rb.mesh.removeFromParent();
+    rb.shadow.removeFromParent();
+    remoteBalls.delete(id);
+  };
+  function updateRemoteBalls(dt: number): void {
+    const outside = !inMprRoom && !currentClassroom;
+    const k = 1 - Math.exp(-dt * 16);
+    for (const rb of remoteBalls.values()) {
+      rb.mesh.visible = rb.shadow.visible = outside;
+      if (rb.fresh) {
+        rb.mesh.position.copy(rb.target);
+        rb.fresh = false;
+      } else rb.mesh.position.lerp(rb.target, k);
+      rb.shadow.position.set(rb.mesh.position.x, 0.033, rb.mesh.position.z);
+    }
+  }
 
   /** Take over simulating a ball (called when this player touches it) */
   function claimBall(which: "soccer" | "basket"): void {
@@ -9252,7 +9278,7 @@ export function startPlaceholderScene(
         car.remote = { x: c.state.x, z: c.state.z, rotY: c.state.rotY, speed: 0, steer: 0 };
       }
     }
-    for (const key of ["soccer", "basket"] as const) {
+    for (const key of ["soccer"] as const) {
       const b = s.balls?.[key];
       if (!b) continue;
       ballSync[key].ownerId = b.owner ?? null;
@@ -9301,24 +9327,33 @@ export function startPlaceholderScene(
   });
   mpOn("world:cars:reset", () => resetAllCars(true));
   mpOn("world:ball:owner", (d: { ball: "soccer" | "basket"; owner: string | null }) => {
+    if (d.ball !== "soccer") return; // basketballs are personal
     const b = ballSync[d.ball];
     if (!b) return;
     b.ownerId = d.owner;
     b.own = d.owner === mp!.id;
     if (!b.own) touchedByMe[d.ball] = false; // someone else has the ball now
-    if (!b.own && d.ball === "basket" && bballHeld) {
-      bballHeld = false; // someone took the ball away
-    }
   });
   mpOn("world:ball:state", (d: { ball: "soccer" | "basket"; x: number; y: number; z: number; vx: number; vy: number; vz: number; held?: number }) => {
-    if (!ballSync[d.ball] || ballSync[d.ball].own) return;
+    if (d.ball !== "soccer" || ballSync[d.ball].own) return;
     applyBallState(d.ball, d, false);
   });
   mpOn("world:balls:reset", (d?: { which?: string }) => doBallReset(true, d?.which === "soccer" ? "soccer" : "all"));
-  mpOn("world:event", (d: { type: "goal" | "bucket"; text: string }) => {
-    if (d.type === "goal") triggerGoal(d.text);
-    else triggerBucket(d.text);
+  mpOn("world:pball:state", (d: { id: string; x: number; y: number; z: number }) => {
+    let rb = remoteBalls.get(d.id);
+    if (!rb) {
+      const mesh = new THREE.Mesh(bballGeo, bballMat);
+      mesh.castShadow = true;
+      const shadow = new THREE.Mesh(bballShadowMesh.geometry, bballShadowMat);
+      shadow.rotation.x = -Math.PI / 2;
+      scene.add(mesh, shadow);
+      rb = { mesh, shadow, target: new THREE.Vector3(), fresh: true };
+      remoteBalls.set(d.id, rb);
+    }
+    rb.target.set(d.x, d.y, d.z);
   });
+  mpOn("world:pball:gone", (d: { id: string }) => dropRemoteBall(d.id));
+  // (scores are no longer announced to everyone: only the player who scored sees the banner)
 
   // --- Animation loop ------------------------------------------------------
   const clock = new THREE.Clock();
@@ -9806,7 +9841,9 @@ export function startPlaceholderScene(
               const d = Math.hypot(player.position.x - inst.campusDoor.x, player.position.z - inst.campusDoor.z);
               if (d <= 2.4) {
                 wanted =
-                  DOOR_TALK[cId]
+                  cId === "eld"
+                    ? "Press E to turn in your assignments 📁"
+                    : DOOR_TALK[cId]
                       ? DOOR_TALK[cId].hint
                       : roomById(cId)?.type !== "stamp" && !ENTERABLE_ROOMS.has(cId)
                         ? `${inst.data.label}: closed 🔒`
@@ -9959,9 +9996,11 @@ export function startPlaceholderScene(
           ballVel.z = Math.abs(ballVel.z) * 0.25;
           ballVel.x *= 0.5;
         }
-        triggerGoal("North Goal");
-        mp?.emit("world:event", { type: "goal", text: "North Goal" });
-        if (myScore("soccer")) completeOptional("goal");
+        // only the player who kicked it in sees the GOAL! banner (and gets the objective)
+        if (myScore("soccer")) {
+          triggerGoal("North Goal");
+          completeOptional("goal");
+        }
       }
     }
     if (ballPos.x > 24.5 && ballPos.x < 30.5 && ballPos.y < 2.5) {
@@ -9971,9 +10010,10 @@ export function startPlaceholderScene(
           ballVel.z = -Math.abs(ballVel.z) * 0.25;
           ballVel.x *= 0.5;
         }
-        triggerGoal("South Goal");
-        mp?.emit("world:event", { type: "goal", text: "South Goal" });
-        if (myScore("soccer")) completeOptional("goal");
+        if (myScore("soccer")) {
+          triggerGoal("South Goal");
+          completeOptional("goal");
+        }
       }
     }
 
@@ -10241,9 +10281,11 @@ export function startPlaceholderScene(
             // SWISH!
             const isThreePointer = Math.hypot(player.position.x - h.rimX, player.position.z - h.rimZ) > 7.0;
             const bucketText = isThreePointer ? "🏀 THREE-POINTER! 🏀" : (sDist < 0.10 ? "🏀 SWISH! PERFECT BUCKET! 🏀" : "🏀 BUCKET! +2 PTS 🏀");
-            triggerBucket(bucketText);
-            mp?.emit("world:event", { type: "bucket", text: bucketText });
-            if (myScore("basket")) completeOptional("basket");
+            // only the shooter sees the BUCKET! banner (and gets the objective)
+            if (myScore("basket")) {
+              triggerBucket(bucketText);
+              completeOptional("basket");
+            }
             // Net dampening
             bballVel.y *= 0.60;
             bballVel.x *= 0.35;
@@ -10277,16 +10319,18 @@ export function startPlaceholderScene(
     bballShadowMesh.scale.set(bShadowScale, bShadowScale, bShadowScale);
     (bballShadowMesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0.04, 0.45 - bballHeightAbove * 0.12);
 
-    // Multiplayer: the owner shares the basketball (also while it is being held / dribbled)
-    if (mp && ballSync.basket.own) {
+    // Multiplayer: show the others your basketball once you've played with it (15x a second while it moves, now and
+    // then while it rests), and draw theirs
+    if (mp && (touchedByMe.basket || bballHeld)) {
       const b = ballSync.basket;
       b.lastSend += dt;
       const moving = bballHeld || Math.hypot(bballVel.x, bballVel.y, bballVel.z) > 0.05;
-      if (b.lastSend >= (moving ? 0.066 : 0.5)) {
+      if (b.lastSend >= (moving ? 0.066 : 1.0)) {
         b.lastSend = 0;
-        mp.emit("world:ball:state", { ball: "basket", x: bballPos.x, y: bballPos.y, z: bballPos.z, vx: bballVel.x, vy: bballVel.y, vz: bballVel.z, held: bballHeld ? 1 : 0 });
+        mp.emit("world:pball:state", { x: bballPos.x, y: bballPos.y, z: bballPos.z });
       }
     }
+    updateRemoteBalls(dt);
 
     // Basket celebration banner timer
     if (basketCelebrationTimer > 0) {
@@ -10385,7 +10429,7 @@ export function startPlaceholderScene(
       const distToCarResetBtn = Math.hypot(player.position.x - CAR_RESET_BTN_X, player.position.z - CAR_RESET_BTN_Z);
       let nearestChairDist = 999;
       for (const c of chairSlots) {
-        if (c.bench && (player.position.y > 1.5 || presence?.seatTaken(c.chairX - Math.sin(c.facingAngle) * 0.08, c.chairZ - Math.cos(c.facingAngle) * 0.08))) continue;
+        if ((c.bench && player.position.y > 1.5) || presence?.seatTaken(seatedPosX(c), seatedPosZ(c))) continue;
         const d = Math.hypot(player.position.x - c.chairX, player.position.z - c.chairZ);
         if (d < nearestChairDist) nearestChairDist = d;
       }
@@ -10423,7 +10467,7 @@ export function startPlaceholderScene(
       } else if (nearFountain()) {
         hintText = countItem("water-bottle-empty") > 0 ? "Press E to drink and fill your Stanley cup 💧" : "Press E to take a drink 💧";
       } else if (nearBallCart() && !bballHeld) {
-        hintText = mp && !ballSync.basket.own && ballSync.basket.held ? "Someone is using the basketball right now 🏀" : "Press E to grab a basketball 🏀";
+        hintText = "Press E to grab a basketball 🏀";
       } else if (nearestChairDist <= 1.8) {
         hintText = "Press E to take a seat 🪑";
       } else if (nearestCarDist <= 3.8 && nearestCar) {
@@ -10587,6 +10631,9 @@ export function startPlaceholderScene(
 
   (window as any).__debug = {
     enterRoom: (id: string) => enterClassroom(id),
+    /** Testing aid: other players' basketballs I can see, my ball held, the chair I sit on */
+    ballsInfo: () => ({ remote: remoteBalls.size, held: bballHeld }),
+    seatInfo: () => (seatedChair ? { x: seatedChair.chairX, z: seatedChair.chairZ } : null),
     exitRoom: () => exitClassroom(),
     openAssignment: () => openAssignment(),
     setPlayer: (x: number, z: number, y?: number) => { player.position.x = x; player.position.z = z; if (y !== undefined) player.position.y = y; },

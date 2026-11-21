@@ -41,8 +41,19 @@ interface Remote {
   lastSeen: number;
   clock: number;
   speed: number;
-  /** Buffered position updates for smooth interpolation */
-  buffer: Array<{ t: number; x: number; y: number; z: number; rotY: number }>;
+  /** Recent position updates, each placed on this computer's clock by when the other player SENT it */
+  buffer: Sample[];
+  /** This computer's clock minus theirs (plus the fastest delivery seen): turns their send times into ours */
+  clockOffset: number | null;
+}
+
+interface Sample {
+  t: number; // seconds, on this computer's clock
+  x: number;
+  y: number;
+  z: number;
+  rotY: number;
+  seatY: number | null;
 }
 
 interface WireState {
@@ -55,13 +66,22 @@ interface WireState {
   driving?: number | null;
   hidden: boolean;
   profile?: Record<string, unknown>;
+  /** When the other player sent it (their clock, milliseconds) */
+  t?: number;
 }
 
 const SEND_INTERVAL = 0.066; // seconds between position updates
 const STALE_AFTER = 8; // drop a remote player we have not heard from for this long (seconds)
 /** A player standing still (or reading a lesson) only sends this often, so the others still know they're here */
 const KEEPALIVE = 3; // seconds (well under STALE_AFTER)
-const BUFFER_DELAY = 0.15; // interpolation delay (seconds) to absorb network jitter
+/**
+ * Other players are drawn this far in the past, gliding between two updates they really sent. Their updates are placed
+ * by SEND time (not arrival time), so bunched-up deliveries on a busy network no longer make them speed up, freeze or
+ * jump. 0.2 s covers three updates plus normal network wobble.
+ */
+const BUFFER_DELAY = 0.2;
+/** Moving farther than this between two updates is a teleport (Unstuck, a door, the elevator): no walking across */
+const TELEPORT = 4;
 
 /** Everything the others see of us, rounded, to tell whether anything changed since the last update */
 function stateKey(l: LocalPresence): string {
@@ -110,17 +130,40 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
       rig.player.position.copy(pos);
       rig.player.rotation.y = w.rotY;
       scene.add(rig.player);
-      r = { id: w.id, rig, pos, rotY: w.rotY, seatY: w.seatY, driving: w.driving ?? null, inCar: null, lastSeen: 0, clock: Math.random() * 10, speed: 0, buffer: [{ t: performance.now() * 0.001, x: w.x, y: w.y, z: w.z, rotY: w.rotY }] };
+      r = { id: w.id, rig, pos, rotY: w.rotY, seatY: w.seatY, driving: w.driving ?? null, inCar: null, lastSeen: 0, clock: Math.random() * 10, speed: 0, buffer: [], clockOffset: null };
       remotes.set(w.id, r);
     } else if (w.profile) {
       r.rig.apply(sanitizeProfile(w.profile)); // they changed their look
     }
-    const now = performance.now() * 0.001;
-    r.buffer.push({ t: now, x: w.x, y: w.y, z: w.z, rotY: w.rotY });
-    while (r.buffer.length > 5) r.buffer.shift();
+    addSample(r, w);
     r.seatY = w.seatY;
     r.driving = w.driving ?? null;
     r.lastSeen = 0;
+  }
+
+  /** File an update under the time it was sent (converted to this computer's clock) */
+  function addSample(r: Remote, w: WireState): void {
+    const now = performance.now() * 0.001;
+    let t = now;
+    if (typeof w.t === "number" && Number.isFinite(w.t)) {
+      const sent = w.t * 0.001;
+      const o = now - sent; // their clock to ours, plus this update's travel time
+      // keep the fastest delivery seen (the least delayed), creeping up slowly in case the clocks drift apart
+      r.clockOffset = r.clockOffset === null || o < r.clockOffset ? o : r.clockOffset + (o - r.clockOffset) * 0.02;
+      t = sent + r.clockOffset;
+    }
+    const buf = r.buffer;
+    const prev = buf[buf.length - 1];
+    if (prev) {
+      if (t <= prev.t) t = prev.t + 0.001;
+      // after standing still (only a keepalive now and then), start moving one send-interval before this update,
+      // not stretched across the whole quiet stretch
+      if (t - prev.t > SEND_INTERVAL * 4) buf.push({ ...prev, t: t - SEND_INTERVAL });
+    }
+    buf.push({ t, x: w.x, y: w.y, z: w.z, rotY: w.rotY, seatY: w.seatY });
+    // keep about a second of history (and at least two updates)
+    while (buf.length > 2 && buf[1].t < now - BUFFER_DELAY - 1) buf.shift();
+    while (buf.length > 40) buf.shift();
   }
 
   const onSnapshot = (list: WireState[]): void => {
@@ -159,8 +202,11 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
   const sendState = (l: LocalPresence): void => {
     lastSent = stateKey(l);
     sinceSent = 0;
-    socket.emit("presence:state", { zone: l.zone, x: l.x, y: l.y, z: l.z, rotY: l.rotY, seatY: l.seatY, driving: l.driving, hidden: l.hidden });
+    socket.emit("presence:state", { zone: l.zone, x: l.x, y: l.y, z: l.z, rotY: l.rotY, seatY: l.seatY, driving: l.driving, hidden: l.hidden, t: Math.round(performance.now()) });
   };
+
+  // testing aid: where the other players are being drawn (read-only)
+  (window as any).__remotes = () => [...remotes.values()].map((r) => ({ id: r.id, x: r.pos.x, z: r.pos.z, speed: r.speed, seatY: r.seatY }));
 
   return {
     update(dt: number, local: LocalPresence): void {
@@ -210,8 +256,10 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
           r.rig.setLocomotion?.(0);
           r.rig.syncSkeleton?.();
           const lastCar = r.buffer[r.buffer.length - 1];
-          r.pos.set(lastCar.x, lastCar.y, lastCar.z);
-          r.rotY = lastCar.rotY;
+          if (lastCar) {
+            r.pos.set(lastCar.x, lastCar.y, lastCar.z);
+            r.rotY = lastCar.rotY;
+          }
           continue;
         }
         if (r.inCar) {
@@ -220,34 +268,46 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
           r.rig.player.scale.setScalar(1);
           scene.add(r.rig.player);
           const lastCar = r.buffer[r.buffer.length - 1];
-          r.pos.set(lastCar.x, lastCar.y, lastCar.z);
-          r.rotY = lastCar.rotY;
+          if (lastCar) {
+            r.pos.set(lastCar.x, lastCar.y, lastCar.z);
+            r.rotY = lastCar.rotY;
+          }
           r.rig.bodyGroup.position.y = 0;
         }
-        // --- interpolate remote position from network buffer ---
-        const now = performance.now() * 0.001;
-        const targetTime = now - BUFFER_DELAY;
+        // --- where they were BUFFER_DELAY ago: between the two updates around that moment ---
         const buf = r.buffer;
+        if (buf.length === 0) continue;
+        const target = performance.now() * 0.001 - BUFFER_DELAY;
         let p0 = buf[0];
-        let p1 = buf[buf.length - 1];
-        for (let i = 1; i < buf.length; i++) {
-          if (buf[i].t >= targetTime) {
-            p0 = buf[i - 1];
-            p1 = buf[i];
-            break;
+        let p1 = buf[0];
+        let f = 0;
+        let vel = 0; // how fast they were really moving then (for the walk animation)
+        if (target >= buf[buf.length - 1].t) {
+          p0 = p1 = buf[buf.length - 1]; // nothing newer yet: hold the last place (no guessing, no jumping back)
+        } else if (target > buf[0].t) {
+          for (let i = 1; i < buf.length; i++) {
+            if (buf[i].t > target) {
+              p0 = buf[i - 1];
+              p1 = buf[i];
+              break;
+            }
+          }
+          const span = p1.t - p0.t;
+          const dist = Math.hypot(p1.x - p0.x, p1.z - p0.z);
+          if (dist > TELEPORT) f = 1; // teleported: appear there, don't run across the map
+          else {
+            f = span > 0 ? Math.min(1, Math.max(0, (target - p0.t) / span)) : 1;
+            vel = span > 0 ? dist / span : 0;
           }
         }
-        const span = p1.t - p0.t;
-        const f = span > 0 ? Math.min(1, Math.max(0, (targetTime - p0.t) / span)) : 1;
-        const before = r.pos.clone();
-        r.pos.x = p0.x + (p1.x - p0.x) * f;
-        r.pos.y = p0.y + (p1.y - p0.y) * f;
-        r.pos.z = p0.z + (p1.z - p0.z) * f;
-        const speed = r.pos.distanceTo(before) / Math.max(dt, 1e-4);
-        r.speed += (speed - r.speed) * Math.min(1, dt * 8);
+        r.pos.set(p0.x + (p1.x - p0.x) * f, p0.y + (p1.y - p0.y) * f, p0.z + (p1.z - p0.z) * f);
+        r.speed += (vel - r.speed) * Math.min(1, dt * 10);
+        if (r.speed < 0.05) r.speed = 0;
         let drot = p1.rotY - p0.rotY;
         drot = Math.atan2(Math.sin(drot), Math.cos(drot));
         r.rotY = p0.rotY + drot * f;
+        // sitting down / standing up happens in step with the position (not BUFFER_DELAY early)
+        r.seatY = (f < 1 ? p0 : p1).seatY;
         r.rig.player.position.copy(r.pos);
         r.rig.player.rotation.y = r.rotY;
         r.clock += dt;
@@ -272,8 +332,9 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     },
     seatTaken(x: number, z: number): boolean {
       for (const r of remotes.values()) {
-        const lastSeat = r.buffer[r.buffer.length - 1];
-        if (r.seatY !== null && Math.hypot(lastSeat.x - x, lastSeat.z - z) < 0.55) return true;
+        // their latest update (not the slightly delayed one being drawn), so a seat counts as taken right away
+        const last = r.buffer[r.buffer.length - 1];
+        if (last && last.seatY !== null && Math.hypot(last.x - x, last.z - z) < 0.55) return true;
       }
       return false;
     },

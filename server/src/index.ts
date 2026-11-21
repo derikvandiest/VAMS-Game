@@ -169,6 +169,8 @@ interface Presence {
   driving: number | null; // id of the car being driven
   hidden: boolean; // e.g. driving a car (the car itself is not synced yet)
   lastTs: number;
+  /** When the player sent their latest position (their own clock, ms): passed on for smooth movement */
+  t: number;
 }
 const presence = new Map<string, Presence>();
 
@@ -209,7 +211,7 @@ function cleanProfile(raw: unknown): Record<string, string | boolean> {
   return out;
 }
 function publicState(id: string, p: Presence): Record<string, unknown> {
-  return { id, x: p.x, y: p.y, z: p.z, rotY: p.rotY, seatY: p.seatY, driving: p.driving, hidden: p.hidden };
+  return { id, x: p.x, y: p.y, z: p.z, rotY: p.rotY, seatY: p.seatY, driving: p.driving, hidden: p.hidden, t: p.t };
 }
 /** Put a player into a zone: tell the old zone they left, give them the zone's current players, announce them. */
 function enterZone(socket: import("socket.io").Socket, p: Presence, zone: string): void {
@@ -469,6 +471,7 @@ io.on("connection", (socket) => {
       driving: null,
       hidden: false,
       lastTs: 0,
+      t: 0,
     };
     presence.set(socket.id, p);
     enterZone(socket, p, cleanZone(data?.zone));
@@ -483,7 +486,7 @@ io.on("connection", (socket) => {
 
   socket.on(
     "presence:state",
-    (d: { zone?: unknown; x?: unknown; y?: unknown; z?: unknown; rotY?: unknown; seatY?: unknown; driving?: unknown; hidden?: unknown }) => {
+    (d: { zone?: unknown; x?: unknown; y?: unknown; z?: unknown; rotY?: unknown; seatY?: unknown; driving?: unknown; hidden?: unknown; t?: unknown }) => {
       const p = presence.get(socket.id);
       if (!p) return;
       const now = Date.now();
@@ -496,6 +499,7 @@ io.on("connection", (socket) => {
       p.seatY = typeof d?.seatY === "number" && Number.isFinite(d.seatY) ? num(d.seatY, 0, 5) : null;
       p.driving = carId(d?.driving);
       p.hidden = d?.hidden === true;
+      p.t = num(d?.t, 0, 1e13); // when they sent it (their clock): others place the update on a smooth timeline
       const zone = cleanZone(d?.zone);
       if (zone !== p.zone) {
         enterZone(socket, p, zone);
@@ -589,6 +593,16 @@ io.on("connection", (socket) => {
     socket.broadcast.emit("world:cars:reset");
   });
 
+  // Personal basketballs: each player simulates their own and shares where it is (at most ~30x a second)
+  let lastPball = 0;
+  socket.on("world:pball:state", (d: { x?: unknown; y?: unknown; z?: unknown }) => {
+    const now = Date.now();
+    if (now - lastPball < 30) return;
+    lastPball = now;
+    socket.broadcast.emit("world:pball:state", { id: socket.id, x: num(d?.x, -2000, 2000), y: num(d?.y, -20, 60), z: num(d?.z, -2000, 2000) });
+  });
+  socket.on("world:pball:gone", () => socket.broadcast.emit("world:pball:gone", { id: socket.id }));
+
   socket.on("world:ball:claim", (d: { ball?: unknown }) => {
     const key = ballKey(d?.ball);
     if (!key) return;
@@ -621,6 +635,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
+    socket.broadcast.emit("world:pball:gone", { id: socket.id });
     console.log(`[server] player disconnected (${socket.id})`);
     releaseWorldItems(socket.id);
     const gone = presence.get(socket.id);
