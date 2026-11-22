@@ -12,11 +12,11 @@ let clockTimer = 0;
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 const APPS: Array<{ id: string; name: string; icon: string; color: string; text: string }> = [
-  { id: "chrome", name: "Chrome", icon: "🌐", color: "#e8f0fe", text: "(Sample) The web browser will open here." },
-  { id: "classroom", name: "Classroom", icon: "🏫", color: "#e6f4ea", text: "(Sample) Google Classroom: your ELD PD class and its 16 assignments will show here." },
-  { id: "docs", name: "Docs", icon: "📄", color: "#e8f0fe", text: "(Sample) Google Docs: write your reflections here." },
-  { id: "slides", name: "Slides", icon: "📊", color: "#fef7e0", text: "(Sample) Google Slides: today's PD presentation will open here." },
-  { id: "files", name: "Files", icon: "📁", color: "#f1f3f4", text: "(Sample) Your files will show here." },
+  { id: "chrome", name: "Chrome", icon: "🌐", color: "#e8f0fe", text: "The web browser will open here." },
+  { id: "classroom", name: "Classroom", icon: "🏫", color: "#e6f4ea", text: "Google Classroom: your ELD PD class and its 16 assignments will show here." },
+  { id: "docs", name: "Docs", icon: "📄", color: "#e8f0fe", text: "Google Docs: write your reflections here." },
+  { id: "slides", name: "Slides", icon: "📊", color: "#fef7e0", text: "Google Slides: today's PD presentation will open here." },
+  { id: "files", name: "Files", icon: "📁", color: "#f1f3f4", text: "Your files will show here." },
 ];
 
 export function isChromebookOpen(): boolean {

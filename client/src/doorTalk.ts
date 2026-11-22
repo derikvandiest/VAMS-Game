@@ -1,6 +1,6 @@
 /**
  * Teachers who greet players at the door of a room that stays closed (none right now).
- * Press E at the door to talk. All text here is SAMPLE text for now.
+ * Press E at the door to talk.
  */
 import type { DialogTree, DialogSpeaker } from "./dialog";
 

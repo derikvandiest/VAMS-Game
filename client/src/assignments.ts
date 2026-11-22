@@ -1,6 +1,6 @@
 /**
- * The assignment shown when a player reads the whiteboard in a classroom (press E at the whiteboard).
- * All text here is SAMPLE text for now: replace it per classroom. Each classroom can name its teacher and give
+ * The assignment shown when a player reads the whiteboard in a classroom (press E at the whiteboard), for classrooms
+ * without an interactive lesson yet (lessons.ts). Each classroom can name its teacher and give
  * a portrait; rooms without an entry get a generic placeholder.
  */
 import type { DialogTree, DialogSpeaker } from "./dialog";
@@ -23,30 +23,30 @@ interface AssignmentContent {
 const ASSIGNMENTS: Record<string, AssignmentContent> = {
   "6th-lmu-science": {
     teacher: { name: "Mr. Stauffer", title: "6th Grade Science Teacher", portrait: staufferPortrait },
-    intro: ["(Sample text) Hey, welcome to 6th Grade LMU Science! I'm Mr. Stauffer. Grab a seat, scientists!"],
+    intro: ["Hey, welcome to 6th Grade LMU Science! I'm Mr. Stauffer. Grab a seat, scientists!"],
     task: [
-      "(Sample assignment) Today's assignment: look at the investigation on the board, make a prediction with your partner, and explain your reasoning using one piece of evidence.",
+      "Today's assignment: look at the investigation on the board, make a prediction with your partner, and explain your reasoning using one piece of evidence.",
       "When you have finished, come back and let me know.",
     ],
-    finished: ["(Sample text) Awesome thinking! I'm marking your assignment as complete. Keep asking questions!"],
+    finished: ["Awesome thinking! I'm marking your assignment as complete. Keep asking questions!"],
   },
   "5th-csun-humanities": {
     teacher: { name: "Ms. Blessing", title: "5th Grade Humanities Teacher", portrait: blessingPortrait },
-    intro: ["(Sample text) Hi, welcome to 5th Grade CSUN Humanities! I'm Ms. Blessing. I'm so glad you're here."],
+    intro: ["Hi, welcome to 5th Grade CSUN Humanities! I'm Ms. Blessing. I'm so glad you're here."],
     task: [
-      "(Sample assignment) Today's assignment: read the short passage on the board with a partner, then share one thing you noticed and one question you still have.",
+      "Today's assignment: read the short passage on the board with a partner, then share one thing you noticed and one question you still have.",
       "When you have finished, come back and let me know.",
     ],
-    finished: ["(Sample text) Wonderful job! I'm marking your assignment as complete. Thank you!"],
+    finished: ["Wonderful job! I'm marking your assignment as complete. Thank you!"],
   },
   "8th-ucla-math": {
     teacher: { name: "Mr. Kurisu", title: "8th Grade Math Teacher", portrait: kurisuPortrait },
-    intro: ["(Sample text) Welcome to 8th Grade UCLA Math! I'm Mr. Kurisu. Glad you could stop by."],
+    intro: ["Welcome to 8th Grade UCLA Math! I'm Mr. Kurisu. Glad you could stop by."],
     task: [
-      "(Sample assignment) Today's assignment: work through the three practice problems on the board, show your steps, and explain your thinking out loud to a partner.",
+      "Today's assignment: work through the three practice problems on the board, show your steps, and explain your thinking out loud to a partner.",
       "When you have finished, come back and let me know.",
     ],
-    finished: ["(Sample text) Excellent work! I'm marking your assignment as complete. Keep it up!"],
+    finished: ["Excellent work! I'm marking your assignment as complete. Keep it up!"],
   },
 };
 
@@ -69,9 +69,9 @@ function contentFor(roomId: string): AssignmentContent {
     teacher: npc
       ? { name: npc.profile.name, title: npc.profile.title, portrait: npc.portrait }
       : { name: "Your Teacher", title: room ? room.label : undefined },
-    intro: ["(Sample text) Welcome to class!"],
-    task: ["(Sample assignment) This classroom's assignment will appear here.", "When you have finished, come back and let me know."],
-    finished: ["(Sample text) Great work! Your assignment is complete."],
+    intro: ["Welcome to class!"],
+    task: ["This classroom's assignment will appear here.", "When you have finished, come back and let me know."],
+    finished: ["Great work! Your assignment is complete."],
   };
 }
 

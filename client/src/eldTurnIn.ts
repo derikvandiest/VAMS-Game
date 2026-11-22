@@ -1,6 +1,5 @@
 /**
- * Mrs. Carmona, the ELD Director, in the ELD classroom: she collects the 16 assignments. All text here is SAMPLE text for
- * now. Turning in the assignments completes the "turn in" objective, which starts the last step of the game (get in a
+ * Mrs. Carmona, the ELD Director, at the ELD classroom door: she collects the 16 assignments. Turning in the assignments completes the "turn in" objective, which starts the last step of the game (get in a
  * car in the parking lot and drive home).
  */
 import type { DialogTree, DialogSpeaker } from "./dialog";
@@ -19,7 +18,7 @@ export function eldDoorDialog(assignmentsDone: number, turnedIn: boolean): { spe
       start: "root",
       nodes: {
         root: {
-          paragraphs: ["(Sample text) Thank you again for turning in your work! You're all set for today.", "Now go get in your car in the parking lot and head home for the day. You've earned it!"],
+          paragraphs: ["Thank you again for turning in your work! You're all set for today.", "Now go get in your car in the parking lot and head home for the day. You've earned it!"],
           options: [close],
         },
       },
@@ -29,12 +28,12 @@ export function eldDoorDialog(assignmentsDone: number, turnedIn: boolean): { spe
       start: "root",
       nodes: {
         root: {
-          paragraphs: ["(Sample text) Welcome to the ELD classroom! I'm Mrs. Carmona, the ELD Director. You've completed all 16 assignments. Fantastic work!", "Are you ready to turn in your work?"],
+          paragraphs: ["Welcome to the ELD classroom! I'm Mrs. Carmona, the ELD Director. You've completed all 16 assignments. Fantastic work!", "Are you ready to turn in your work?"],
           options: [{ label: "Turn in my assignments", next: "done" }, close],
         },
         done: {
           paragraphs: [
-            "(Sample text) Your assignments are turned in. Thank you for everything you learned and shared today!",
+            "Your assignments are turned in. Thank you for everything you learned and shared today!",
             "That's it for the day: go get in your car in the parking lot and head home. See you next time!",
           ],
           event: "turn-in",
@@ -49,7 +48,7 @@ export function eldDoorDialog(assignmentsDone: number, turnedIn: boolean): { spe
       nodes: {
         root: {
           paragraphs: [
-            `(Sample text) Welcome to the ELD classroom! I'm Mrs. Carmona, the ELD Director. You've completed ${assignmentsDone} of ${TOTAL_ASSIGNMENTS} assignments.`,
+            `Welcome to the ELD classroom! I'm Mrs. Carmona, the ELD Director. You've completed ${assignmentsDone} of ${TOTAL_ASSIGNMENTS} assignments.`,
             `Come back when you've finished the other ${left} and I'll collect your work.`,
           ],
           options: [close],

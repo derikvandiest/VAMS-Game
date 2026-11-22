@@ -192,13 +192,12 @@ export const NPC_PRINCIPAL: NpcDef = {
     polkaDots: { parts: ["Body:Suit", "Body:White", "Body:Tie"], base: "#f1f1ef", dot: "#26365e" },
   },
   portrait: perryPortrait,
-  // SAMPLE TEXT: replace with the principal's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Welcome to Valor Academy! I'm the principal. It's great to see everyone out here today.",
+          "Welcome to Valor Academy! I'm the principal. It's great to see everyone out here today.",
           "This is placeholder dialogue. The real conversation will go here.",
         ],
         options: [
@@ -208,7 +207,7 @@ export const NPC_PRINCIPAL: NpcDef = {
       },
       school: {
         paragraphs: [
-          "(Sample text) Our students and teachers work hard every day, and we're proud of this campus.",
+          "Our students and teachers work hard every day, and we're proud of this campus.",
           "Take your time exploring, and let me know if you have any questions.",
         ],
         options: [
@@ -384,13 +383,12 @@ export const NPC_MORRIS: NpcDef = {
     partColors: { "Body:White": "#1b1c20", "Legs:Black": "#202227" },
   },
   portrait: morrisPortrait,
-  // SAMPLE TEXT: replace with Mrs. Morris's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hey there! I'm Mrs. Morris. Welcome to the courts!",
+          "Hey there! I'm Mrs. Morris. Welcome to the courts!",
           "Grab a ball from the cart and shoot a few hoops whenever you need a break.",
         ],
         options: [{ label: "Thanks, Mrs. Morris!" }],
@@ -431,13 +429,12 @@ export const NPC_ASHI: NpcDef = {
     partColors: { White: ASHI_BLACK, Tie: ASHI_BLACK, "Legs:Suit": "#1d1f24" },
   },
   portrait: ashiPortrait,
-  // SAMPLE TEXT: replace with Mr. Ashi's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hey! I'm Mr. Ashi. I keep an eye on the field.",
+          "Hey! I'm Mr. Ashi. I keep an eye on the field.",
           "Soccer ball rolled away or stuck somewhere? Step on the drain grate right here in the corner and it sends the soccer ball back to the center of the field.",
           "If the basketball gets lost too, I can reset both balls for you.",
         ],
@@ -449,7 +446,7 @@ export const NPC_ASHI: NpcDef = {
       },
       how: {
         paragraphs: [
-          "(Sample text) The metal grate in the corner of the field resets the soccer ball. Walk onto it and say yes when it asks, and the ball goes back to the center spot for everyone playing.",
+          "The metal grate in the corner of the field resets the soccer ball. Walk onto it and say yes when it asks, and the ball goes back to the center spot for everyone playing.",
           "The grate doesn't touch the basketball. For that, grab a ball from the cart by the courts, or ask me to reset both.",
         ],
         options: [
@@ -493,13 +490,12 @@ export const NPC_NAVARRO: NpcDef = {
     partColors: { White: NAVARRO_SHIRT, Tie: NAVARRO_SHIRT, "Legs:Suit": "#2c3442" },
   },
   portrait: navarroPortrait,
-  // SAMPLE TEXT: replace with Mr. Navarro's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hey, I'm Mr. Navarro! I'm an instructional assistant here, supporting our upper school students and teachers.",
+          "Hey, I'm Mr. Navarro! I'm an instructional assistant here, supporting our upper school students and teachers.",
           "I also take care of the car gate by the buses. Need it opened or closed? Just ask.",
         ],
         options: [
@@ -512,7 +508,7 @@ export const NPC_NAVARRO: NpcDef = {
       },
       upper: {
         paragraphs: [
-          "(Sample text) I work alongside the 6th, 7th and 8th grade teachers, helping students in small groups, checking in during work time, and making sure everyone has what they need to keep up.",
+          "I work alongside the 6th, 7th and 8th grade teachers, helping students in small groups, checking in during work time, and making sure everyone has what they need to keep up.",
           "A lot of it is building relationships: when students know someone is in their corner, they take more risks with their learning.",
         ],
         options: [
@@ -522,7 +518,7 @@ export const NPC_NAVARRO: NpcDef = {
       },
       volleyball: {
         paragraphs: [
-          "(Sample text) Yes! I lead the girls volleyball team. We practice after school, and the team works hard on teamwork, communication and never giving up on a play.",
+          "Yes! I lead the girls volleyball team. We practice after school, and the team works hard on teamwork, communication and never giving up on a play.",
           "Come cheer us on at our next home game!",
         ],
         options: [
@@ -564,13 +560,12 @@ export const NPC_DANI: NpcDef = {
     partColors: { "Body:White": "#2a2a2e", "Legs:Black": "#2f3646" },
   },
   portrait: daniPortrait,
-  // SAMPLE TEXT: replace with Ms. Dani's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome to Valor! I'm Ms. Dani. I'm an instructional assistant in the lower school, and every morning and afternoon you'll find me out here running the car line for drop-off and pick-up.",
+          "Hi, welcome to Valor! I'm Ms. Dani. I'm an instructional assistant in the lower school, and every morning and afternoon you'll find me out here running the car line for drop-off and pick-up.",
           "Heading onto campus? Walk over to the entrance gate by the office. Ms. Castaneda opens and closes it, so just let her know.",
         ],
         options: [
@@ -582,7 +577,7 @@ export const NPC_DANI: NpcDef = {
       },
       gate: {
         paragraphs: [
-          "(Sample text) Talk to Ms. Castaneda. She's in charge of the entrance gate and will open it or close it for you.",
+          "Talk to Ms. Castaneda. She's in charge of the entrance gate and will open it or close it for you.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -591,7 +586,7 @@ export const NPC_DANI: NpcDef = {
       },
       lower: {
         paragraphs: [
-          "(Sample text) I support our youngest students and their teachers: reading with small groups, helping during centers, and making sure everyone feels safe and ready to learn.",
+          "I support our youngest students and their teachers: reading with small groups, helping during centers, and making sure everyone feels safe and ready to learn.",
           "The little ones keep me busy, but I wouldn't have it any other way!",
         ],
         options: [
@@ -601,7 +596,7 @@ export const NPC_DANI: NpcDef = {
       },
       carline: {
         paragraphs: [
-          "(Sample text) Families pull up along the sidewalk, stay in their cars, and we walk the students in or out. Keep moving forward, no parking in the line, and be patient: it goes fast when everyone follows the flow!",
+          "Families pull up along the sidewalk, stay in their cars, and we walk the students in or out. Keep moving forward, no parking in the line, and be patient: it goes fast when everyone follows the flow!",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -645,13 +640,12 @@ export const NPC_IPENA: NpcDef = {
     partColors: { White: IPENA_SHIRT, Tie: IPENA_SHIRT, "Legs:Suit": "#323844" },
   },
   portrait: ipenaPortrait,
-  // SAMPLE TEXT: replace with Mr. Ipina's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hey there! I'm Mr. Ipina, the Operations Assistant. Just taking a quick break before the next thing.",
+          "Hey there! I'm Mr. Ipina, the Operations Assistant. Just taking a quick break before the next thing.",
           "I help keep the campus running behind the scenes: facilities, supplies, events setup, and whatever else comes up during the day.",
         ],
         options: [
@@ -663,7 +657,7 @@ export const NPC_IPENA: NpcDef = {
       },
       map: {
         paragraphs: [
-          "(Sample text) Of course! Getting around is easy once you know the map. Press M at any time, or click the Map button in the top-right corner, to open it. Press M again, press Esc, or click the ✕ to close it.",
+          "Of course! Getting around is easy once you know the map. Press M at any time, or click the Map button in the top-right corner, to open it. Press M again, press Esc, or click the ✕ to close it.",
           "While the map is open your character stays put, so take your time.",
         ],
         options: [
@@ -674,7 +668,7 @@ export const NPC_IPENA: NpcDef = {
       },
       mapRead: {
         paragraphs: [
-          "(Sample text) The map is a top-down view of the whole campus with north at the top. The little arrow in the corner points north, and the compass in the top-left of your screen does too: click the compass to turn your camera to face north.",
+          "The map is a top-down view of the whole campus with north at the top. The little arrow in the corner points north, and the compass in the top-left of your screen does too: click the compass to turn your camera to face north.",
           "The blue arrow is you, and it points the way you're facing. Classroom names are written right on the map.",
         ],
         options: [
@@ -685,7 +679,7 @@ export const NPC_IPENA: NpcDef = {
       },
       mapColors: {
         paragraphs: [
-          "(Sample text) Green classrooms still have an assignment for you, just like the green ! over their doors on campus. Dark gray rooms with a check mark are done. Rooms with a dashed outline, like the office, the MPR and the Learning Center, don't have an assignment.",
+          "Green classrooms still have an assignment for you, just like the green ! over their doors on campus. Dark gray rooms with a check mark are done. Rooms with a dashed outline, like the office, the MPR and the Learning Center, don't have an assignment.",
           "At the top of the map it also tells you how many of the 16 classrooms still have an assignment.",
         ],
         options: [
@@ -696,7 +690,7 @@ export const NPC_IPENA: NpcDef = {
       },
       mapFloors: {
         paragraphs: [
-          "(Sample text) The classrooms are on two floors. Use the Ground floor and Upper floor buttons at the top of the map to switch between them. The map opens on whichever floor you're on.",
+          "The classrooms are on two floors. Use the Ground floor and Upper floor buttons at the top of the map to switch between them. The map opens on whichever floor you're on.",
           "To get upstairs, take the stairs at the far end of each building, or the elevator in front of the Learning Center (it's a little slow to arrive, so be patient!).",
         ],
         options: [
@@ -707,7 +701,7 @@ export const NPC_IPENA: NpcDef = {
       },
       mapTips: {
         paragraphs: [
-          "(Sample text) Find the yellow room on the map, close it, and walk toward it, checking the map again whenever you need to. When you get close, look for the green ! over the door, then press E to go inside.",
+          "Find the yellow room on the map, close it, and walk toward it, checking the map again whenever you need to. When you get close, look for the green ! over the door, then press E to go inside.",
           "Inside, talk to the teacher or read the whiteboard to get the assignment. When you finish them all, take your work to Mrs. Carmona, the ELD Director, in the ELD classroom upstairs.",
         ],
         options: [
@@ -718,7 +712,7 @@ export const NPC_IPENA: NpcDef = {
       },
       ops: {
         paragraphs: [
-          "(Sample text) A little bit of everything! I coordinate with maintenance, order and deliver supplies, set up rooms for events like this PD, and make sure the day runs smoothly for students and staff.",
+          "A little bit of everything! I coordinate with maintenance, order and deliver supplies, set up rooms for events like this PD, and make sure the day runs smoothly for students and staff.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -727,7 +721,7 @@ export const NPC_IPENA: NpcDef = {
       },
       broken: {
         paragraphs: [
-          "(Sample text) Come find me, or let the front office know, and I'll make sure it gets taken care of.",
+          "Come find me, or let the front office know, and I'll make sure it gets taken care of.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -769,13 +763,12 @@ export const NPC_CASTANEDA: NpcDef = {
     partColors: { "Body:White": "#1f2023", "Legs:Black": "#2b2e36" },
   },
   portrait: castanedaPortrait,
-  // SAMPLE TEXT: replace with Ms. Castaneda's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome! I'm Ms. Castaneda, the Assistant Dean of Restorative Practices.",
+          "Hi, welcome! I'm Ms. Castaneda, the Assistant Dean of Restorative Practices.",
           "I also look after the front entrance gate. Want me to open it or close it for you?",
         ],
         options: [
@@ -787,7 +780,7 @@ export const NPC_CASTANEDA: NpcDef = {
       },
       rp: {
         paragraphs: [
-          "(Sample text) Restorative practices are about building strong relationships and repairing harm when something goes wrong. Instead of only giving consequences, we bring people together to talk about what happened, who was affected, and how to make it right.",
+          "Restorative practices are about building strong relationships and repairing harm when something goes wrong. Instead of only giving consequences, we bring people together to talk about what happened, who was affected, and how to make it right.",
           "Things like community circles and restorative conversations help students feel heard and take responsibility, and they make our whole school community stronger.",
         ],
         options: [
@@ -798,7 +791,7 @@ export const NPC_CASTANEDA: NpcDef = {
       },
       rpClass: {
         paragraphs: [
-          "(Sample text) Start small: morning check-in circles, affective statements like \"I felt frustrated when...\", and asking restorative questions instead of \"Why did you do that?\". When students know they belong, behavior and learning both improve.",
+          "Start small: morning check-in circles, affective statements like \"I felt frustrated when...\", and asking restorative questions instead of \"Why did you do that?\". When students know they belong, behavior and learning both improve.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -839,13 +832,12 @@ export const NPC_TUNSON: NpcDef = {
     partColors: { "Body:White": "#1d1e22", "Legs:Black": "#2a2d35" },
   },
   portrait: tunsonPortrait,
-  // SAMPLE TEXT: replace with Mrs. Tunson's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there, welcome! I'm Mrs. Tunson, the Dean of Restorative Practices. So glad you're here today.",
+          "Hi there, welcome! I'm Mrs. Tunson, the Dean of Restorative Practices. So glad you're here today.",
           "Before you head out to the classrooms, don't forget to grab a backpack from the MPR! They're hanging on the wall just inside these doors. Without one you can't carry anything, and your supplies need somewhere to go.",
         ],
         options: [
@@ -856,7 +848,7 @@ export const NPC_TUNSON: NpcDef = {
       },
       backpack: {
         paragraphs: [
-          "(Sample text) Go through the MPR doors right here. As you walk in, look to your right along the wall the doors are in: black, gray, white, blue and red backpacks are hanging on the hooks. Walk up to the one you like and press E to put it on.",
+          "Go through the MPR doors right here. As you walk in, look to your right along the wall the doors are in: black, gray, white, blue and red backpacks are hanging on the hooks. Walk up to the one you like and press E to put it on.",
           "Your first backpack comes with your PD supplies. Then press I or click the Backpack button (under the Map button) to see everything, and drag your favorite items onto the quick bar at the bottom of the screen. Keys 1 to 5 pick a quick slot.",
         ],
         options: [
@@ -867,7 +859,7 @@ export const NPC_TUNSON: NpcDef = {
       },
       color: {
         paragraphs: [
-          "(Sample text) Of course! Just go back to the hooks and press E at a different color. Everything you're carrying moves over to the new backpack.",
+          "Of course! Just go back to the hooks and press E at a different color. Everything you're carrying moves over to the new backpack.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -876,7 +868,7 @@ export const NPC_TUNSON: NpcDef = {
       },
       rp: {
         paragraphs: [
-          "(Sample text) I lead our restorative practices: building a school community where everyone belongs, and when harm happens, bringing people together to understand it and make things right.",
+          "I lead our restorative practices: building a school community where everyone belongs, and when harm happens, bringing people together to understand it and make things right.",
           "I work with Ms. Castaneda and our teachers on circles, restorative conversations and classroom practices that keep relationships at the center of learning.",
         ],
         options: [
@@ -1065,13 +1057,12 @@ export const NPC_GUERRERO: NpcDef = {
     partColors: { White: GUERRERO_SHIRT, Tie: GUERRERO_SHIRT, "Legs:Suit": "#283041" },
   },
   portrait: guerreroPortrait,
-  // SAMPLE TEXT: replace with Mr. Guerrero's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Good morning! I'm Mr. Guerrero, the Assistant Principal for our upper school, grades 7 and 8.",
+          "Good morning! I'm Mr. Guerrero, the Assistant Principal for our upper school, grades 7 and 8.",
           "How's the PD going? Make sure you stop by every classroom, our teachers have some great things to share.",
         ],
         options: [
@@ -1082,7 +1073,7 @@ export const NPC_GUERRERO: NpcDef = {
       },
       ap: {
         paragraphs: [
-          "(Sample text) A little of everything! I support our 7th and 8th grade teachers in their classrooms, help with student support and discipline, and work with families so every student has what they need.",
+          "A little of everything! I support our 7th and 8th grade teachers in their classrooms, help with student support and discipline, and work with families so every student has what they need.",
           "Most of all, I'm out here making sure our students feel known and cared for.",
         ],
         options: [
@@ -1092,7 +1083,7 @@ export const NPC_GUERRERO: NpcDef = {
       },
       eld: {
         paragraphs: [
-          "(Sample text) Give them lots of chances to talk. Sentence frames, partner talk and clear academic vocabulary go a long way. And keep expectations high: our English learners can do rigorous work with the right support.",
+          "Give them lots of chances to talk. Sentence frames, partner talk and clear academic vocabulary go a long way. And keep expectations high: our English learners can do rigorous work with the right support.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -1133,13 +1124,12 @@ export const NPC_NAYFELD: NpcDef = {
     partColors: { "Body:White": NAYFELD_SHIRT, "Legs:Black": "#2e3442" },
   },
   portrait: nayfeldPortrait,
-  // SAMPLE TEXT: replace with Mrs. Nayfeld's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there! I'm Mrs. Nayfeld, the Assistant Principal for our lower school, grades 5 and 6. Welcome to our PD day!",
+          "Hi there! I'm Mrs. Nayfeld, the Assistant Principal for our lower school, grades 5 and 6. Welcome to our PD day!",
           "Heading upstairs? These stairs take you up to the 6th grade classrooms on the walkway.",
         ],
         options: [
@@ -1151,7 +1141,7 @@ export const NPC_NAYFELD: NpcDef = {
       },
       ap: {
         paragraphs: [
-          "(Sample text) I support our 5th and 6th grade teachers and students: visiting classrooms, coaching, helping with student support, and partnering with families so our younger students get off to a strong start.",
+          "I support our 5th and 6th grade teachers and students: visiting classrooms, coaching, helping with student support, and partnering with families so our younger students get off to a strong start.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -1160,7 +1150,7 @@ export const NPC_NAYFELD: NpcDef = {
       },
       first: {
         paragraphs: [
-          "(Sample text) Start in the MPR and take a seat for the welcome. After that, visit the classrooms in any order you like. Your map (press M) shows which ones still have an assignment.",
+          "Start in the MPR and take a seat for the welcome. After that, visit the classrooms in any order you like. Your map (press M) shows which ones still have an assignment.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -1169,7 +1159,7 @@ export const NPC_NAYFELD: NpcDef = {
       },
       tips: {
         paragraphs: [
-          "(Sample text) Grab a backpack in the MPR so you can carry your things, and keep an eye on your student agenda to see what's left. And take your time: every classroom has something great to share!",
+          "Grab a backpack in the MPR so you can carry your things, and keep an eye on your student agenda to see what's left. And take your time: every classroom has something great to share!",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -1217,13 +1207,12 @@ export const NPC_SOMOZA: NpcDef = {
     polkaDots: { parts: ["Body:Suit"], base: "#8d8a84", dot: "#3a332d", accent: "#e4ddd0", shape: "plaid" },
   },
   portrait: somozaPortrait,
-  // SAMPLE TEXT: replace with Mr. Somoza's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Welcome, welcome! I'm Mr. Somoza, and I teach 7th grade humanities here in LMU!",
+          "Welcome, welcome! I'm Mr. Somoza, and I teach 7th grade humanities here in LMU!",
           "I am SO excited you're here today. History is full of amazing stories, and my students tell them best!",
         ],
         options: [
@@ -1235,7 +1224,7 @@ export const NPC_SOMOZA: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) Right now we're traveling back in time to ancient civilizations! My students read primary sources, talk with partners using sentence frames, and then debate big questions.",
+          "Right now we're traveling back in time to ancient civilizations! My students read primary sources, talk with partners using sentence frames, and then debate big questions.",
           "Every student gets a voice, especially my English learners!",
         ],
         options: [
@@ -1246,7 +1235,7 @@ export const NPC_SOMOZA: NpcDef = {
       },
       excited: {
         paragraphs: [
-          "(Sample text) Because every day is a new adventure! Energy is contagious: bring it, and your students will bring it too.",
+          "Because every day is a new adventure! Energy is contagious: bring it, and your students will bring it too.",
           "And when it's time to go? You'll hear it. My students know it by heart!",
         ],
         options: [
@@ -1298,7 +1287,6 @@ export const NPC_WEBER: NpcDef = {
     polkaDots: { parts: ["Body:White"], base: WEBER_GRAY, dot: "#6f747b", accent: "#8b9097", shape: "ribs" },
   },
   portrait: weberPortrait,
-  // SAMPLE TEXT: replace with Mrs. Weber's real dialogue
   dialog: {
     start: "root",
     nodes: {
@@ -1366,13 +1354,12 @@ export const NPC_DOMINGUEZ: NpcDef = {
     partColors: { White: DOMINGUEZ_BLACK, Tie: DOMINGUEZ_BLACK, "Legs:Suit": "#2a2d33" },
   },
   portrait: dominguezPortrait,
-  // SAMPLE TEXT: replace with Mr. Dominguez's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Welcome to the Music room! I'm Mr. Dominguez, the music teacher. Pull up a chair, the band is warming up.",
+          "Welcome to the Music room! I'm Mr. Dominguez, the music teacher. Pull up a chair, the band is warming up.",
           "Feel free to look around: guitars along the wall, the drum set in the corner, and our wind section right here.",
         ],
         options: [
@@ -1383,7 +1370,7 @@ export const NPC_DOMINGUEZ: NpcDef = {
       },
       about: {
         paragraphs: [
-          "(Sample text) We learn to read music, play instruments, and perform together. Every student can find an instrument they enjoy.",
+          "We learn to read music, play instruments, and perform together. Every student can find an instrument they enjoy.",
           "Music is a language too, so my English learners practice listening, rhythm, and vocabulary every single class.",
         ],
         options: [
@@ -1392,14 +1379,14 @@ export const NPC_DOMINGUEZ: NpcDef = {
         ],
       },
       playing: {
-        paragraphs: ["(Sample text) Just a warm-up! Scales first, then the song we're performing at the winter concert."],
+        paragraphs: ["Just a warm-up! Scales first, then the song we're performing at the winter concert."],
         options: [
           { label: "I have another question", next: "root" },
           { label: "Thanks, Mr. Dominguez!", next: "bye" },
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Thanks for stopping by! Keep the music going. \uD83C\uDFB5"],
+        paragraphs: ["Thanks for stopping by! Keep the music going. \uD83C\uDFB5"],
         options: [{ label: "See you, Mr. Dominguez!" }],
       },
     },
@@ -1442,13 +1429,12 @@ export const NPC_LARK: NpcDef = {
     polkaDots: { parts: ["Body:Suit"], base: "#18181b", dot: "#f1f1ef", shape: "sleeves" },
   },
   portrait: larkPortrait,
-  // SAMPLE TEXT: replace with Mr. Lark's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Welcome to the Theatre! I'm Mr. Lark, the theatre teacher. Have a seat, rehearsal is about to begin.",
+          "Welcome to the Theatre! I'm Mr. Lark, the theatre teacher. Have a seat, rehearsal is about to begin.",
           "See the colored tape on the stage? Those are our spike marks: every actor knows exactly where to stand.",
         ],
         options: [
@@ -1459,7 +1445,7 @@ export const NPC_LARK: NpcDef = {
       },
       about: {
         paragraphs: [
-          "(Sample text) Our students rehearse plays, practice public speaking, and put on shows for the whole school. It's a great place to try something new.",
+          "Our students rehearse plays, practice public speaking, and put on shows for the whole school. It's a great place to try something new.",
           "Theatre is wonderful for English learners: they practice speaking, listening, and expression, all with a script to support them.",
         ],
         options: [
@@ -1469,7 +1455,7 @@ export const NPC_LARK: NpcDef = {
       },
       tape: {
         paragraphs: [
-          "(Sample text) Each color is a different actor or a different scene. When the lights go down, you find your color and hit your mark.",
+          "Each color is a different actor or a different scene. When the lights go down, you find your color and hit your mark.",
           "Upstage is the back, downstage is the front, and stage left is the actor's left. Check the poster on the wall!",
         ],
         options: [
@@ -1478,7 +1464,7 @@ export const NPC_LARK: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Break a leg out there! \uD83C\uDFAD"],
+        paragraphs: ["Break a leg out there! \uD83C\uDFAD"],
         options: [{ label: "See you, Mr. Lark!" }],
       },
     },
@@ -1517,13 +1503,12 @@ export const NPC_GILLETT: NpcDef = {
     partColors: { "Body:White": GILLETT_BLACK, "Legs:Orange": "#2a3142" },
   },
   portrait: gillettPortrait,
-  // SAMPLE TEXT: replace with Ms. Gillett's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome! I'm Ms. Gillett, and I teach 6th grade English here in USC.",
+          "Hi, welcome! I'm Ms. Gillett, and I teach 6th grade English here in USC.",
           "Your assignment is ready whenever you are. Come on in!",
         ],
         options: [
@@ -1534,7 +1519,7 @@ export const NPC_GILLETT: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're reading closely and looking at how characters change over the course of a story. My students back up their ideas with evidence from the text.",
+          "We're reading closely and looking at how characters change over the course of a story. My students back up their ideas with evidence from the text.",
           "Lots of partner talk with sentence frames, so every student, especially my English learners, has a voice in our discussions.",
         ],
         options: [
@@ -1544,7 +1529,7 @@ export const NPC_GILLETT: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Have a great day! Enjoy visiting the other classrooms."],
+        paragraphs: ["Have a great day! Enjoy visiting the other classrooms."],
         options: [{ label: "See you, Ms. Gillett!" }],
       },
     },
@@ -1586,13 +1571,12 @@ export const NPC_NORORI: NpcDef = {
     shoeColor: "#1f1f24",
   },
   portrait: noroPortrait,
-  // SAMPLE TEXT: replace with Mr. Norori's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hey, welcome in! I'm Mr. Norori, and I teach 6th grade humanities here in UCLA.",
+          "Hey, welcome in! I'm Mr. Norori, and I teach 6th grade humanities here in UCLA.",
           "Your assignment is ready whenever you are. Make yourself comfortable.",
         ],
         options: [
@@ -1603,7 +1587,7 @@ export const NPC_NORORI: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're exploring ancient civilizations: how people lived, what they believed, and how their ideas still shape our world today.",
+          "We're exploring ancient civilizations: how people lived, what they believed, and how their ideas still shape our world today.",
           "My students analyze primary sources and discuss them with partners using sentence frames, so everyone, including my English learners, can share their thinking.",
         ],
         options: [
@@ -1613,7 +1597,7 @@ export const NPC_NORORI: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Take care! Enjoy the rest of the classrooms."],
+        paragraphs: ["Take care! Enjoy the rest of the classrooms."],
         options: [{ label: "See you, Mr. Norori!" }],
       },
     },
@@ -1655,7 +1639,6 @@ export const NPC_RAMIREZ: NpcDef = {
     polkaDots: { parts: ["Body:Suit", "Body:White", "Body:Tie"], base: RAMIREZ_BLUE, dot: "#a5614c", accent: "#d8c7ad", shape: "diamonds" },
   },
   portrait: ramirezPortrait,
-  // SAMPLE TEXT: replace with Mr. Ramirez's real dialogue
   dialog: {
     start: "root",
     nodes: {
@@ -1723,13 +1706,12 @@ export const NPC_MARTINEZ: NpcDef = {
     partColors: { "Body:White": MARTINEZ_BLUE, "Legs:Orange": "#2a3142" },
   },
   portrait: martinezPortrait,
-  // SAMPLE TEXT: replace with Ms. Martinez's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome! I'm Ms. Martinez, and I teach 7th grade math here in CSUN.",
+          "Hi, welcome! I'm Ms. Martinez, and I teach 7th grade math here in CSUN.",
           "Your assignment is ready whenever you are. Come on in!",
         ],
         options: [
@@ -1740,7 +1722,7 @@ export const NPC_MARTINEZ: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're working on slope and linear equations: finding patterns in tables and graphs and writing the equation that describes them.",
+          "We're working on slope and linear equations: finding patterns in tables and graphs and writing the equation that describes them.",
           "My students explain their strategies to a partner using math sentence frames, so everyone, especially my English learners, practices the language of math.",
         ],
         options: [
@@ -1750,7 +1732,7 @@ export const NPC_MARTINEZ: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Have a great day! Good luck with the rest of the classrooms."],
+        paragraphs: ["Have a great day! Good luck with the rest of the classrooms."],
         options: [{ label: "See you, Ms. Martinez!" }],
       },
     },
@@ -1790,13 +1772,12 @@ export const NPC_TRAE: NpcDef = {
     polkaDots: { parts: ["Body:Black", "Body:White"], base: "#f2f5f0", dot: "#4f8f5f", shape: "stripes" },
   },
   portrait: traePortrait,
-  // SAMPLE TEXT: replace with Mrs. Trae's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hello and welcome! I'm Mrs. Trae. I've been here since the very beginning: I'm one of Valor's founding members.",
+          "Hello and welcome! I'm Mrs. Trae. I've been here since the very beginning: I'm one of Valor's founding members.",
           "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. My room's assignment is on the whiteboard upstairs!",
         ],
         options: [
@@ -1806,7 +1787,7 @@ export const NPC_TRAE: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're learning how plants make their own food from sunlight, water, and air, and how energy moves through an ecosystem.",
+          "We're learning how plants make their own food from sunlight, water, and air, and how energy moves through an ecosystem.",
           "My students observe, record what they see in their science journals, and explain it to a partner with sentence frames. Every student is a scientist here, especially my English learners!",
         ],
         options: [
@@ -1815,7 +1796,7 @@ export const NPC_TRAE: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Thanks for visiting! Have a wonderful day."],
+        paragraphs: ["Thanks for visiting! Have a wonderful day."],
         options: [{ label: "See you, Mrs. Trae!" }],
       },
     },
@@ -1854,13 +1835,12 @@ export const NPC_BAKOO: NpcDef = {
     partColors: { "Body:White": BAKOO_NAVY, "Legs:Orange": "#2a2f3a" },
   },
   portrait: bakooPortrait,
-  // SAMPLE TEXT: replace with Ms. Bakoo's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there, welcome! I'm Ms. Bakoo, and I teach 7th grade science here in UCLA.",
+          "Hi there, welcome! I'm Ms. Bakoo, and I teach 7th grade science here in UCLA.",
           "Your assignment is ready whenever you are. Come on in and explore!",
         ],
         options: [
@@ -1871,7 +1851,7 @@ export const NPC_BAKOO: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're studying how living things get and use energy: photosynthesis in plants and cellular respiration in our own cells.",
+          "We're studying how living things get and use energy: photosynthesis in plants and cellular respiration in our own cells.",
           "My students run labs, record their data, and explain their findings to a partner with sentence frames, so everyone, especially my English learners, talks like a scientist.",
         ],
         options: [
@@ -1881,7 +1861,7 @@ export const NPC_BAKOO: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Thanks for stopping by! Enjoy the rest of your day."],
+        paragraphs: ["Thanks for stopping by! Enjoy the rest of your day."],
         options: [{ label: "See you, Ms. Bakoo!" }],
       },
     },
@@ -1922,13 +1902,12 @@ export const NPC_GETIS: NpcDef = {
     polkaDots: { parts: ["Body:Black"], base: GETIS_CORAL, dot: "#2f5f8a", accent: "#e8c64f", shape: "dots" },
   },
   portrait: getisPortrait,
-  // SAMPLE TEXT: replace with Ms. Getis's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there, welcome! I'm Ms. Getis, and I teach 5th grade English here in UCLA.",
+          "Hi there, welcome! I'm Ms. Getis, and I teach 5th grade English here in UCLA.",
           "Your assignment is ready whenever you are. Come on in!",
         ],
         options: [
@@ -1939,7 +1918,7 @@ export const NPC_GETIS: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're reading stories together and talking about how characters think and feel, using clues from the text to explain our ideas.",
+          "We're reading stories together and talking about how characters think and feel, using clues from the text to explain our ideas.",
           "My 5th graders practice with partners and sentence frames every day, and it's amazing to watch my English learners grow their confidence!",
         ],
         options: [
@@ -1949,7 +1928,7 @@ export const NPC_GETIS: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Have a wonderful day! Enjoy the rest of the classrooms."],
+        paragraphs: ["Have a wonderful day! Enjoy the rest of the classrooms."],
         options: [{ label: "See you, Ms. Getis!" }],
       },
     },
@@ -1990,13 +1969,12 @@ export const NPC_MARTINEZ_CS: NpcDef = {
     polkaDots: { parts: ["Body:Suit"], base: MR_MARTINEZ_NAVY, dot: "#8fa3c4", shape: "hstripes" },
   },
   portrait: mrMartinezPortrait,
-  // SAMPLE TEXT (greeting / role): replace with Mr. Martinez's real words. The handout content is in handout.ts.
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome! I'm Mr. Martinez, the Community Schools Manager here at Valor.",
+          "Hi, welcome! I'm Mr. Martinez, the Community Schools Manager here at Valor.",
           "This table is all about partnering with our families and our community to help our multilingual learners thrive. Take a look around, and grab a handout!",
         ],
         options: [
@@ -2008,7 +1986,7 @@ export const NPC_MARTINEZ_CS: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Sample text) I connect our school with families and community partners: health and food resources, adult ESL classes, family workshops, and after-school programs.",
+          "I connect our school with families and community partners: health and food resources, adult ESL classes, family workshops, and after-school programs.",
           "I also support our ELAC so families have a real voice in decisions. When students' basic needs are met and their families feel welcome, they can focus on learning.",
         ],
         options: [
@@ -2029,7 +2007,7 @@ export const NPC_MARTINEZ_CS: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Thanks for stopping by! Remember: families are our partners."],
+        paragraphs: ["Thanks for stopping by! Remember: families are our partners."],
         options: [{ label: "See you, Mr. Martinez!" }],
       },
     },
@@ -2068,13 +2046,12 @@ export const NPC_DELMA: NpcDef = {
     partColors: { "Body:White": "#1b1c20", "Legs:Orange": "#25272d" },
   },
   portrait: delmaPortrait,
-  // SAMPLE TEXT: replace with Delma's real words
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi! I'm Delma, the Dean of Operations. Welcome to the food truck!",
+          "Hi! I'm Delma, the Dean of Operations. Welcome to the food truck!",
           "We've got warm burritos today, and a vegan option too. What can I get you?",
         ],
         options: [
@@ -2087,7 +2064,7 @@ export const NPC_DELMA: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Sample text) I keep the campus running: facilities, safety, schedules, lunch, supplies, and events like today. If it needs to happen on campus, it probably comes through me!",
+          "I keep the campus running: facilities, safety, schedules, lunch, supplies, and events like today. If it needs to happen on campus, it probably comes through me!",
           "And if you ever lose your Stanley cup or throw it away, come see me: I've got new ones.",
         ],
         options: [
@@ -2097,7 +2074,7 @@ export const NPC_DELMA: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Enjoy the rest of your day! Come back if you get hungry."],
+        paragraphs: ["Enjoy the rest of your day! Come back if you get hungry."],
         options: [{ label: "See you, Delma!" }],
       },
     },
@@ -2133,7 +2110,6 @@ export const NPC_RAQUEL: NpcDef = {
     partColors: { "Body:White": "#1b1c20", "Legs:Orange": "#25272d" },
   },
   portrait: raquelPortrait,
-  // SAMPLE TEXT (in Spanish: Raquel only speaks Spanish): replace with Raquel's real words
   dialog: {
     start: "root",
     nodes: {
@@ -2198,13 +2174,12 @@ export const NPC_APARICIO: NpcDef = {
     partColors: { "Body:White": APARICIO_NAVY, "Legs:Orange": "#25272d" },
   },
   portrait: aparicioPortrait,
-  // SAMPLE TEXT: replace with Ms. Aparicio's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi, welcome in! I'm Ms. Aparicio, and I teach 6th grade math here in CSUN.",
+          "Hi, welcome in! I'm Ms. Aparicio, and I teach 6th grade math here in CSUN.",
           "Your assignment is ready whenever you are. Make yourself comfortable!",
         ],
         options: [
@@ -2215,7 +2190,7 @@ export const NPC_APARICIO: NpcDef = {
       },
       learn: {
         paragraphs: [
-          "(Sample text) We're working with ratios and rates: comparing quantities in tables, tape diagrams, and real-life problems like recipes and unit prices.",
+          "We're working with ratios and rates: comparing quantities in tables, tape diagrams, and real-life problems like recipes and unit prices.",
           "My students explain their thinking to a partner with math sentence frames, so everyone, especially my English learners, builds the language of math.",
         ],
         options: [
@@ -2225,7 +2200,7 @@ export const NPC_APARICIO: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Have a great day! Enjoy the rest of the classrooms."],
+        paragraphs: ["Have a great day! Enjoy the rest of the classrooms."],
         options: [{ label: "See you, Ms. Aparicio!" }],
       },
     },
@@ -2266,13 +2241,12 @@ export const NPC_CARRERA: NpcDef = {
     polkaDots: { parts: ["Body:Black"], base: "#e8a7b4", dot: "#3a3036", accent: "#f7f1ef", shape: "tweed" },
   },
   portrait: carreraPortrait,
-  // SAMPLE TEXT: replace with Ms. Carrera's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there! I'm Ms. Carrera, the 7th grade IET. Just taking a quick break between classes.",
+          "Hi there! I'm Ms. Carrera, the 7th grade IET. Just taking a quick break between classes.",
           "Have you visited the 7th grade classrooms yet? They're all right here on this walkway.",
         ],
         options: [
@@ -2283,7 +2257,7 @@ export const NPC_CARRERA: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Sample text) I'm an Inclusion / Education Specialist Teacher: I support our students with IEPs, co-teach with the general education teachers, and make sure every lesson is accessible.",
+          "I'm an Inclusion / Education Specialist Teacher: I support our students with IEPs, co-teach with the general education teachers, and make sure every lesson is accessible.",
           "Scaffolds that help my students, like visuals, sentence frames and chunked directions, help our English learners too. Good support is good teaching for everyone!",
         ],
         options: [
@@ -2293,7 +2267,7 @@ export const NPC_CARRERA: NpcDef = {
       },
       tips: {
         paragraphs: [
-          "(Sample text) Look for how each teacher builds in partner talk. And watch for the small supports on the walls and whiteboards: they make a big difference!",
+          "Look for how each teacher builds in partner talk. And watch for the small supports on the walls and whiteboards: they make a big difference!",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -2301,7 +2275,7 @@ export const NPC_CARRERA: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Enjoy your visits! See you around."],
+        paragraphs: ["Enjoy your visits! See you around."],
         options: [{ label: "See you, Ms. Carrera!" }],
       },
     },
@@ -2439,7 +2413,6 @@ export const NPC_MARIA: NpcDef = {
     partColors: { "Body:White": "#2557c9", "Legs:Black": "#25272d" },
   },
   portrait: mariaPortrait,
-  // SAMPLE TEXT (mostly Spanish, a little English): replace with Maria's real words
   dialog: {
     start: "root",
     nodes: {
@@ -2506,13 +2479,12 @@ export const NPC_QUINTANA: NpcDef = {
     polkaDots: { parts: ["Body:Black", "Body:White"], base: QUINTANA_NAVY, dot: "#6b7799", shape: "stripes" },
   },
   portrait: quintanaPortrait,
-  // SAMPLE TEXT: replace with Ms. Quintana's real dialogue
   dialog: {
     start: "root",
     nodes: {
       root: {
         paragraphs: [
-          "(Sample text) Hi there! I'm Ms. Quintana, the school psychologist. Have a seat if you'd like!",
+          "Hi there! I'm Ms. Quintana, the school psychologist. Have a seat if you'd like!",
           "I'm just catching my breath between student meetings. How's your PD day going?",
         ],
         options: [
@@ -2524,7 +2496,7 @@ export const NPC_QUINTANA: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Sample text) I support students' learning and mental health: assessments for special education, counseling, crisis support, and working with teachers and families on plans that help students succeed.",
+          "I support students' learning and mental health: assessments for special education, counseling, crisis support, and working with teachers and families on plans that help students succeed.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -2533,7 +2505,7 @@ export const NPC_QUINTANA: NpcDef = {
       },
       mll: {
         paragraphs: [
-          "(Sample text) Carefully! When an English learner is struggling, the first question is whether it's language, learning, or something else, like trauma or adjusting to a new country.",
+          "Carefully! When an English learner is struggling, the first question is whether it's language, learning, or something else, like trauma or adjusting to a new country.",
           "I look at progress in both languages, use interpreters with families, and choose assessments that are fair for students learning English. Learning a new language is never a disability.",
         ],
         options: [
@@ -2543,7 +2515,7 @@ export const NPC_QUINTANA: NpcDef = {
       },
       tip: {
         paragraphs: [
-          "(Sample text) Connection first. A warm greeting at the door, knowing each student's name and story, and a calm, predictable classroom go a long way, especially for newcomers who have been through big changes.",
+          "Connection first. A warm greeting at the door, knowing each student's name and story, and a calm, predictable classroom go a long way, especially for newcomers who have been through big changes.",
         ],
         options: [
           { label: "I have another question", next: "root" },
@@ -2551,7 +2523,7 @@ export const NPC_QUINTANA: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Sample text) Take care of yourself today too! See you around."],
+        paragraphs: ["Take care of yourself today too! See you around."],
         options: [{ label: "See you, Ms. Quintana!" }],
       },
     },
@@ -2589,7 +2561,6 @@ export const NPC_NELLY: NpcDef = {
     polkaDots: { parts: ["Body:White"], base: "#8b6cc4", dot: "#f3ead8", accent: "#2b2440", shape: "dots" },
   },
   portrait: nellyPortrait,
-  // SAMPLE TEXT (Spanish only): replace with Nelly's real words
   dialog: {
     start: "root",
     nodes: {
@@ -2762,32 +2733,32 @@ const ATTENDEES: Attendee[] = [
   {
     id: "npc-attendee-1", title: "6th Grade Teacher", homeroom: "CSUN", table: [400, 400], side: -1, dz: -0.6,
     look: { gender: "feminine", look: "fem-casual", hairStyle: "f-wavy", hairColor: "#2b1b12", skinTone: "#C68E5E", glasses: "round", glassesColor: "#3b2a1e", shoes: "sneakers" },
-    lines: ["(Sample text) Hi! I'm saving this seat for my co-teacher. Have you visited any classrooms yet?", "I heard the sentence frames in the 7th grade rooms are great for academic talk."],
+    lines: ["Hi! I'm saving this seat for my co-teacher. Have you visited any classrooms yet?", "I heard the sentence frames in the 7th grade rooms are great for academic talk."],
   },
   {
     id: "npc-attendee-2", title: "7th Grade Teacher", homeroom: "LMU", table: [400, 400], side: 1, dz: 1.8,
     look: { gender: "masculine", look: "masc-tee", hairStyle: "m-suit", hairColor: "#141414", skinTone: "#7A4A2E", facialHair: "goatee", shoes: "sneakers" },
-    lines: ["(Sample text) Morning! I'm just finishing my notes from the welcome.", "Tip: your student agenda keeps track of every assignment you still need."],
+    lines: ["Morning! I'm just finishing my notes from the welcome.", "Tip: your student agenda keeps track of every assignment you still need."],
   },
   {
     id: "npc-attendee-3", title: "5th Grade Teacher", homeroom: "UCLA", table: [405.5, 405], side: 1, dz: -0.6,
     look: { gender: "feminine", look: "fem-suit", hairStyle: "f-long", hairColor: "#141414", skinTone: "#EBC7A4", shoes: "dress", shoeColor: "#1f1f24" },
-    lines: ["(Sample text) Hello! This is my favorite PD day of the year.", "I'm trying a few of these strategies with my newcomers next week."],
+    lines: ["Hello! This is my favorite PD day of the year.", "I'm trying a few of these strategies with my newcomers next week."],
   },
   {
     id: "npc-attendee-4", title: "8th Grade Teacher", homeroom: "USC", table: [405.5, 405], side: -1, dz: 0.6,
     look: { gender: "masculine", look: "masc-hoodie", hairStyle: "m-explorer", hairColor: "#6b4a2b", skinTone: "#F1C9A5", facialHair: "beard", glasses: "rect", glassesColor: "#1f1f24", shoes: "work" },
-    lines: ["(Sample text) Hey there. Grab a backpack by the doors if you haven't yet: you'll want somewhere to keep your things.", "See you out in the classrooms!"],
+    lines: ["Hey there. Grab a backpack by the doors if you haven't yet: you'll want somewhere to keep your things.", "See you out in the classrooms!"],
   },
   {
     id: "npc-attendee-5", title: "Instructional Coach", homeroom: "LMU", table: [394.5, 405], side: -1, dz: 1.8,
     look: { gender: "feminine", look: "fem-dress", hairStyle: "f-cadet", hairColor: "#1c1410", skinTone: "#A86B45", shoes: "sneakers" },
-    lines: ["(Sample text) Hi! I'm one of the coaches today. Let me know if you have any questions.", "The map (press M) shows which classrooms still have an assignment."],
+    lines: ["Hi! I'm one of the coaches today. Let me know if you have any questions.", "The map (press M) shows which classrooms still have an assignment."],
   },
   {
     id: "npc-attendee-6", title: "6th Grade Teacher", homeroom: "CSUN", table: [405.5, 395], side: -1, dz: -1.8,
     look: { gender: "masculine", look: "masc-tee", hairStyle: "m-beach", hairColor: "#2b1b12", skinTone: "#B07A52", facialHair: "moustache", shoes: "sneakers" },
-    lines: ["(Sample text) Hey! First time at Valor's PD? You'll love it.", "Don't forget to fill your water bottle at the fountain. It's a long day!"],
+    lines: ["Hey! First time at Valor's PD? You'll love it.", "Don't forget to fill your water bottle at the fountain. It's a long day!"],
   },
 ];
 
