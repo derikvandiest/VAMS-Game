@@ -1,4 +1,4 @@
-import { openLesson, hasLesson } from "./lessons";
+import { openLesson, hasLesson, isLessonOpen } from "./lessons";
 import type { DialogTree } from "./dialog";
 import * as THREE from "three";
 import layout from "../../content/layout.json";
@@ -343,6 +343,89 @@ export function startPlaceholderScene(
         yBase: 0,
         yTop: 0.20,
       });
+    }
+  }
+
+  // --- EV chargers: the first 5 stalls to the right of the main entrance gate (as you face it from the lot), each with
+  // a charging pedestal at the head of the stall on the sidewalk edge, its cable hooked on the side, and a green
+  // "EV" stencil on the asphalt
+  {
+    const evTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 128;
+      const g = c.getContext("2d")!;
+      g.fillStyle = "rgba(22,163,74,0.85)";
+      g.fillRect(8, 8, 112, 112);
+      g.fillStyle = "#ffffff";
+      g.font = "bold 54px sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("EV", 64, 66);
+      return new THREE.CanvasTexture(c);
+    })();
+    const screenTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 48;
+      const g = c.getContext("2d")!;
+      g.fillStyle = "#0b1f17";
+      g.fillRect(0, 0, 64, 48);
+      g.fillStyle = "#4ade80";
+      g.fillRect(8, 30, 48, 6);
+      g.font = "bold 14px sans-serif";
+      g.textAlign = "center";
+      g.fillText("⚡ READY", 32, 20);
+      return new THREE.CanvasTexture(c);
+    })();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeef2f5, roughness: 0.45, metalness: 0.2 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.5 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.6 });
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+    const evMat = new THREE.MeshStandardMaterial({ map: evTex, transparent: true, roughness: 0.9, depthWrite: false });
+    const baseGeo = new THREE.BoxGeometry(0.5, 0.1, 0.42);
+    const bodyGeo = new THREE.BoxGeometry(0.3, 1.35, 0.36);
+    const stripeGeo = new THREE.BoxGeometry(0.305, 0.08, 0.365);
+    const screenGeo = new THREE.PlaneGeometry(0.22, 0.16);
+    const holsterGeo = new THREE.BoxGeometry(0.08, 0.16, 0.1);
+    const plugGeo = new THREE.CylinderGeometry(0.035, 0.03, 0.18, 10);
+    const cableGeo = new THREE.TorusGeometry(0.16, 0.018, 6, 20, Math.PI * 1.5);
+    const evGeo = new THREE.PlaneGeometry(1.1, 1.1);
+    const EV_X = -32.75; // on the sidewalk edge, facing the cars (west)
+    for (const spotZ of [-1.6, 1.25, 4.1, 6.95, 9.8]) {
+      const ch = new THREE.Group();
+      ch.position.set(EV_X, 0.04, spotZ);
+      const base = new THREE.Mesh(baseGeo, darkMat);
+      base.position.y = 0.05;
+      const body = new THREE.Mesh(bodyGeo, bodyMat);
+      body.position.y = 0.1 + 0.675;
+      body.castShadow = true;
+      const stripe = new THREE.Mesh(stripeGeo, trimMat);
+      stripe.position.y = 1.3;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.4), darkMat);
+      cap.position.y = 1.475;
+      const screen = new THREE.Mesh(screenGeo, screenMat);
+      screen.rotation.y = -Math.PI / 2;
+      screen.position.set(-0.152, 1.05, 0);
+      // the connector in its holster on the side, with the coiled cable hanging below it
+      const holster = new THREE.Mesh(holsterGeo, darkMat);
+      holster.position.set(-0.05, 0.85, 0.22);
+      const plug = new THREE.Mesh(plugGeo, darkMat);
+      plug.position.set(-0.05, 0.92, 0.25);
+      plug.rotation.z = 0.3;
+      const cable = new THREE.Mesh(cableGeo, darkMat);
+      cable.rotation.y = Math.PI / 2;
+      cable.rotation.z = Math.PI * 0.75;
+      cable.position.set(-0.05, 0.62, 0.27);
+      ch.add(base, body, stripe, cap, screen, holster, plug, cable);
+      scene.add(ch);
+      buildingSolids.push({ x: EV_X, z: spotZ, w: 0.5, d: 0.45, yBase: 0, yTop: 1.5 });
+
+      const stencil = new THREE.Mesh(evGeo, evMat);
+      stencil.rotation.x = -Math.PI / 2;
+      stencil.rotation.z = -Math.PI / 2; // reads from a car pulling in
+      stencil.position.set(-38.6, 0.027, spotZ);
+      scene.add(stencil);
     }
   }
 
@@ -8292,6 +8375,77 @@ export function startPlaceholderScene(
   const seatedPosX = (c: ChairSlot): number => c.chairX - Math.sin(c.facingAngle) * 0.08;
   const seatedPosZ = (c: ChairSlot): number => c.chairZ - Math.cos(c.facingAngle) * 0.08;
 
+  // --- Mrs. Trae's room: she's out on campus, so her class's presentation (the assignment) is on the Chromebook on
+  // every student desk. Sitting at a desk opens it; C opens it again while seated.
+  const CHROMEBOOK_ROOM = "5th-usc-science";
+  const deskLaptopsBuilt = new Set<string>();
+  function addDeskChromebooks(inst: { id: string; group: THREE.Group; chairs: ChairSlot[] }): void {
+    if (deskLaptopsBuilt.has(inst.id)) return;
+    deskLaptopsBuilt.add(inst.id);
+    const screenTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 80;
+      const g = c.getContext("2d")!;
+      const grad = g.createLinearGradient(0, 0, 128, 80);
+      grad.addColorStop(0, "#1a73e8");
+      grad.addColorStop(1, "#188038");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 128, 80);
+      g.fillStyle = "rgba(255,255,255,0.92)";
+      g.fillRect(14, 16, 100, 44);
+      g.fillStyle = "#1e3a8a";
+      g.font = "bold 13px sans-serif";
+      g.textAlign = "center";
+      g.fillText("ELPAC &", 64, 34);
+      g.fillText("Reclassification", 64, 51);
+      g.fillStyle = "#202124";
+      g.fillRect(0, 72, 128, 8);
+      return new THREE.CanvasTexture(c);
+    })();
+    const shellMat = new THREE.MeshStandardMaterial({ color: 0x3c4043, roughness: 0.5, metalness: 0.3 });
+    const keysMat = new THREE.MeshStandardMaterial({ color: 0x202124, roughness: 0.8 });
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+    const baseGeo = new THREE.BoxGeometry(0.32, 0.018, 0.22);
+    const keysGeo = new THREE.PlaneGeometry(0.27, 0.1);
+    const lidGeo = new THREE.BoxGeometry(0.32, 0.21, 0.012);
+    const screenGeo = new THREE.PlaneGeometry(0.29, 0.18);
+    for (const c of inst.chairs.slice(1)) { // the first chair is the teacher's
+      const lap = new THREE.Group();
+      const base = new THREE.Mesh(baseGeo, shellMat);
+      base.position.y = 0.009;
+      base.castShadow = true;
+      const keys = new THREE.Mesh(keysGeo, keysMat);
+      keys.rotation.x = -Math.PI / 2;
+      keys.position.set(0, 0.0185, 0.02);
+      const hinge = new THREE.Group(); // the lid swings open from the back edge, screen toward the student
+      hinge.position.set(0, 0.018, 0.105);
+      hinge.rotation.x = 0.25;
+      const lid = new THREE.Mesh(lidGeo, shellMat);
+      lid.position.set(0, 0.105, 0);
+      lid.castShadow = true;
+      const screen = new THREE.Mesh(screenGeo, screenMat);
+      screen.rotation.y = Math.PI;
+      screen.position.set(0, 0.105, -0.0065);
+      hinge.add(lid, screen);
+      lap.add(base, keys, hinge);
+      lap.position.set(c.tableX, 0.8, c.tableZ);
+      lap.rotation.y = c.facingAngle; // facing the student's seat
+      inst.group.add(lap);
+    }
+  }
+  const atChromebookDesk = (): boolean =>
+    !!seatedChair && currentClassroom?.id === CHROMEBOOK_ROOM && currentClassroom.chairs.indexOf(seatedChair) > 0;
+  /** Open the presentation on this desk's Chromebook */
+  function openDeskChromebook(): void {
+    if (!currentClassroom || isLessonOpen()) return;
+    const objectiveId = roomById(currentClassroom.id)?.objectiveId;
+    const done = !!objectiveId && !!loadSlot(getActiveSlotId())?.objectives.completedIds.includes(objectiveId);
+    openLesson(currentClassroom.id, done, () => {
+      if (objectiveId) (window as any).__completeObjective?.(objectiveId);
+    });
+  }
+
   function openAssignment(): void {
     if (!currentClassroom) return;
     takeRandomSeat(); // working on the assignment happens at a desk; stand up any time (E or move)
@@ -8423,6 +8577,7 @@ export function startPlaceholderScene(
       for (const c of inst.chairs) {
         if (!chairSlots.includes(c)) chairSlots.push(c);
       }
+      if (roomId === CHROMEBOOK_ROOM) addDeskChromebooks(inst);
       player.position.set(inst.spawnX, 0, inst.spawnZ);
       player.rotation.y = 0; // Face North toward front of classroom
       camAngle = 0.35; // Look down into classroom
@@ -8639,6 +8794,9 @@ export function startPlaceholderScene(
     leftElbowPivot.rotation.set(-0.62, 0.12, 0);
     rightElbowPivot.rotation.set(-0.62, -0.12, 0);
     rig.syncSkeleton?.();
+
+    // Mrs. Trae's room: sitting down at a student desk opens its Chromebook
+    if (atChromebookDesk()) openDeskChromebook();
 
     // Objective 1: sitting at a table in the MPR completes it and shows the welcome pop-up (first time only)
     if (inMprRoom && mprChairs.includes(chair)) {
@@ -8881,6 +9039,10 @@ export function startPlaceholderScene(
     }
     // E is the action key: stand up / leave the car, shoot a held basketball, use doors and the gate,
     // press the car reset button, sit in a chair or get into a car.
+    if (e.code === "KeyC" && atChromebookDesk() && !isLessonOpen()) {
+      openDeskChromebook();
+      return;
+    }
     if (e.code === "KeyE") {
       e.preventDefault();
       const distToCarResetBtn = Math.hypot(player.position.x - CAR_RESET_BTN_X, player.position.z - CAR_RESET_BTN_Z);
@@ -10567,7 +10729,7 @@ export function startPlaceholderScene(
       const icon = drivingCar.type === "van" ? "🚐" : drivingCar.type === "electric" ? "⚡" : drivingCar.type === "suv" ? "🚙" : "🚗";
       hintText = `${icon} Driving ${drivingCar.name} (${mph} MPH) · W/S: Gas/Brake · A/D: Steer · Shift: Boost · E: Exit car`;
     } else if (seatedChair) {
-      hintText = "Press E or WASD to stand up";
+      hintText = atChromebookDesk() ? "Press C to open the Chromebook 💻 · E or WASD to stand up" : "Press E or WASD to stand up";
     } else {
       const distToCarResetBtn = Math.hypot(player.position.x - CAR_RESET_BTN_X, player.position.z - CAR_RESET_BTN_Z);
       let nearestChairDist = 999;
@@ -10612,7 +10774,7 @@ export function startPlaceholderScene(
       } else if (nearBallCart() && !bballHeld) {
         hintText = "Press E to grab a basketball 🏀";
       } else if (nearestChairDist <= 1.8) {
-        hintText = "Press E to take a seat 🪑";
+        hintText = currentClassroom?.id === CHROMEBOOK_ROOM ? "Press E to sit and use the Chromebook 💻" : "Press E to take a seat 🪑";
       } else if (nearestCarDist <= 3.8 && nearestCar) {
         const icon = nearestCar.type === "van" ? "🚐" : nearestCar.type === "suv" ? "🚙" : nearestCar.type === "electric" ? "⚡" : "🚗";
         hintText = `Press E to drive the ${nearestCar.name} ${icon}`;

@@ -3457,3 +3457,51 @@ button.al-read:hover { background: #ede9fe; }
 #access-gate .ag-go:hover { background: #a42a28; }
 #access-gate .ag-help { margin: 8px 0 0; font-size: 12px; color: #94a3b8; }
 #access-gate .ag-shake { animation: lo-shake 0.45s; }
+
+/* --- Lessons shown on a Chromebook (Mrs. Trae's room): a laptop frame around the lesson --- */
+.lo-cb .lo-laptop { display: flex; flex-direction: column; align-items: center; }
+.lo-cb .lo-bezel { position: relative; background: #202124; padding: 16px 14px 12px; border-radius: 18px 18px 6px 6px; box-shadow: 0 24px 70px rgba(0,0,0,0.55); }
+.lo-cb .lo-cam { position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3c4043; }
+.lo-cb .lo-wrap { width: min(880px, 92vw); height: min(700px, calc(100vh - 54px)); border-radius: 4px; box-shadow: none; }
+.lo-cb .lo-main { padding: 10px 22px 12px; }
+.lo-cb .lo-main h2 { margin: 8px 0 6px; font-size: 19px; }
+.lo-cb .lo-weber img { width: 52px; height: 52px; }
+.lo-cb .lo-bubble { padding: 7px 12px; }
+.lo-cb .lo-foot { padding: 9px 16px; }
+.lo-cb .lo-badge { padding: 8px 16px; }
+.lo-cb .lo-badge span { font-size: 34px; }
+.lo-cb .lo-reveal { margin-top: 10px; padding: 6px 14px; }
+.lo-cb .lo-reveal p { margin: 4px 0; }
+.lo-cb .lo-top { background: linear-gradient(135deg, #1a73e8, #188038); }
+.lo-cb .lo-hinge { width: calc(100% + 60px); max-width: 98vw; height: 14px; background: linear-gradient(#c4c7c5, #8e918f); border-radius: 0 0 14px 14px; position: relative; }
+.lo-cb .lo-hinge::after { content: ""; position: absolute; top: 0; left: 50%; width: 110px; margin-left: -55px; height: 6px; background: #9aa0a6; border-radius: 0 0 8px 8px; }
+
+/* --- The ELPAC & Reclassification lesson --- */
+.el-news { display: flex; flex-direction: column; gap: 2px; background: linear-gradient(135deg, #7f1d1d, #b91c1c); color: #fff; border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+.el-news b { font-size: 19px; letter-spacing: 0.5px; }
+.el-news small { opacity: 0.85; }
+.el-live { font-size: 11px; font-weight: 900; letter-spacing: 1.2px; color: #fecaca; animation: el-blink 1.2s infinite; }
+@keyframes el-blink { 50% { opacity: 0.35; } }
+.lo-chips.el-one { grid-template-columns: 1fr; gap: 6px; }
+.lo-chips.el-one .lo-chip { padding: 9px 14px; font-size: 14px; }
+.el-quote { font-style: italic; color: #475569; }
+.el-no { color: #b91c1c; font-weight: 700; margin: 8px 0 0; }
+.el-machine { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.el-dom { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; background: #fff; border: 2px solid #e5e7eb; border-radius: 14px; padding: 12px 8px; }
+.el-dom > span { font-size: 30px; }
+.el-dom.good { border-color: #22c55e; background: #f0fdf4; }
+.el-dom.bad { border-color: #fca5a5; }
+.el-dom small { color: #166534; font-weight: 700; }
+.el-flow { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; font-size: 14.5px; }
+.el-flow > span { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; padding: 5px 12px; }
+.el-flow .el-plus { background: #fef3c7; border-color: #fde68a; font-weight: 800; }
+.el-flow .el-eq { background: #dcfce7; border-color: #86efac; }
+.el-targets { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.el-targets span { background: #1e3a8a; color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+.el-who { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+.el-time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 4px; }
+.el-time > div { position: relative; background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid #188038; border-radius: 10px; padding: 6px 10px; display: flex; flex-direction: column; }
+.el-time b { font-size: 13px; color: #14532d; }
+.el-time small { font-size: 12px; color: #475569; line-height: 1.3; }
+.lo-cb .lo-takeaways { margin: 6px 0; }
+.lo-cb .lo-takeaways li { margin: 2px 0; font-size: 13.5px; }

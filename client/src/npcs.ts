@@ -1741,7 +1741,8 @@ export const NPC_MARTINEZ: NpcDef = {
 
 /**
  * Mrs. Trae, a founding member of the school: the 5th grade USC science teacher, grade level lead and an administrator.
- * She stands beside Mr. Perry, on his left (her room's assignment is on its whiteboard and still carries her name).
+ * She stands beside Mr. Perry, on his left (her room's assignment, "The ELPAC & Reclassification", runs on the
+ * Chromebooks on its desks: lessonElpac.ts).
  * Matches her portrait: long, straight black hair with a center part, a green-and-white striped
  * button-up shirt.
  */
@@ -1778,7 +1779,7 @@ export const NPC_TRAE: NpcDef = {
       root: {
         paragraphs: [
           "Hello and welcome! I'm Mrs. Trae. I've been here since the very beginning: I'm one of Valor's founding members.",
-          "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. My room's assignment is on the whiteboard upstairs!",
+          "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. I'm out here today, so my class put our presentation on the ELPAC and reclassification on the Chromebooks in my room upstairs. Grab a seat at any desk!",
         ],
         options: [
           { label: "What are your students learning?", next: "learn" },

@@ -24,6 +24,8 @@ export interface LessonDef {
   teacher: string;
   portrait: string;
   steps: LessonStep[];
+  /** "chromebook": the lesson shows on a Chromebook (a laptop frame around it), e.g. when the teacher is out */
+  device?: "chromebook";
   /** Clear everything the player did (the "Start over" button) */
   reset: () => void;
 }
@@ -96,8 +98,10 @@ export function openLessonDef(def: LessonDef, alreadyDone: boolean, complete: ()
     complete();
   };
   overlay = document.createElement("div");
-  overlay.className = "modal-overlay lo-overlay";
+  const cb = def.device === "chromebook";
+  overlay.className = "modal-overlay lo-overlay" + (cb ? " lo-cb" : "");
   overlay.innerHTML = `
+    ${cb ? `<div class="lo-laptop"><div class="lo-bezel"><div class="lo-cam"></div>` : ""}
     <div class="lo-wrap" role="dialog" aria-modal="true" aria-label="${esc(def.title)} with ${esc(def.teacher)}">
       <div class="lo-top">
         <div><span class="lo-kicker">${esc(def.kicker)}</span><b>${esc(def.title)}</b></div>
@@ -113,7 +117,8 @@ export function openLessonDef(def: LessonDef, alreadyDone: boolean, complete: ()
         <span class="lo-need"></span>
         <button type="button" class="lo-next">Next →</button>
       </div>
-    </div>`;
+    </div>
+    ${cb ? `</div><div class="lo-hinge"></div></div>` : ""}`;
   document.body.appendChild(overlay);
   const id = def.roomId;
   overlay.querySelector(".lo-close")!.addEventListener("click", closeLesson);

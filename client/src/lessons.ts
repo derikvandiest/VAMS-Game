@@ -5,10 +5,11 @@ import { GRADING_LESSON } from "./lessonGrading";
 import { ALGEBRA_LESSON } from "./lessonAlgebra";
 import { ORGANIZERS_LESSON } from "./lessonOrganizers";
 import { MANIPULATIVES_LESSON } from "./lessonManipulatives";
+import { ELPAC_LESSON } from "./lessonElpac";
 
 export { isLessonOpen, closeLesson } from "./lessonEngine";
 
-const LESSONS: Record<string, LessonDef> = Object.fromEntries([OBJECTIVES_LESSON, GRADING_LESSON, ALGEBRA_LESSON, ORGANIZERS_LESSON, MANIPULATIVES_LESSON].map((l) => [l.roomId, l]));
+const LESSONS: Record<string, LessonDef> = Object.fromEntries([OBJECTIVES_LESSON, GRADING_LESSON, ALGEBRA_LESSON, ORGANIZERS_LESSON, MANIPULATIVES_LESSON, ELPAC_LESSON].map((l) => [l.roomId, l]));
 
 /** The topic of a room's assignment (its lesson's title), if it has one yet */
 export function lessonTitle(roomId: string): string | undefined {
