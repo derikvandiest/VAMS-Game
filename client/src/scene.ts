@@ -5049,7 +5049,7 @@ export function startPlaceholderScene(
 
   const roofSurfaceY = roofTopY + 0.11; // 7.71m (surface height of the roof deck)
 
-  function addHvacUnit(x: number, z: number, rotY = 0) {
+  function addHvacUnit(x: number, z: number, rotY = 0): THREE.Group {
     const group = new THREE.Group();
     const curb = new THREE.Mesh(hvacCurbGeo, hvacCurbMaterial);
     curb.position.set(0, 0.07, 0);
@@ -5072,7 +5072,149 @@ export function startPlaceholderScene(
     group.rotation.y = rotY;
     group.position.set(x, roofSurfaceY, z);
     scene.add(group);
+    return group;
   }
+
+  /**
+   * The rooftop AC above the ELD classroom is quietly on the fritz (on purpose, but never loud about it): its fan spins
+   * unevenly and now and then stalls, a tiny blue-white spark flickers at the electrical panel every several seconds,
+   * a faint wisp of smoke drifts out of the fan grille once in a while, and there's a light scorch smudge above the panel.
+   */
+  function makeFaultyAc(unit: THREE.Group): { update: (dt: number) => void } {
+    // a light scorch smudge on the casing above the louvered panel (the panel side is the unit's -x face)
+    const smudgeTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 64;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(32, 40, 2, 32, 34, 30);
+      grad.addColorStop(0, "rgba(20,18,16,0.55)");
+      grad.addColorStop(0.6, "rgba(30,26,22,0.22)");
+      grad.addColorStop(1, "rgba(30,26,22,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    })();
+    const smudge = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.34), new THREE.MeshBasicMaterial({ map: smudgeTex, transparent: true, depthWrite: false }));
+    smudge.rotation.y = -Math.PI / 2;
+    smudge.position.set(-1.056, 0.14 + 0.82, 0.18);
+    unit.add(smudge);
+
+    // the fan under the top grille: four dark blades on a hub
+    const fan = new THREE.Group();
+    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x3b4249, roughness: 0.6, metalness: 0.4 });
+    for (let k = 0; k < 4; k++) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.015, 0.11), bladeMat);
+      blade.position.x = 0.22;
+      const arm = new THREE.Group();
+      arm.rotation.y = (k * Math.PI) / 2;
+      blade.rotation.x = 0.35;
+      arm.add(blade);
+      fan.add(arm);
+    }
+    fan.add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 12), bladeMat));
+    fan.position.set(0.4, 0.14 + 0.9 + 0.1, 0);
+    unit.add(fan);
+
+    // the spark: a small additive glow + a weak light, both off almost all the time
+    const glowTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.25, "rgba(190,220,255,0.9)");
+      grad.addColorStop(1, "rgba(120,170,255,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 32);
+      return new THREE.CanvasTexture(c);
+    })();
+    const spark = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+    spark.scale.setScalar(0.22);
+    spark.position.set(-1.08, 0.14 + 0.72, -0.32);
+    const sparkLight = new THREE.PointLight(0x9cc8ff, 0, 2.2, 2);
+    sparkLight.position.copy(spark.position);
+    unit.add(spark, sparkLight);
+
+    // a faint wisp of smoke from the grille now and then
+    const smokeTex = (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 64;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+      grad.addColorStop(0, "rgba(120,120,120,0.9)");
+      grad.addColorStop(1, "rgba(120,120,120,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    })();
+    const puffs = Array.from({ length: 3 }, () => {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0 }));
+      s.visible = false;
+      unit.add(s);
+      return { s, age: 99, life: 4 };
+    });
+
+    let fanSpeed = 9; // radians per second (a healthy unit would spin steadily)
+    let fanTarget = 9;
+    let nextFanChange = 1.5;
+    let nextSpark = 6 + Math.random() * 6;
+    let sparkFlicks: number[] = []; // times (s from now) of the flickers in the current burst
+    let sparkT = 0;
+    let nextPuff = 8 + Math.random() * 8;
+    return {
+      update(dt: number): void {
+        // fan: wanders between sluggish and normal, sometimes stalls for a moment and limps back up
+        nextFanChange -= dt;
+        if (nextFanChange <= 0) {
+          const stall = Math.random() < 0.18;
+          fanTarget = stall ? 0 : 3 + Math.random() * 7;
+          nextFanChange = stall ? 1.2 + Math.random() * 1.5 : 0.6 + Math.random() * 2.2;
+        }
+        fanSpeed += (fanTarget - fanSpeed) * Math.min(1, dt * (fanTarget < fanSpeed ? 1.4 : 0.8));
+        fan.rotation.y += fanSpeed * dt;
+
+        // spark: every 6–14 s, a quick burst of 2–4 flickers (each ~40 ms)
+        nextSpark -= dt;
+        if (nextSpark <= 0) {
+          const n = 2 + Math.floor(Math.random() * 3);
+          sparkFlicks = Array.from({ length: n }, (_, i) => i * (0.07 + Math.random() * 0.08));
+          sparkT = 0;
+          nextSpark = 6 + Math.random() * 8;
+        }
+        let on = 0;
+        if (sparkFlicks.length) {
+          sparkT += dt;
+          for (const ft of sparkFlicks) if (sparkT >= ft && sparkT < ft + 0.04) on = 0.6 + Math.random() * 0.4;
+          if (sparkT > sparkFlicks[sparkFlicks.length - 1] + 0.05) sparkFlicks = [];
+        }
+        (spark.material as THREE.SpriteMaterial).opacity = on;
+        spark.scale.setScalar(0.14 + on * 0.12);
+        sparkLight.intensity = on * 1.4;
+
+        // smoke: a faint puff every 8–16 s, rising and spreading as it fades
+        nextPuff -= dt;
+        if (nextPuff <= 0) {
+          const p = puffs.find((q) => q.age >= q.life);
+          if (p) {
+            p.age = 0;
+            p.life = 3.5 + Math.random() * 2;
+            p.s.visible = true;
+          }
+          nextPuff = 8 + Math.random() * 8;
+        }
+        for (const p of puffs) {
+          if (p.age >= p.life) continue;
+          p.age += dt;
+          const k = p.age / p.life;
+          p.s.position.set(0.4 + k * 0.5, 0.14 + 1.1 + k * 1.6, Math.sin(p.age * 1.3) * 0.15);
+          p.s.scale.setScalar(0.35 + k * 1.1);
+          (p.s.material as THREE.SpriteMaterial).opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.16; // never more than faint
+          if (p.age >= p.life) p.s.visible = false;
+        }
+      },
+    };
+  }
+  let faultyAc: { update: (dt: number) => void } | null = null;
 
   function addLargeHvacUnit(x: number, z: number, rotY = 0) {
     const group = new THREE.Group();
@@ -5185,7 +5327,7 @@ export function startPlaceholderScene(
 
   // Office building (x: -30..-8, z: -20..-10.5)
   addHvacUnit(-24, -15.5, Math.PI / 2);
-  addHvacUnit(-14, -15.5, Math.PI / 2);
+  faultyAc = makeFaultyAc(addHvacUnit(-14, -15.5, Math.PI / 2)); // the one above the ELD classroom: quietly on the fritz
   addVent(-19, -17);
   addRoofHatch(-19, -13);
 
@@ -10331,6 +10473,7 @@ export function startPlaceholderScene(
       }
     }
     updateRemoteBalls(dt);
+    faultyAc?.update(dt);
 
     // Basket celebration banner timer
     if (basketCelebrationTimer > 0) {
