@@ -1,7 +1,7 @@
 /**
  * "The ELPAC & Reclassification (AB 2555)": a short (2–3 minute) interactive part of today's ELD PD in Mrs. Trae's
- * room (5th grade USC science). Mrs. Trae is out on campus today, so her class's presentation runs on the Chromebooks
- * on every desk: the lesson opens in a Chromebook frame (device: "chromebook").
+ * room (5th grade USC science). Mrs. Trae is out on campus today, so her class's presentation runs from the
+ * whiteboard.
  *
  * Built from assets/ELPAC-and-Reclassification-AB2555-Room-Blueprint.md (CDE AB 2555 FAQs; ETS ELPAC information
  * guide and scale score ranges; SFUSD, SJUSD, Californians Together, PIQE), boiled down to five quick stations:
@@ -54,7 +54,7 @@ const STEPS: LessonStep[] = [
   {
     title: "Breaking news",
     say:
-      "Hi everyone! I'm out on campus today, so my class put our presentation on the Chromebooks. Big news first: on September 27, 2026, California signed AB 2555. What do you think changed?",
+      "Hi everyone! I'm out on campus today, so my class and I left you our presentation. Big news first: on September 27, 2026, California signed AB 2555. What do you think changed?",
     body: () => `
       <div class="el-news"><span class="el-live">● LIVE</span><b>AB 2555 SIGNED INTO LAW</b><small>New rules for reclassifying English learners · effective immediately</small></div>
       <div class="lo-chips el-one">${NEWS_OPTS.map((o, k) => `<button type="button" class="lo-chip ${state.news === k ? (k === 0 ? "good" : "bad") : ""}" data-news="${k}">${esc(o)}</button>`).join("")}</div>
@@ -182,23 +182,21 @@ const STEPS: LessonStep[] = [
   {
     title: "You're a Reclassification Navigator!",
     say:
-      "Thank you for visiting my room! Your grade no longer decides reclassification, but your teaching still drives ELPAC growth. Great integrated ELD in every class IS the best ELPAC prep.",
+      "Thank you for visiting my room! One last thing: this year our ELPAC testing starts in February and runs until the end of March. Testing every domain takes a long time, so students will test first thing in the morning, and we'll provide snacks for them!",
     body: () => `
       <div class="lo-badge"><span>🧭</span><div><b>Reclassification Navigator</b><small>The ELPAC &amp; Reclassification (AB 2555) · ELD PD in Mrs. Trae's room</small></div></div>
       <div class="el-time">
-        <div><b>Sept 27, 2026</b><small>AB 2555 signed</small></div>
+        <div><b>Sept 27, 2026</b><small>AB 2555 signed (guidance still being updated)</small></div>
         <div><b>By Jan 31, 2027</b><small>Reclassify students with Level 4 on their 2025–26 ELPAC</small></div>
         <div><b>Feb 1 – May 31</b><small>Summative ELPAC, every spring</small></div>
         <div><b>Spring 2028 results</b><small>The state starts reclassifying automatically</small></div>
       </div>
       <ul class="lo-takeaways">
-        <li><b>Teachers:</b> build the skills the ELPAC measures every day: summarize, support an opinion, explain a chart, write with frames.</li>
-        <li><b>Focus on written language:</b> read and write every day. It's often the gap for middle school LTELs.</li>
+        <li><b>Teachers:</b> build the skills the ELPAC measures every day, especially reading and writing.</li>
         <li><b>Keep supporting RFEP students:</b> scaffolds for everyone, and flag concerns for the 4-year monitoring.</li>
         <li><b>Counselors:</b> move newly RFEP students into electives and advanced classes, and show LTELs their Level 4 target.</li>
-        <li><b>Familiarity, not drilling:</b> try the official practice tests, set one domain goal, and celebrate growth.</li>
-      </ul>
-      <p class="lo-tip">The CDE is still updating its guidance on AB 2555, so check your district's latest guidance too.</p>`,
+        <li><b>Familiarity, not drilling:</b> try the official practice tests.</li>
+      </ul>`,
   },
 ];
 
@@ -208,7 +206,6 @@ export const ELPAC_LESSON: LessonDef = {
   kicker: "ELD PD · Mrs. Trae's class presentation",
   teacher: "Mrs. Trae",
   portrait: traePortrait,
-  device: "chromebook",
   steps: STEPS,
   reset: () => {
     state = fresh();

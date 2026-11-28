@@ -9,6 +9,7 @@ import kurisuPortrait from "./assets/kurisu_portrait.png";
 import blessingPortrait from "./assets/blessing_portrait.png";
 import staufferPortrait from "./assets/stauffer_portrait.png";
 import { NPCS } from "./npcs";
+import { ABSENT_TEACHERS, SUB_PORTRAIT_TALL } from "./substitute";
 
 interface AssignmentContent {
   teacher: DialogSpeaker;
@@ -64,6 +65,14 @@ function contentFor(roomId: string): AssignmentContent {
   const known = ASSIGNMENTS[roomId];
   if (known) return known;
   const room = roomById(roomId);
+  const absent = ABSENT_TEACHERS[roomId];
+  if (absent)
+    return {
+      teacher: { name: "Substitute Teacher", title: `Covering for ${absent}`, portrait: SUB_PORTRAIT_TALL },
+      intro: [`Hi, I'm the substitute today! ${absent} is out, but the assignment is on the Chromebooks.`],
+      task: ["This classroom's assignment will appear here soon.", "When you have finished, come back and let me know."],
+      finished: ["Great work! I'll let them know. Your assignment is complete."],
+    };
   const npc = classroomNpc(roomId);
   return {
     teacher: npc

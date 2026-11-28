@@ -3505,3 +3505,84 @@ button.al-read:hover { background: #ede9fe; }
 .el-time small { font-size: 12px; color: #475569; line-height: 1.3; }
 .lo-cb .lo-takeaways { margin: 6px 0; }
 .lo-cb .lo-takeaways li { margin: 2px 0; font-size: 13.5px; }
+
+/* --- Best Practices for Teaching Math to MLLs (5 LMU Math Studio) --- */
+.lo-weber img[src^="data:image/svg"] { border-radius: 14px; }
+.mp-flip { display: flex; flex-direction: column; gap: 4px; min-height: 84px; font-size: 14px; }
+.mp-flip small { color: #94a3b8; font-size: 12px; font-weight: 600; }
+.mp-flip:disabled { cursor: default; }
+.mp-tag { font-size: 11px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; }
+.mp-tag.d { color: #b91c1c; } .mp-tag.a { color: #15803d; }
+.mp-work { background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 12px; padding: 10px 16px; font: italic 16px/1.4 "Comic Sans MS", "Segoe Print", cursive; color: #1f2937; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.mp-work small { font: 12.5px system-ui, sans-serif; color: #92400e; }
+.lo-chips.mp-one { grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+.lo-chips.mp-one .lo-chip { padding: 8px 12px; font-size: 13.5px; }
+.mp-strats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mp-strat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px 10px; cursor: pointer; font: inherit; color: #1f2937; }
+.mp-strat:hover { border-color: #0f766e; }
+.mp-strat.on { background: #f0fdf4; border-color: #22c55e; cursor: default; }
+.mp-strat.bad { border-color: #ef4444; background: #fef2f2; }
+.mp-strat small { color: #475569; font-size: 12px; }
+.mp-icon { font-size: 28px; }
+.mp-num { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: 50%; background: #16a34a; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.mp-cases { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.mp-best { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin: 10px 0 4px; font-size: 13.5px; }
+.mp-best > div { display: flex; gap: 8px; align-items: center; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 4px 10px; }
+.mp-best b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0f766e; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; }
+
+/* --- Reading Across the Content Areas for MLLs (Ms. Getis) --- */
+.rd-pair { font-size: 17px; }
+.rd-pair span[lang="es"] { color: #0f766e; font-style: italic; }
+.rd-sentence { background: #fff; border: 1px solid #e5e7eb; border-left: 5px solid #d9604a; border-radius: 10px; padding: 12px 16px; font-size: 17px; line-height: 1.9; margin-bottom: 10px; }
+.rd-word { font: inherit; border: 0; border-bottom: 2px dashed #6366f1; background: #eef2ff; color: #1f2937; border-radius: 4px; padding: 0 3px; cursor: pointer; }
+.rd-word:hover { background: #c7d2fe; }
+.rd-word.good { background: #bbf7d0; border-bottom-color: #16a34a; }
+.rd-word.bad { background: #fecaca; border-bottom-color: #dc2626; }
+.rd-pick { width: 100%; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 6px 8px; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+.rd-bda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 4px; }
+.rd-bda > div { display: flex; flex-direction: column; gap: 4px; background: #fff7ed; border: 1px solid #fed7aa; border-top: 4px solid #d9604a; border-radius: 10px; padding: 8px 12px; }
+.rd-bda b { color: #9a3412; }
+.rd-bda span { font-size: 13px; color: #334155; }
+.rd-bda span::before { content: "• "; color: #d9604a; }
+
+/* --- Long-Term English Learners (Mr. Norori, on the Chromebooks) --- */
+.lt-locker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.lt-card { display: flex; flex-direction: column; gap: 2px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 10px; padding: 7px 12px; font-size: 13.5px; }
+.lt-card > b { font-size: 14px; }
+.lt-good { color: #15803d; } .lt-low { color: #b91c1c; }
+.lt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.lt-stats > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid #1a73e8; border-radius: 10px; padding: 8px 10px; }
+.lt-stats b { font-size: 24px; color: #1e3a8a; }
+.lt-stats span { font-size: 12.5px; color: #475569; }
+.lt-time { display: flex; flex-direction: column; gap: 4px; }
+.lt-ev { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 2px solid #e5e7eb; border-radius: 10px; padding: 3px 10px; font: inherit; font-size: 14px; color: #1f2937; cursor: pointer; }
+.lt-ev:hover { border-color: #6366f1; }
+.lt-ev.harm { background: #fef2f2; border-color: #f87171; cursor: default; }
+.lt-ev.ok { background: #f0fdf4; border-color: #86efac; }
+.lt-ev > span:nth-child(2) { flex: 1; }
+.lt-g { flex: none; width: 38px; text-align: center; background: #1e3a8a; color: #fff; border-radius: 6px; font-weight: 800; font-size: 12px; padding: 2px 0; }
+.lt-count { margin: 4px 0 0; font-weight: 700; color: #3730a3; font-size: 13px; }
+
+/* --- Designated ELD (Mr. Somoza) --- */
+.dl-ours { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-bottom: 10px; }
+.dl-ours > div { display: flex; flex-direction: column; gap: 2px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 6px 12px; }
+.dl-ours span { font-size: 12.5px; color: #475569; }
+.dl-story { display: flex; flex-direction: column; gap: 4px; background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 10px; padding: 10px 16px; font-size: 16px; line-height: 1.55; margin-bottom: 10px; font-family: Georgia, "Times New Roman", serif; }
+.dl-story > span { font: 800 11px system-ui, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #92400e; }
+
+/* --- Supporting ELs in Middle School Math (Ms. Aparicio) --- */
+.ms-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ms-ic { font-size: 18px; }
+.ms-t { font-size: 13px; color: #475569; }
+.ms-col { display: flex; flex-direction: column; gap: 5px; }
+.ms-col button { text-align: left; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 6px 10px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+.ms-col button:hover { background: #c7d2fe; }
+.ms-word { font-size: 18px; color: #7c2d12; }
+.ms-exhibit { display: inline-block; background: #1f2937; color: #fde68a; border-radius: 6px; padding: 1px 8px; font-family: Georgia, serif; margin-right: 4px; }
+.ms-im { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 10px 0 4px; font-size: 13.5px; }
+.ms-im > div { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 6px 10px; }
+
+/* --- Translanguaging & Biliteracy (Ms. Rae's room, substitute) --- */
+.tl-sign { align-self: flex-start; display: inline-block; background: #fff; border: 3px solid #b91c1c; color: #b91c1c; font-weight: 900; letter-spacing: 2px; border-radius: 8px; padding: 6px 16px; margin-bottom: 10px; text-decoration: line-through; text-decoration-thickness: 2px; }
+.tl-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tl-path .mp-strat { padding-top: 34px; }

@@ -1577,7 +1577,7 @@ export const NPC_NORORI: NpcDef = {
       root: {
         paragraphs: [
           "Hey, welcome in! I'm Mr. Norori, and I teach 6th grade humanities here in UCLA.",
-          "Your assignment is ready whenever you are. Make yourself comfortable.",
+          "Today's assignment is on long-term English learners. It's ready whenever you are!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
@@ -1742,7 +1742,7 @@ export const NPC_MARTINEZ: NpcDef = {
 /**
  * Mrs. Trae, a founding member of the school: the 5th grade USC science teacher, grade level lead and an administrator.
  * She stands beside Mr. Perry, on his left (her room's assignment, "The ELPAC & Reclassification", runs on the
- * Chromebooks on its desks: lessonElpac.ts).
+ * whiteboard: lessonElpac.ts).
  * Matches her portrait: long, straight black hair with a center part, a green-and-white striped
  * button-up shirt.
  */
@@ -1779,7 +1779,7 @@ export const NPC_TRAE: NpcDef = {
       root: {
         paragraphs: [
           "Hello and welcome! I'm Mrs. Trae. I've been here since the very beginning: I'm one of Valor's founding members.",
-          "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. I'm out here today, so my class put our presentation on the ELPAC and reclassification on the Chromebooks in my room upstairs. Grab a seat at any desk!",
+          "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. My class's presentation on the ELPAC and reclassification is on the whiteboard in my room upstairs!",
         ],
         options: [
           { label: "What are your students learning?", next: "learn" },

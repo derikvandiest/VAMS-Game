@@ -8377,11 +8377,21 @@ export function startPlaceholderScene(
 
   // --- Mrs. Trae's room: she's out on campus, so her class's presentation (the assignment) is on the Chromebook on
   // every student desk. Sitting at a desk opens it; C opens it again while seated.
-  const CHROMEBOOK_ROOM = "5th-usc-science";
+  /**
+   * The rooms whose teacher is out today (substitute.ts ABSENT_TEACHERS): their assignment runs on the Chromebooks on
+   * every desk. The two lines on the laptops' screens:
+   */
+  const CHROMEBOOK_ROOMS: Record<string, [string, string]> = {
+    "5th-lmu-math": ["Math for", "MLLs"], // Ms. Bautista
+    "8th-csun-english": ["Translanguaging", "& Biliteracy"], // Ms. Rae
+    "8th-usc-science": ["Mr. Drori's", "Class"], // Mr. Drori
+  };
+  const isChromebookRoom = (id: string | undefined): boolean => !!id && id in CHROMEBOOK_ROOMS;
   const deskLaptopsBuilt = new Set<string>();
   function addDeskChromebooks(inst: { id: string; group: THREE.Group; chairs: ChairSlot[] }): void {
     if (deskLaptopsBuilt.has(inst.id)) return;
     deskLaptopsBuilt.add(inst.id);
+    const [line1, line2] = CHROMEBOOK_ROOMS[inst.id] ?? ["", ""];
     const screenTex = (() => {
       const c = document.createElement("canvas");
       c.width = 128;
@@ -8397,8 +8407,8 @@ export function startPlaceholderScene(
       g.fillStyle = "#1e3a8a";
       g.font = "bold 13px sans-serif";
       g.textAlign = "center";
-      g.fillText("ELPAC &", 64, 34);
-      g.fillText("Reclassification", 64, 51);
+      g.fillText(line1, 64, 34);
+      g.fillText(line2, 64, 51);
       g.fillStyle = "#202124";
       g.fillRect(0, 72, 128, 8);
       return new THREE.CanvasTexture(c);
@@ -8435,12 +8445,20 @@ export function startPlaceholderScene(
     }
   }
   const atChromebookDesk = (): boolean =>
-    !!seatedChair && currentClassroom?.id === CHROMEBOOK_ROOM && currentClassroom.chairs.indexOf(seatedChair) > 0;
+    !!seatedChair && isChromebookRoom(currentClassroom?.id) && currentClassroom!.chairs.indexOf(seatedChair) > 0;
   /** Open the presentation on this desk's Chromebook */
   function openDeskChromebook(): void {
     if (!currentClassroom || isLessonOpen()) return;
     const objectiveId = roomById(currentClassroom.id)?.objectiveId;
     const done = !!objectiveId && !!loadSlot(getActiveSlotId())?.objectives.completedIds.includes(objectiveId);
+    if (!hasLesson(currentClassroom.id)) {
+      // no lesson in this room yet (Mr. Drori's): the substitute's placeholder assignment
+      const { speaker, tree } = assignmentDialog(currentClassroom.id, done);
+      showDialog(speaker, tree, undefined, (event) => {
+        if (event === "assignment-complete" && objectiveId) (window as any).__completeObjective?.(objectiveId);
+      });
+      return;
+    }
     openLesson(currentClassroom.id, done, () => {
       if (objectiveId) (window as any).__completeObjective?.(objectiveId);
     });
@@ -8577,7 +8595,7 @@ export function startPlaceholderScene(
       for (const c of inst.chairs) {
         if (!chairSlots.includes(c)) chairSlots.push(c);
       }
-      if (roomId === CHROMEBOOK_ROOM) addDeskChromebooks(inst);
+      if (isChromebookRoom(roomId)) addDeskChromebooks(inst);
       player.position.set(inst.spawnX, 0, inst.spawnZ);
       player.rotation.y = 0; // Face North toward front of classroom
       camAngle = 0.35; // Look down into classroom
@@ -10774,7 +10792,7 @@ export function startPlaceholderScene(
       } else if (nearBallCart() && !bballHeld) {
         hintText = "Press E to grab a basketball 🏀";
       } else if (nearestChairDist <= 1.8) {
-        hintText = currentClassroom?.id === CHROMEBOOK_ROOM ? "Press E to sit and use the Chromebook 💻" : "Press E to take a seat 🪑";
+        hintText = isChromebookRoom(currentClassroom?.id) ? "Press E to sit and use the Chromebook 💻" : "Press E to take a seat 🪑";
       } else if (nearestCarDist <= 3.8 && nearestCar) {
         const icon = nearestCar.type === "van" ? "🚐" : nearestCar.type === "suv" ? "🚙" : nearestCar.type === "electric" ? "⚡" : "🚗";
         hintText = `Press E to drive the ${nearestCar.name} ${icon}`;
