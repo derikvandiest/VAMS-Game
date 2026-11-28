@@ -58,6 +58,10 @@ const SUPPORTS = [
 const STEPS: LessonStep[] = [
   {
     title: "Amplify, don't simplify",
+    learn: `<p>Lily Wong Fillmore found that English learners' progress <b>stalled when they didn't get complex, compelling text</b>. Struggling with grade-level sentences doesn't mean students can't understand them with support.</p>
+<ul><li><b>Give everyone grade-level text,</b> and scaffold it: build background (video, images), pre-teach 3–5 key words, read aloud first, talk with a partner, reread.</li>
+<li><b>Easier or home-language texts</b> are great as an on-ramp, not as a replacement.</li></ul>
+<div class="lo-key">Amplify, don't simplify: more support, not less text.</div>`,
     say:
       "Hi, welcome to my room! I teach 5th grade English, and today I'm facilitating part of our ELD PD: Reading Across the Content Areas. Every teacher is a reading teacher! Your class has a hard science article tomorrow. What's your plan for your MLLs?",
     body: () => `
@@ -82,6 +86,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Cognates and false friends",
+    learn: `<p><b>Cognates</b> are words with the same origin, similar spelling and meaning in two languages. Many English academic words have Spanish cognates:</p>
+<p>information / información · analyze / analizar · conclusion / conclusión · energy / energía</p>
+<p><b>False friends</b> look alike but mean something different:</p>
+<table><tr><td><b>embarrassed</b> ≠ embarazada</td><td>embarazada means pregnant</td></tr>
+<tr><td><b>carpet</b> ≠ carpeta</td><td>carpeta means folder</td></tr>
+<tr><td><b>library</b> ≠ librería</td><td>librería means bookstore</td></tr></table>
+<div class="lo-key">Pre-teach just 3–5 key words: say it, see it, cognate?, a student-friendly definition, an example, then use it in a frame.</div>`,
     say:
       "Pre-teach just 3 to 5 key words, not a list of 20, and teach students to look for cognates. Many English academic words have Spanish cousins! But watch out for false friends. Which is which?",
     body: () => `
@@ -113,6 +124,10 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Sentence surgery",
+    learn: `<p>A <b>juicy sentence</b> is one complex, important sentence from the text that the class unpacks together:</p>
+<ol style="margin:6px 0;padding-left:20px"><li>What is it mostly about?</li><li>Chunk it into meaningful parts.</li><li>Notice the language: <b>signal words</b> show how ideas connect.</li><li>Say it in your own words (paraphrase: same meaning, simpler words).</li><li>Reuse the structure in a new sentence.</li></ol>
+<p><b>Contrast</b> signal words: <i>although, even though, however, whereas, but</i>. They mean “one thing is true, but something else is also true.”</p>
+<div class="lo-key">Example: “<b>Even though</b> the desert gets little rain, many plants survive.” → Plants live there anyway, despite the dry weather.</div>`,
     say:
       "Pick ONE juicy sentence per text and unpack it together. Here's one from the California ELA/ELD Framework. First, tap the word that signals a contrast.",
     body: () => `
@@ -157,6 +172,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Different readers, different needs",
+    learn: `<table><tr><th>Reader</th><th>Strengths</th><th>Key supports</th></tr>
+<tr><td>Newcomer, literate in L1</td><td>Reading skills transfer</td><td>L1 texts on the topic, cognates, a same-language partner</td></tr>
+<tr><td>Interrupted schooling (SIFE)</td><td>Life experience, oral language</td><td>Foundational reading intervention, plus visuals and read-alouds</td></tr>
+<tr><td>Long-term EL (LTEL)</td><td>Conversational English</td><td>Juicy sentences, word parts, reading groups with roles</td></tr>
+<tr><td>Reclassified (RFEP)</td><td>Proficient on the ELPAC</td><td>Keep scaffolds; monitor for 4 years</td></tr></table>`,
     say: "Not every MLL needs the same reading support. Match each reader to the support that fits.",
     body: () => `
       <div class="lo-sort">

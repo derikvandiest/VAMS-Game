@@ -53,6 +53,12 @@ const LANGUAGE_MOVES = ["Take points off the history grade", "Give language feed
 const STEPS: LessonStep[] = [
   {
     title: "Same learning, different grades",
+    learn: `<p>A grade should report one thing: <b>what the student knows about the standard</b>. For MLLs, points often “leak” for reasons that have nothing to do with the content:</p>
+<ul><li><b>Participation</b> that counts speaking up in English</li>
+<li><b>Points off for spelling and grammar</b> on a content assignment</li>
+<li><b>Homework</b> that depends on help at home in English</li>
+<li><b>Late penalties</b> and behavior mixed into the academic grade</li></ul>
+<div class="lo-key">Each leak mixes in English proficiency, home resources or behavior, so the grade stops being <b>accurate</b>. The three pillars of equitable grading: <b>accurate, bias-resistant, motivational</b>.</div>`,
     say:
       "Welcome! I teach 8th grade history, and today I'm facilitating part of our ELD PD: Grading for Equity. Meet Ana and Ben. They know the history equally well. Both earned a 90 on the unit test. So why do their grades look so different? Tap each of Ana's scores that leaked points for reasons that aren't history.",
     body: () => {
@@ -96,6 +102,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The Zero Calculator",
+    learn: `<p>On a 0–100 scale, an <b>F covers 60 points</b> (0–59), while A, B, C and D cover only 10 each. So one zero pulls an average down far more than any other score.</p>
+<table><tr><th>Scale</th><th>What one zero does</th></tr>
+<tr><td>0–100</td><td>Drops a student several letter grades: it can hide months of solid work</td></tr>
+<tr><td>0–4</td><td>Every level is the same size, so a missing score is one step down, not a cliff</td></tr></table>
+<div class="lo-key">Better options: a 0–4 scale, a minimum score of 50, or “Incomplete” with a chance to finish. The grade should show learning, not one missing assignment.</div>`,
     say:
       "Let's look at that homework zero. Here's a solid B student: four 85s. Add ONE missing assignment and watch what a zero does. Then switch to a 0–4 scale and compare.",
     body: () => {
@@ -141,6 +152,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Grade through two lenses",
+    learn: `<p>Ask: <b>is this assessment measuring the content, or the student's English?</b> Score them on two separate rows:</p>
+<table><tr><th>Row</th><th>What you score</th><th>How</th></tr>
+<tr><td><b>Content</b></td><td>Understanding of the standard: ideas, evidence, reasoning</td><td>1 Beginning · 2 Developing · 3 Proficient · 4 Advanced</td></tr>
+<tr><td><b>Language</b></td><td>Grammar, spelling, vocabulary</td><td>Feedback and coaching that <b>doesn't lower</b> the content score</td></tr></table>
+<div class="lo-key">Grade the content, coach the language. A strong argument with English errors still earns a strong content score.</div>`,
     say:
       "Here's the big idea: is this assessment measuring the history, or measuring the student's English? Grade the content, coach the language, on two separate rows. Score Ana's answer.",
     body: () => `
@@ -190,6 +206,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Accommodate, don't modify",
+    learn: `<table><tr><th></th><th>Accommodation</th><th>Modification</th></tr>
+<tr><td><b>Changes</b></td><td>HOW a student shows learning</td><td>WHAT the student is expected to learn</td></tr>
+<tr><td><b>Standard</b></td><td>Same grade-level standard</td><td>A lower or different standard</td></tr>
+<tr><td><b>Examples</b></td><td>Extra time, read-aloud, sentence frames, a word bank, answering in another format</td><td>Fewer or easier standards, grading against a lower grade level</td></tr></table>
+<div class="lo-key">For most MLLs, use <b>accommodations</b>: same rigor, better access. Modifications are rare (usually through an IEP) and must be reported transparently.</div>`,
     say:
       "An accommodation changes HOW a student shows what they know. A modification changes WHAT they're expected to learn. For most MLLs we want accommodations: same grade-level standard, different access. Which is which?",
     body: () => `

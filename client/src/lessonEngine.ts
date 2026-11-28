@@ -14,6 +14,13 @@ export interface LessonStep {
   ready?: () => boolean;
   /** Shown beside a disabled Next */
   need?: string;
+  /**
+   * What the player needs to know for this station, shown first on its own screen (HTML). "Try it →" then opens the
+   * activity, and "📖 Review" goes back to it.
+   */
+  learn?: string;
+  /** The teacher's line on the learn screen (default: a generic "here's what you need to know") */
+  learnSay?: string;
 }
 
 export interface LessonDef {
@@ -37,6 +44,13 @@ let lesson: LessonDef | null = null;
 let onDone: (() => void) | null = null;
 /** Where the player is in each lesson (kept while the game is open, so closing and reopening resumes) */
 const stepOf = new Map<string, number>();
+/** The stations whose learn screen the player has read (by lesson), so they see the activity when they come back */
+const learned = new Map<string, Set<number>>();
+const learnedIn = (id: string): Set<number> => {
+  let s = learned.get(id);
+  if (!s) learned.set(id, (s = new Set()));
+  return s;
+};
 
 export function isLessonOpen(): boolean {
   return !!overlay;
@@ -65,25 +79,46 @@ export function rerender(): void {
   const step = stepOf.get(lesson.roomId) ?? 0;
   const steps = lesson.steps;
   const s = steps[step];
-  const ready = s.ready ? s.ready() : true;
+  const id = lesson.roomId;
+  const learning = !!s.learn && !learnedIn(id).has(step); // the station's learn screen comes first
+  const ready = !learning && (s.ready ? s.ready() : true);
   const last = step === steps.length - 1;
   overlay.querySelector(".lo-dots")!.innerHTML = steps.map((_, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}"></span>`).join("");
-  overlay.querySelector(".lo-stepname")!.textContent = `Station ${step + 1} of ${steps.length} · ${s.title}`;
+  const name = overlay.querySelector<HTMLElement>(".lo-stepname")!;
+  name.innerHTML = `<span>Station ${step + 1} of ${steps.length} · ${esc(s.title)}${learning ? " · Learn" : ""}</span>${
+    s.learn && !learning ? `<button type="button" class="lo-review">📖 Review</button>` : ""
+  }`;
+  name.querySelector(".lo-review")?.addEventListener("click", () => {
+    learnedIn(id).delete(step);
+    rerender();
+  });
   const scroll = overlay.querySelector<HTMLElement>(".lo-main")!;
-  const keep = scroll.dataset.step === String(step) ? scroll.scrollTop : 0;
-  scroll.dataset.step = String(step);
-  scroll.innerHTML = `
+  const view = `${step}${learning ? "L" : ""}`;
+  const keep = scroll.dataset.step === view ? scroll.scrollTop : 0;
+  scroll.dataset.step = view;
+  scroll.innerHTML = learning
+    ? `
+    <div class="lo-weber"><img src="${lesson.portrait}" alt="" /><div class="lo-bubble"><b>${esc(lesson.teacher)}</b>${esc(s.learnSay ?? "Here's what you need to know first. Read it, then try it!")}</div></div>
+    <h2>📖 ${esc(s.title)}</h2>
+    <div class="lo-learn">${s.learn}</div>
+    <div class="lo-tryrow"><button type="button" class="lo-try-it">Try it →</button></div>`
+    : `
     <div class="lo-weber"><img src="${lesson.portrait}" alt="" /><div class="lo-bubble"><b>${esc(lesson.teacher)}</b>${esc(s.say)}</div></div>
     <h2>${esc(s.title)}</h2>
     ${s.body()}`;
   scroll.scrollTop = keep;
-  s.wire?.(scroll);
+  if (learning)
+    scroll.querySelector(".lo-try-it")!.addEventListener("click", () => {
+      learnedIn(id).add(step);
+      rerender();
+    });
+  else s.wire?.(scroll);
   const back = overlay.querySelector<HTMLButtonElement>(".lo-back")!;
   const next = overlay.querySelector<HTMLButtonElement>(".lo-next")!;
   back.disabled = step === 0;
   next.disabled = !ready;
   next.textContent = last ? "Finish ✓" : "Next →";
-  overlay.querySelector(".lo-need")!.textContent = ready ? "" : s.need ?? "";
+  overlay.querySelector(".lo-need")!.textContent = ready ? "" : learning ? "Read it, then tap Try it" : s.need ?? "";
 }
 
 /**
@@ -137,6 +172,7 @@ export function openLessonDef(def: LessonDef, alreadyDone: boolean, complete: ()
   overlay.querySelector(".lo-yes")!.addEventListener("click", () => {
     def.reset();
     stepOf.set(id, 0);
+    learned.delete(id);
     hideConfirm();
     rerender();
   });

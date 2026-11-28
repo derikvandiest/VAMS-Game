@@ -53,6 +53,11 @@ const harmCount = TIMELINE.filter((e) => e.harm).length;
 const STEPS: LessonStep[] = [
   {
     title: "Daniel's locker",
+    learn: `<p>California's definitions:</p>
+<table><tr><th>Term</th><th>Who</th></tr>
+<tr><td><b>Long-term English learner (LTEL)</b></td><td>An EL in grades 6–12, in U.S. schools <b>6+ years</b>, who hasn't progressed to proficiency</td></tr>
+<tr><td><b>At risk of becoming an LTEL</b></td><td>An EL in grades 3–12, in U.S. schools 4–5 years, scoring intermediate or below</td></tr></table>
+<p>A typical LTEL sounds fluent socially and is often <b>orally bilingual</b>, but academic <b>reading and writing</b> lag behind. On the ELPAC, the <b>Written</b> score (Reading + Writing) is the most common barrier.</p>`,
     say:
       "Welcome to my room! Today I'm facilitating our ELD PD on long-term English learners. Let's unlock the door to reclassification for a student named Daniel. Here's his locker.",
     body: () => `
@@ -88,6 +93,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The label and the data",
+    learn: `<p>“LTEL” is useful for <b>data, funding and accountability</b>, but researchers warn the label can:</p>
+<ul><li>blame students instead of the system that underserved them</li>
+<li>overlook how well they actually use English and their home language</li></ul>
+<div class="lo-key">Use “LTEL” for policy and data. With students, talk about them as capable, experienced bilinguals, never “you're an LTEL.”</div>
+<p>The stakes are real: the longer students stay English learners, the lower their outcomes tend to be. Middle school is the critical window.</p>`,
     say:
       "“LTEL” is a useful word for data and funding, but never use it as a student's identity. What would you say to Daniel?",
     body: () => `
@@ -116,6 +126,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "How did Daniel become an LTEL?",
+    learn: `<p>Laurie Olsen's research (<i>Reparable Harm</i>): students <b>become</b> LTELs through their schooling. Common causes:</p>
+<ul><li>No designated ELD, or ELD that's skipped or weak</li>
+<li>Switching programs from year to year or school to school</li>
+<li>Being pulled from science, social studies or electives for intervention</li>
+<li>Isolation from English-proficient peers, or being grouped with newcomers</li>
+<li>Families not told what EL status and reclassification mean</li></ul>
+<div class="lo-key">It's the system, not the student, and the harm is reparable.</div>`,
     say:
       "Students don't arrive as LTELs. They BECOME LTELs through their schooling. Laurie Olsen calls it “reparable harm.” Tap every point on Daniel's timeline where school let him down.",
     body: () => `
@@ -151,6 +168,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Build Daniel's program",
+    learn: `<p>A strong middle school LTEL program includes:</p>
+<ul><li><b>A small Academic Language Development class</b> (8–10 students), in addition to ELA, never with newcomers</li>
+<li><b>Grade-level and advanced classes</b>, with LTELs clustered for integrated ELD support</li>
+<li><b>Home-language courses</b> like Spanish for Native Speakers, toward the Seal of Biliteracy</li>
+<li><b>Protected electives</b>: no trading them away for more intervention</li>
+<li><b>Data conferences:</b> students see their ELPAC domains and their Level 4 target</li>
+<li><b>Mentors and family partnership</b></li></ul>`,
     say:
       "Now build a program that speeds Daniel toward Level 4. Watch out for traps!",
     body: () => `

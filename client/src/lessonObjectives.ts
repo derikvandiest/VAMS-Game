@@ -78,6 +78,11 @@ const QUALITY: Array<{ t: string; a: number; why: string }> = [
 const STEPS: LessonStep[] = [
   {
     title: "Why language objectives?",
+    learn: `<p>In every lesson, a <b>language objective</b> is posted right beside the <b>content objective</b>. It has two jobs:</p>
+<ul><li><b>Access:</b> it names the language MLLs need to reach the <b>same grade-level content</b> as everyone else.</li>
+<li><b>Growth:</b> it makes English development intentional, so MLLs keep <b>growing their English</b> in every class, not only in ELD.</li></ul>
+<p>What it is <b>not</b>: a way to shorten or water down the lesson, or a replacement for the content objective.</p>
+<div class="lo-key">Content objective + language objective, side by side, every lesson.</div>`,
     say:
       "Welcome to my classroom! I teach 7th grade English, and today I'm facilitating part of our ELD PD: Learning Objectives. Five quick stations, about three minutes. First: a language objective has TWO jobs. Tap them!",
     body: () => `
@@ -115,6 +120,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "WHAT vs. HOW",
+    learn: `<table><tr><th></th><th>Content objective</th><th>Language objective</th></tr>
+<tr><td><b>Answers</b></td><td>WHAT students will learn</td><td>HOW they learn it or show it with language</td></tr>
+<tr><td><b>Focus</b></td><td>Concepts, skills, the standard</td><td>Listening, speaking, reading or writing, plus the words or frames to use</td></tr>
+<tr><td><b>Example</b></td><td>Describe the stages of the water cycle.</td><td>Describe the stages to a partner using <i>first, then, finally</i>.</td></tr></table>
+<div class="lo-key">Quick test: if it names a <b>domain</b> (speak, write, listen, read) and the <b>language</b> to use (a frame, sequence words, vocabulary), it's a language objective.</div>`,
     say:
       "The content objective is WHAT students learn. The language objective is HOW they learn it or show it: by listening, speaking, reading, or writing. Sort these four!",
     body: () => `
@@ -146,6 +156,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The Formula Machine",
+    learn: `<p>A complete language objective has three parts:</p>
+<table><tr><th>Part</th><th>Question</th><th>Examples</th></tr>
+<tr><td><b>Function</b></td><td>What do students DO with language?</td><td>compare, explain, justify, summarize, predict</td></tr>
+<tr><td><b>Demand</b></td><td>What language do they USE?</td><td>a sentence frame, sequence words, <i>because / therefore</i>, academic vocabulary</td></tr>
+<tr><td><b>Domain</b></td><td>HOW: which mode?</td><td>listening, speaking, reading, writing (and their home language)</td></tr></table>
+<div class="lo-key">Students will <b>[function]</b> <b>[demand]</b> <b>[domain]</b>: “Students will <u>compare two maps</u> <u>using <i>both / however</i></u> <u>with a partner</u>.”</div>`,
     say:
       "Every language objective has three parts. The FUNCTION is what students DO with language. The DEMAND is the language they need to USE: if the content is the destination, the demand is the road. The DOMAIN is HOW: listening, speaking, reading, writing (+1: their home language!). Pull the lever and build one.",
     body: () => `
@@ -200,6 +216,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Quality Check",
+    learn: `<p>A strong language objective meets three criteria:</p>
+<ul><li><b>1. Connects to the lesson's task:</b> it's the language students actually need today.</li>
+<li><b>2. Names the language demand:</b> the frame, words or structure, not just “write a paragraph.”</li>
+<li><b>3. Gives real chances to use it:</b> students speak, write, read or listen with it in the lesson.</li></ul>
+<p>Two common gaps:</p>
+<ul><li><b>Missing the demand:</b> it says <i>how</i> (“by writing”) but not <i>what language</i> to use.</li>
+<li><b>Content only:</b> no language at all. Fine as a content objective, but not a language objective yet.</li></ul>`,
     say:
       "Now you're the coach. A strong language objective (1) connects to the lesson task, (2) names the language students need, and (3) gives them real chances to use it. Tag each one!",
     body: () => `

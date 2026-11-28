@@ -50,6 +50,11 @@ const UPGRADES = [
 const STEPS: LessonStep[] = [
   {
     title: "The messy desk",
+    learn: `<p>A dense paragraph hides how ideas relate. A <b>graphic organizer</b> shows the relationships visually: same content, <b>lighter language load</b>.</p>
+<ul><li><b>A thinking tool:</b> students see how ideas connect (alike/different, steps, causes).</li>
+<li><b>A language tool:</b> it scaffolds the talk and writing that come next.</li>
+<li>MLLs can show their thinking with words, drawings or their home language first.</li></ul>
+<div class="lo-key">In a Venn diagram, what both things share goes in the <b>middle</b>; what's unique goes on each side.</div>`,
     say:
       "Welcome! I teach 5th grade humanities, and today I'm facilitating part of our ELD PD: Graphic Organizers for MLLs. Find one thing the Aztec and Maya BOTH had, and imagine reading this in a language you're still learning…",
     body: () => `
@@ -89,6 +94,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Function first",
+    learn: `<p>Choose the organizer by what students are <b>doing with language</b> (the language function):</p>
+<table><tr><th>Function</th><th>Organizer</th><th>Frame</th></tr>
+<tr><td>Compare / contrast</td><td>Venn or Double Bubble</td><td>“Both ___, but ___.”</td></tr>
+<tr><td>Sequence a process</td><td>Flow Chart</td><td>“After ___, ___ happens.”</td></tr>
+<tr><td>Explain causes</td><td>Cause &amp; Effect chart</td><td>“___ led to ___ because ___.”</td></tr>
+<tr><td>Argue a position</td><td>Claim-Evidence-Reasoning</td><td>“I claim ___. The text states ___.”</td></tr></table>`,
     say:
       "Pick the organizer by what students are DOING with language: that's the language function from our Learning Objectives work. Match each task to its organizer.",
     body: () => `
@@ -120,6 +131,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Signal words",
+    learn: `<p>Every text structure has <b>signal words</b> that show how ideas connect. Putting them on the organizer teaches MLLs how English links ideas.</p>
+<table><tr><th>Structure</th><th>Signal words</th></tr>
+<tr><td>Compare</td><td>both, similarly, however, whereas, unlike</td></tr>
+<tr><td>Sequence</td><td>first, next, then, after that, finally</td></tr>
+<tr><td>Cause &amp; effect</td><td>because, so, as a result, therefore, led to</td></tr></table>
+<div class="lo-key">This is Part II of the CA ELD Standards, “Learning About How English Works”: connecting ideas and structuring cohesive texts.</div>`,
     say:
       "Every text structure has its own signal words. Put them right on the organizer and MLLs learn how English connects ideas. Which structure does each word signal?",
     body: () => `
@@ -155,6 +172,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Upgrade it: build the language in",
+    learn: `<p>A blank organizer is a thinking tool. Add language supports to make it a <b>language tool</b> too:</p>
+<ul><li><b>Signal words</b> printed on it</li>
+<li><b>A word bank</b> with pictures and cognates</li>
+<li><b>Sentence frames by proficiency level:</b> Emerging, Expanding, Bridging</li>
+<li><b>Room for drawings and the home language</b></li></ul>
+<div class="lo-key">Then <b>fade</b> it: mostly completed for Emerging, partly completed for Expanding, blank for Bridging. Model it first: I do → we do → you do.</div>`,
     say:
       "A blank Venn diagram is a thinking tool. Let's make it a LANGUAGE tool too. Tap each upgrade to add it.",
     body: () => `

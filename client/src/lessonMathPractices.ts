@@ -51,6 +51,12 @@ const CASES = [
 const STEPS: LessonStep[] = [
   {
     title: "The mirror: deficit or asset?",
+    learn: `<p>National math organizations (NCTM, 2022; NCSM &amp; TODOS, 2021) call for an <b>asset view</b> of multilingual learners:</p>
+<ul><li><b>Math doesn't wait for English:</b> students learn math and English at the same time.</li>
+<li><b>Keep it rigorous:</b> rich tasks with a <b>low floor and a high ceiling</b>, not simplified worksheets.</li>
+<li><b>Home languages are resources:</b> using one's first language is a right, and translanguaging is a strength.</li>
+<li><b>Listen for reasoning,</b> not perfect English.</li></ul>
+<div class="lo-key">A deficit view focuses on what students lack. An asset view builds on what they bring.</div>`,
     say:
       "Hi, I'm the substitute today! Ms. Bautista is out, but she left today's ELD PD on the Chromebooks: Best Practices for Teaching Math to MLLs. Start with the mirror: tap each statement to flip it from a deficit view to an asset view.",
     body: () => `
@@ -80,6 +86,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Math or language?",
+    learn: `<p>Researcher Judit Moschkovich: <b>focus on students' mathematical reasoning, not their accuracy in English.</b></p>
+<ul><li>Look at student work through two lenses: the <b>math</b> (is the reasoning right?) and the <b>language</b> (what's still developing?).</li>
+<li>Give full credit for correct math, even when the English has errors.</li>
+<li>Give language feedback separately, with a frame students can use next time, like “___ is greater than ___ because ___.”</li></ul>
+<div class="lo-key">If we focus only on language accuracy, we miss the mathematical reasoning.</div>`,
     say:
       "Here's a real kind of answer from one of our students. Look at it twice: once for the math, once for the language.",
     body: () => `
@@ -120,6 +131,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Plan the share-out",
+    learn: `<p>Smith &amp; Stein's <b>5 Practices</b> for a math discussion:</p>
+<table><tr><td><b>1. Anticipate</b></td><td>predict the strategies students will use</td></tr>
+<tr><td><b>2. Monitor</b></td><td>listen in while they work</td></tr>
+<tr><td><b>3. Select</b></td><td>choose whose work to share, including MLLs</td></tr>
+<tr><td><b>4. Sequence</b></td><td>order the sharing from <b>concrete to abstract</b>: drawings and models → numbers → symbols</td></tr>
+<tr><td><b>5. Connect</b></td><td>help students see how the strategies relate</td></tr></table>
+<div class="lo-key">Position MLLs as experts: rehearse with them first, let a visual do some of the explaining, and value methods learned in other countries.</div>`,
     say:
       "A 7th grade class found the sale price of a $40 jacket at 30% off. You get to run the discussion: tap the strategies in the order you'd have students share, from concrete to abstract.",
     body: () => {
@@ -157,6 +175,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Amplify or simplify?",
+    learn: `<p>The answer depends on the <b>purpose</b>:</p>
+<table><tr><th>When you're…</th><th>Do this</th></tr>
+<tr><td><b>Teaching</b> (learning)</td><td><b>Amplify:</b> keep the rich language and context, and add scaffolds like Three Reads, visuals and partner talk</td></tr>
+<tr><td><b>Testing</b> (measuring)</td><td><b>Simplify:</b> remove confusing wording that isn't what's being tested, so the score reflects math, not English</td></tr></table>
+<div class="lo-key">Changing the words of a problem can change the math, and students need practice with complex math text.</div>`,
     say:
       "Should we simplify the language of math problems for MLLs? It depends on the purpose: learning or measuring. Decide each one.",
     body: () => `

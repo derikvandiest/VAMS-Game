@@ -43,6 +43,12 @@ const READS = [
 const STEPS: LessonStep[] = [
   {
     title: "Algebra is a language",
+    learn: `<p>Math language is hard for MLLs: it's abstract, packed into few words, and full of <b>multiple-meaning words</b> whose everyday meaning is different from the math meaning.</p>
+<table><tr><th>Word</th><th>Everyday</th><th>Math</th></tr>
+<tr><td>product</td><td>something you buy</td><td>the answer to multiplication</td></tr>
+<tr><td>even</td><td>flat, or “even so”</td><td>divisible by 2</td></tr>
+<tr><td>expression</td><td>a look on your face</td><td>numbers, variables and operations together</td></tr></table>
+<div class="lo-key">California's English learners score far below their peers on the state math test. The gap is about <b>access to the language</b>, not math ability.</div>`,
     say:
       "Hey, welcome in! I teach 8th grade math, and today I'm facilitating part of our ELD PD: Supporting MLLs in Algebra. First, a guess: what share of California's English learners met the standard on the CAASPP math test in 2022?",
     body: () => `
@@ -81,14 +87,18 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Word order traps",
+    learn: `<p>English word order doesn't always match the order of the symbols:</p>
+<ul><li><b>“less than” and “subtracted from” flip the order:</b> “3 less than y” is <b>y − 3</b>; “7 subtracted from n” is <b>n − 7</b>.</li>
+<li><b>The reversal error:</b> “There are 4 times as many cats as dogs.” Many people write 4C = D, but there are MORE cats, so it's <b>C = 4D</b>.</li></ul>
+<div class="lo-key">Fixes: define variables as quantities (“c = the <b>number</b> of cats”), <b>test the equation with real numbers</b> (5 dogs → 20 cats?), and sketch a table or tape diagram first.</div>`,
     say:
       "English word order doesn't always match symbol order, and that trips up MLLs (and plenty of fluent speakers!). Translate these two into algebra.",
     body: () => `
-      <div class="al-q"><b>1.</b> “5 less than x”
+      <div class="al-q"><span><b>1.</b> “5 less than x”</span>
         <div class="lo-btns">${["5 − x", "x − 5"].map((o, k) => `<button type="button" class="${state.wordOrder === k ? (k === 1 ? "right" : "wrong") : ""}" data-wo="${k}">${o}</button>`).join("")}</div>
         ${state.wordOrder === 1 ? `<small class="ok">✓ Right! The English says “5” first, but the 5 comes off the end.</small>` : state.wordOrder === 0 ? `<small class="no">That copies the English order. Five LESS than x…</small>` : ""}
       </div>
-      <div class="al-q"><b>2.</b> “There are 6 times as many <u>students</u> as <u>professors</u>.”
+      <div class="al-q"><span><b>2.</b> “There are 6 times as many <u>students</u> as <u>professors</u>.”</span>
         <div class="lo-btns">${["6S = P", "S = 6P"].map((o, k) => `<button type="button" class="${state.reversal === k ? (k === 1 ? "right" : "wrong") : ""}" data-rev="${k}">${o}</button>`).join("")}</div>
         ${
           state.reversal === 1
@@ -122,6 +132,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Ditch the key words. Try Three Reads",
+    learn: `<p><b>Key words mislead.</b> In comparison problems, “more” can mean subtract: if Ana has 3 more pencils than Leo, Leo has <i>fewer</i>. Key words skip the sense-making MLLs need most.</p>
+<p><b>Three Reads</b> (a Math Language Routine, built into Illustrative Math):</p>
+<table><tr><th>Read</th><th>Students ask</th></tr>
+<tr><td>1</td><td>What is the <b>situation</b>? (no numbers yet)</td></tr>
+<tr><td>2</td><td>What are the <b>quantities</b>, and what do they measure?</td></tr>
+<tr><td>3</td><td>What's the question, and <b>how could we solve it</b>?</td></tr></table>
+<div class="lo-key">Understanding the situation first prevents reversal errors: the structure comes from the words before the symbols.</div>`,
     say:
       "Lots of us were taught “more means add.” Watch what happens. Then let's try Three Reads, one of Stanford's Math Language Routines, built right into our Illustrative Math lessons.",
     body: () => `
@@ -174,6 +191,14 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Amplify, don't simplify",
+    learn: `<p>The same relationship can be shown four ways. Connecting them lowers the language load <b>without lowering the math</b>.</p>
+<p>Example: a gym charges a <b>$15 sign-up fee</b> plus <b>$10 per month</b>.</p>
+<table><tr><th>Representation</th><th>Where's the $15 starting amount?</th></tr>
+<tr><td>Words</td><td>“a $15 sign-up fee”</td></tr>
+<tr><td>Table</td><td>the cost when months = 0</td></tr>
+<tr><td>Graph</td><td>where the line crosses the y-axis</td></tr>
+<tr><td>Equation</td><td>the constant: C = 10m <b>+ 15</b></td></tr></table>
+<div class="lo-key">Compare and Connect: ask students to find the same quantity in every representation.</div>`,
     say:
       "Tables, graphs and equations lower the language load without lowering the math. A phone plan costs $20 a month plus $0.10 per text. Compare and connect: find the $20 in each representation!",
     body: () => {

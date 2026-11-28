@@ -52,6 +52,11 @@ const MUSEUM: Array<{ show: string; q: string; opts: [string, string]; a: number
 const STEPS: LessonStep[] = [
   {
     title: "“EL” is not a math level",
+    learn: `<p>English learners in middle school math often fit one of three profiles:</p>
+<table><tr><th>Profile</th><th>Typical picture</th><th>Needs most</th></tr>
+<tr><td>Newcomer, strong schooling</td><td>Often strong or ahead in math; different notation</td><td>Math assessed in L1, grade-level or accelerated math</td></tr>
+<tr><td>Interrupted schooling (SIFE)</td><td>Real-world math (money, measuring), gaps in operations</td><td>Concrete-first gap filling, plus grade-level tasks</td></tr>
+<tr><td>Long-term EL</td><td>Fluent socially, OK with procedures, stuck on word problems</td><td>Academic math language: explain, justify, write</td></tr></table>`,
     say:
       "Welcome! I teach 6th grade math, and today I'm facilitating part of our ELD PD: Supporting ELs in Middle School Math. Three of my students are all English learners, but they need very different things in math. Match each one.",
     body: () => `
@@ -84,6 +89,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Everyday meaning or math meaning?",
+    learn: `<p>In grades 6–8, everyday words take on new math meanings, and MLLs may only know the everyday one:</p>
+<table><tr><th>Word</th><th>Everyday</th><th>Math</th></tr>
+<tr><td>range</td><td>mountains, or a stove</td><td>the spread of a data set</td></tr>
+<tr><td>plane</td><td>an airplane</td><td>a flat surface that goes on forever</td></tr>
+<tr><td>degree</td><td>temperature, or a diploma</td><td>a unit for measuring angles</td></tr>
+<tr><td>scale</td><td>for weighing things</td><td>the ratio on a map or drawing</td></tr></table>
+<div class="lo-key">Add these to the word wall with a picture of each meaning, <b>after</b> students experience the math.</div>`,
     say:
       "In grades 6–8 the math gets more abstract, and so does the language. These everyday words mean something else in math class! Tap the MATH meaning of each.",
     body: () => `
@@ -117,6 +129,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The placement office",
+    learn: `<ul><li><b>Place by math evidence, not English.</b> Use multiple measures (California Math Placement Act, 2015).</li>
+<li>For newcomers: check transcripts and schooling history, give a <b>math screener in the home language</b> or with visuals, and ask them to show methods they learned.</li>
+<li><b>Re-check placement after 4–6 weeks</b>: newcomers' math is often underestimated at first.</li>
+<li><b>Protect the path to 8th grade Algebra</b> for ELs who are ready.</li></ul>
+<div class="lo-key">Intervention <b>adds to</b> grade-level math, never replaces it. In New Mexico, in-school, high-dosage tutoring helped middle schoolers learn about <b>38% more math</b> in a year.</div>`,
     say:
       "A new student, Valeria, just arrived from Mexico. Her transcript shows she finished fractions and ratios, and she scored 85% on a math screener in Spanish. Her ELPAC is Level 1. Where should she go for math?",
     body: () => `
@@ -140,6 +157,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The world math museum",
+    learn: `<p>Math notation isn't universal. Newcomers may have learned different conventions:</p>
+<ul><li><b>Decimals and thousands:</b> much of Latin America and Europe swaps them: a <b>comma</b> marks decimals and <b>periods</b> group thousands.</li>
+<li><b>Large numbers:</b> in Spanish, <i>un billón</i> is a million millions (10<sup>12</sup>), not a thousand millions.</li>
+<li><b>Symbols:</b> a raised dot (·) for multiplication, a colon (:) for division.</li>
+<li><b>Algorithms:</b> long division and other operations may be laid out differently.</li>
+<li><b>Units:</b> many newcomers know the metric system better than U.S. units.</li></ul>
+<div class="lo-key">Treat other methods as valid: “In other countries, you might see it done this way…”</div>`,
     say: "Math isn't as universal as we think! Newcomers may write numbers differently. What does each exhibit mean?",
     body: () => `
       <div class="lo-sort">

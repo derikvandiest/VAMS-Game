@@ -79,6 +79,12 @@ function moleculeView(): string {
 const STEPS: LessonStep[] = [
   {
     title: "Show before tell",
+    learn: `<p><b>Experience first, label second.</b> Let students handle the real thing, describe what they see, and only then attach the academic word.</p>
+<table><tr><th>Rock type</th><th>How it forms</th><th>Clues to look for</th></tr>
+<tr><td><b>Igneous</b> (ígnea)</td><td>Cooled magma or lava</td><td>Speckled crystals</td></tr>
+<tr><td><b>Sedimentary</b> (sedimentaria)</td><td>Sand and mud pressed together</td><td>Flat layers, gritty texture</td></tr>
+<tr><td><b>Metamorphic</b> (metamórfica)</td><td>Changed by heat and pressure</td><td>Wavy, squeezed bands, often sparkly</td></tr></table>
+<div class="lo-key">Notice the Spanish cognates: point them out so students use what they already know.</div>`,
     say:
       "Welcome to the lab! I teach 6th grade science, and today I'm facilitating part of our ELD PD: Using Manipulatives to Support MLLs. Every table gets real rock samples and a hand lens. Tap 🔍 on each rock to look closely, then sort it.",
     body: () => `
@@ -127,6 +133,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Build a molecule",
+    learn: `<p><b>CRA</b> moves students from hands-on to symbols:</p>
+<table><tr><th>Stage</th><th>Students…</th></tr>
+<tr><td><b>Concrete</b></td><td>build it with objects (beads, blocks)</td></tr>
+<tr><td><b>Representational</b></td><td>draw it or diagram it</td></tr>
+<tr><td><b>Abstract</b></td><td>write it with symbols or a formula</td></tr></table>
+<p>In a chemical formula, the small number (subscript) tells how many atoms: <b>CO<sub>2</sub></b> has 1 carbon and 2 oxygen atoms. No number means one.</p>
+<div class="lo-key">Don't skip the drawing: it's the bridge between the model and the symbols.</div>`,
     say:
       "Now build a water molecule with bead atoms. Watch the drawing and the formula change as you build: that's CRA, concrete → representational → abstract. Don't skip the drawing!",
     body: () => {
@@ -171,6 +184,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The cell model",
+    learn: `<p>Models give students something concrete to <b>talk about</b>. Pair each part with an everyday <b>analogy</b> and a frame, and the model becomes a language lesson:</p>
+<div class="lo-key">Frame: “The ___ is like a ___ because it ___.”<br>Example: “The heart is like a <b>pump</b> because it <b>pushes blood through the body</b>.”</div>
+<ul><li>Analogies connect new science words to things students already know.</li>
+<li>Add the cognate (núcleo, membrana) and a labeled picture to the word wall.</li>
+<li>Students point to the part while they explain, so the model supports their English.</li></ul>`,
     say:
       "Models give students something to talk ABOUT. Tap a part of the cell model, then tap its job. Each match becomes an analogy frame: “The ___ is like a ___ because it ___.”",
     body: () => `
@@ -217,6 +235,10 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Myth busters",
+    learn: `<p>A meta-analysis of <b>55 studies</b> (Carbonneau, Marley &amp; Selig, 2013) found that manipulatives help, especially when:</p>
+<ul><li><b>The tools are simple.</b> Plain models led to far better retention than realistic, decorative ones, because flashy details distract.</li>
+<li><b>The teacher guides the learning.</b> Modeling and guidance worked far better than free exploration. Always connect the model to words and symbols.</li>
+<li><b>Everyone uses them.</b> Hands-on models are good for all students (UDL), and advanced students use them to explain and predict.</li></ul>`,
     say: "Let's check the research. True or false?",
     body: () => `
       <div class="mn-myths">

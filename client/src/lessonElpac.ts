@@ -53,6 +53,11 @@ const CASES: Array<{ who: string; t: string; a: number; why: string }> = [
 const STEPS: LessonStep[] = [
   {
     title: "Breaking news",
+    learn: `<p>Key terms:</p>
+<ul><li><b>ELPAC:</b> California's English language proficiency test. The <b>Initial</b> ELPAC identifies English learners; the <b>Summative</b> ELPAC is taken every spring.</li>
+<li><b>Reclassification:</b> when an English learner is officially redesignated <b>RFEP</b> (Reclassified Fluent English Proficient) and leaves EL services.</li>
+<li><b>AB 2555:</b> a new California law, signed <b>September 27, 2026</b>, that changes how students are reclassified.</li></ul>
+<div class="lo-key">Before the law, a student needed <b>four</b> things to reclassify, set partly by each district. Now the state uses one clear rule, based on the ELPAC alone.</div>`,
     say:
       "Hi everyone! I'm out on campus today, so my class and I left you our presentation. Big news first: on September 27, 2026, California signed AB 2555. What do you think changed?",
     body: () => `
@@ -79,6 +84,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The domain machine",
+    learn: `<p>The ELPAC tests <b>four domains</b>, combined into two composite scores:</p>
+<table><tr><th>Composite</th><th>Domains</th></tr>
+<tr><td><b>Oral language</b></td><td>Listening + Speaking</td></tr>
+<tr><td><b>Written language</b></td><td>Reading + Writing</td></tr></table>
+<ul><li>In grades 1–12, Oral and Written each count <b>50%</b> of the Overall score.</li>
+<li>The Overall score lands on <b>Level 1–4</b>; Level 4 means “well developed.”</li>
+<li>The Summative ELPAC window is <b>February 1 – May 31</b>.</li></ul>`,
     say:
       "If the ELPAC is the whole decision now, we'd better know how it's scored! It tests four domains. Send each one to its composite.",
     body: () => {
@@ -115,6 +127,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Old law vs. new law",
+    learn: `<table><tr><th>Before AB 2555 (4 criteria)</th><th>After AB 2555</th></tr>
+<tr><td>1. ELPAC Overall Level 4</td><td><b>Still required: the only criterion</b></td></tr>
+<tr><td>2. Teacher evaluation (grades)</td><td>Removed</td></tr>
+<tr><td>3. Basic skills test cut score (CAASPP or local)</td><td>Removed</td></tr>
+<tr><td>4. Parent consultation</td><td>Removed as a condition; families are still informed</td></tr></table>
+<div class="lo-key">Why? Many students who tested fluent stayed labeled EL because of a local cut score, a grade or a missed meeting, and the rules varied from district to district.</div>`,
     say:
       "Before AB 2555, a student needed four things to reclassify. Which ones still count, and which were removed?",
     body: () => `
@@ -146,6 +164,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The case files",
+    learn: `<p>The new rule, all on its own:</p>
+<ul><li><b>Summative ELPAC Overall Level 4</b> → reclassify.</li>
+<li><b>Summative Alternate ELPAC Overall Level 3</b> (for students with the most significant cognitive disabilities) → reclassify.</li>
+<li>Grades, CAASPP scores and parent meetings <b>no longer decide</b> it, in either direction.</li></ul>
+<div class="lo-key">Once reclassified, a student <b>stays RFEP</b> (they can't be moved back to EL), and schools <b>monitor them for 4 years</b>. Students with 2025–26 Level 4 scores must be reclassified by <b>January 31, 2027</b>.</div>`,
     say: "Now you decide, using the new rule. Reclassify, or not yet?",
     body: () => `
       <div class="lo-sort">

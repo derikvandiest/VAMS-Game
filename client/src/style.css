@@ -3463,15 +3463,16 @@ button.al-read:hover { background: #ede9fe; }
 .lo-cb .lo-bezel { position: relative; background: #202124; padding: 16px 14px 12px; border-radius: 18px 18px 6px 6px; box-shadow: 0 24px 70px rgba(0,0,0,0.55); }
 .lo-cb .lo-cam { position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3c4043; }
 .lo-cb .lo-wrap { width: min(880px, 92vw); height: min(700px, calc(100vh - 54px)); border-radius: 4px; box-shadow: none; }
-.lo-cb .lo-main { padding: 10px 22px 12px; }
-.lo-cb .lo-main h2 { margin: 8px 0 6px; font-size: 19px; }
-.lo-cb .lo-weber img { width: 52px; height: 52px; }
-.lo-cb .lo-bubble { padding: 7px 12px; }
-.lo-cb .lo-foot { padding: 9px 16px; }
-.lo-cb .lo-badge { padding: 8px 16px; }
-.lo-cb .lo-badge span { font-size: 34px; }
-.lo-cb .lo-reveal { margin-top: 10px; padding: 6px 14px; }
-.lo-cb .lo-reveal p { margin: 4px 0; }
+/* compact spacing for every lesson (so no station needs scrolling on a laptop screen) */
+.lo-overlay .lo-main { padding: 10px 22px 12px; }
+.lo-overlay .lo-main h2 { margin: 8px 0 6px; font-size: 19px; }
+.lo-overlay .lo-weber img { width: 52px; height: 52px; }
+.lo-overlay .lo-bubble { padding: 7px 12px; }
+.lo-overlay .lo-foot { padding: 9px 16px; }
+.lo-overlay .lo-badge { padding: 8px 16px; }
+.lo-overlay .lo-badge span { font-size: 34px; }
+.lo-overlay .lo-reveal { margin-top: 10px; padding: 6px 14px; }
+.lo-overlay .lo-reveal p { margin: 4px 0; }
 .lo-cb .lo-top { background: linear-gradient(135deg, #1a73e8, #188038); }
 .lo-cb .lo-hinge { width: calc(100% + 60px); max-width: 98vw; height: 14px; background: linear-gradient(#c4c7c5, #8e918f); border-radius: 0 0 14px 14px; position: relative; }
 .lo-cb .lo-hinge::after { content: ""; position: absolute; top: 0; left: 50%; width: 110px; margin-left: -55px; height: 6px; background: #9aa0a6; border-radius: 0 0 8px 8px; }
@@ -3586,3 +3587,19 @@ button.al-read:hover { background: #ede9fe; }
 .tl-sign { align-self: flex-start; display: inline-block; background: #fff; border: 3px solid #b91c1c; color: #b91c1c; font-weight: 900; letter-spacing: 2px; border-radius: 8px; padding: 6px 16px; margin-bottom: 10px; text-decoration: line-through; text-decoration-thickness: 2px; }
 .tl-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .tl-path .mp-strat { padding-top: 34px; }
+
+/* --- Lesson "Learn" screens (each station's key ideas, before its activity) --- */
+.lo-stepname { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lo-review { border: 1px solid #c7d2fe; background: #fff; color: #3730a3; border-radius: 999px; padding: 0 9px; line-height: 16px; margin: -2px 0; font: 800 11px/16px system-ui, sans-serif; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.lo-review:hover { background: #eef2ff; }
+.lo-learn { background: #fff; border: 1px solid #e5e7eb; border-left: 5px solid #6366f1; border-radius: 12px; padding: 10px 16px; font-size: 14.5px; }
+.lo-learn p { margin: 6px 0; }
+.lo-learn ul { margin: 6px 0; padding-left: 20px; }
+.lo-learn li { margin: 3px 0; }
+.lo-learn table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13.5px; }
+.lo-learn th, .lo-learn td { border: 1px solid #e5e7eb; padding: 4px 8px; text-align: left; vertical-align: top; }
+.lo-learn th { background: #eef2ff; color: #3730a3; }
+.lo-learn .lo-key { background: #fef9c3; border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
+.lo-tryrow { display: flex; justify-content: flex-end; margin-top: 12px; }
+.lo-try-it { border: 0; border-radius: 10px; background: #4f46e5; color: #fff; font-weight: 800; font-size: 14px; padding: 9px 18px; cursor: pointer; }
+.lo-try-it:hover { background: #4338ca; }

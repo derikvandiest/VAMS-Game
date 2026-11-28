@@ -54,6 +54,12 @@ const SHUFFLED = [2, 0, 3, 1]; // the order the cards are shown in
 const STEPS: LessonStep[] = [
   {
     title: "Flip the sign",
+    learn: `<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Translanguaging</b></td><td>Bilingual people use their <b>whole language repertoire</b> to think and learn; teachers use it on purpose as a resource</td></tr>
+<tr><td><b>Additive bilingualism</b></td><td>English is added while the home language is kept</td></tr>
+<tr><td><b>Subtractive bilingualism</b></td><td>English replaces the home language, and many students lose it by their teens</td></tr>
+<tr><td><b>Transfer</b></td><td>Skills learned in one language carry over to the other</td></tr></table>
+<div class="lo-key">The core shift: from “leave your language at the door” to an <b>assets-oriented</b> classroom (CA English Learner Roadmap, Principle 1).</div>`,
     say:
       "Hi everyone, I'm the substitute today! Ms. Rae is out, but she left today's ELD PD on the Chromebooks: Translanguaging & Biliteracy. Let's start with an old sign some classrooms used to have. What should it say instead?",
     body: () => `
@@ -78,6 +84,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Weigh the research",
+    learn: `<p><b>Strong evidence: bilingual programs and home-language development</b></p>
+<ul><li>A randomized (lottery) study of dual-language immersion in Portland (RAND): students were about <b>9 months ahead in English reading</b> by middle school.</li>
+<li>Umansky &amp; Reardon (2014): ELs in bilingual programs reclassified more slowly at first, but ended with <b>higher English proficiency and reclassification</b>.</li></ul>
+<p><b>Still developing: specific classroom translanguaging strategies</b></p>
+<ul><li>Studies are mostly small and qualitative. They show better participation and sense of belonging, but effects on overall English proficiency aren't proven yet.</li></ul>`,
     say: "Let's be honest about the evidence. Is each claim backed by strong evidence, or is the research still developing?",
     body: () => `
       <div class="lo-sort">
@@ -108,6 +119,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The balance beam",
+    learn: `<p>Translanguaging doesn't mean less English. Use the home language with a <b>purpose</b>, and move toward English output:</p>
+<table><tr><th>The home language helps to…</th><th>Make sure students also…</th></tr>
+<tr><td>activate what they know, brainstorm, plan</td><td>speak and write in English every day</td></tr>
+<tr><td>understand a hard concept, clarify confusion</td><td>practice English forms in designated ELD</td></tr>
+<tr><td>build identity and belonging</td><td>present and publish in English, and get ready for English tests</td></tr></table>
+<div class="lo-key">Pitfalls: making bilingual students the class translators, using students to interpret for parents, translating everything for them.</div>`,
     say: "Translanguaging doesn't mean less English. For each moment, does the home language help, or is it time to push for English output?",
     body: () => `
       <div class="lo-sort">
@@ -138,6 +155,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The biliteracy pathway",
+    learn: `<p><b>Biliteracy</b> means reading and writing in two (or more) languages. California recognizes it at several points:</p>
+<ul><li><b>Spanish for Native Speakers:</b> a heritage-language course that builds reading and writing in Spanish (not beginning Spanish 1).</li>
+<li><b>Middle School Biliteracy Recognition:</b> an optional local award at the end of 8th grade. English learners can qualify by reaching ELPAC proficiency or growing one level.</li>
+<li><b>High school language courses</b>, up to AP.</li>
+<li><b>State Seal of Biliteracy:</b> on the high school diploma. California was the first state to offer it (2011).</li></ul>`,
     say:
       "Biliteracy means reading and writing in two languages, and it's a goal, not a problem! Map the path for a 6th grader who speaks Spanish at home. Tap the steps in order.",
     body: () => {

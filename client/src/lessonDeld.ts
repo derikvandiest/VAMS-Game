@@ -54,6 +54,13 @@ const FEEDBACK: Array<{ t: string; a: number; why: string }> = [
 const STEPS: LessonStep[] = [
   {
     title: "Both, not either",
+    learn: `<table><tr><th></th><th>Integrated ELD</th><th>Designated ELD</th></tr>
+<tr><td><b>When</b></td><td>All day, in every content class</td><td>A protected time in the school day</td></tr>
+<tr><td><b>Who teaches</b></td><td>All teachers with ELs</td><td>EL-authorized teachers trained in ELD</td></tr>
+<tr><td><b>Grouping</b></td><td>ELs with English-proficient peers</td><td>ELs grouped by English proficiency level</td></tr>
+<tr><td><b>Focus</b></td><td>Content standards, with ELD standards</td><td>ELD Standards, using content for context</td></tr>
+<tr><td><b>In short</b></td><td>Content with language support</td><td>Language, using content</td></tr></table>
+<div class="lo-key">Every EL gets <b>both</b>, every day. Designated ELD isn't reteaching content, ELA or a reading intervention class.</div>`,
     say:
       "Hey, welcome in! I teach 7th grade humanities, and today I'm facilitating part of our ELD PD: Designated ELD. Every English learner gets BOTH integrated and designated ELD, every day. Sort these.",
     body: () => `
@@ -85,6 +92,13 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Designated ELD at our school",
+    learn: `<p>How designated ELD works for us this year:</p>
+<ul><li><b>Curriculum:</b> National Geographic <b>Lift</b></li>
+<li><b>Intermediate ELD:</b> for students at ELPAC <b>levels 1–2</b></li>
+<li><b>Advanced ELD:</b> for students at <b>level 3</b></li>
+<li><b>Support ELD on Wednesdays:</b> focuses heavily on <b>reading comprehension</b> for our highest-needs students</li>
+<li><b>Our focus for the year:</b> reading comprehension</li></ul>
+<div class="lo-key">Students who reach ELPAC Overall <b>Level 4</b> reclassify under AB 2555 and leave designated ELD.</div>`,
     say:
       "Here's how designated ELD works for us this year. We teach with the National Geographic Lift curriculum, and our focus for the whole year is reading comprehension. Place each student in the right class.",
     body: () => `
@@ -121,6 +135,12 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "Reading between the lines",
+    learn: `<p>An <b>inference</b> is a conclusion the text doesn't state directly:</p>
+<div class="lo-key">Clues in the text + what you already know = an inference</div>
+<ul><li>Look at what characters <b>do</b>, <b>say</b> and <b>notice</b>, not just what the narrator tells you.</li>
+<li>Example: “Leo hid his report card under his books.” → he's probably worried about his grades.</li>
+<li>Frame for students: “I think ___ because the text says ___.”</li></ul>
+<p>Every unit, our classes build vocabulary, read short stories and practice inferences, which is great preparation for the ELPAC reading tasks in February.</p>`,
     say:
       "In every unit, our classes build vocabulary, read short stories and practice making inferences, which is great practice for the ELPAC in February. Try one! What can you infer?",
     body: () => `
@@ -145,6 +165,11 @@ const STEPS: LessonStep[] = [
   },
   {
     title: "The feedback booth",
+    learn: `<p>Corrective feedback on language form helps English learners grow (Saunders, Goldenberg &amp; Marcelletti). Two kinds work:</p>
+<table><tr><th>Type</th><th>What the teacher does</th><th>Example (student: “He goed to the store.”)</th></tr>
+<tr><td><b>Recast</b></td><td>Restates it correctly and keeps the talk going</td><td>“Oh, he <b>went</b> to the store?”</td></tr>
+<tr><td><b>Prompt</b></td><td>Signals the error so the student fixes it</td><td>“Can you say that again in the past tense?”</td></tr></table>
+<div class="lo-key">Keep it supportive and in the moment. Feedback should feel like part of learning, never a judgment.</div>`,
     say:
       "A student tells you: “The plants more less because no rain.” Good corrective feedback is part of designated ELD. Which kind is each response?",
     body: () => `
