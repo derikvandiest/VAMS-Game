@@ -127,8 +127,8 @@ export const NPC_VAN_DIEST: NpcDef = {
       },
       made: {
         paragraphs: [
-          "I used AI to make this game. I built it inside of Google's Antigravity, using a combination of models, including Gemini, Sonnet, Space Alpha Bunny, Laguna, Solar Mini, Nemotron 3.5, and more.",
-          "The character models were created using Claude Code.",
+          "I made this game using Claude Code inside of Google's Antigravity.",
+          "I have a fleet of specialized AI agents I use for our PD content. I told the agents what I wanted in the game, and the agents did the work. They even used Blender to make some of the customization options for the characters!",
         ],
         options: [
           { label: "That's amazing! I'd like to give feedback", next: "feedback", markerObjective: "obj_survey" },
@@ -259,12 +259,20 @@ export const NPC_KURISU: NpcDef = {
       root: {
         paragraphs: [
           "Hi! I'm Mr. Kurisu, and I teach 8th grade math here in UCLA.",
-          "Today I'm facilitating part of our ELD PD: Supporting MLLs in Math, with a focus on algebra. Algebra is a language of its own, so let's crack the code. It only takes about three minutes!",
+          "Today my room is Room 14 of our Learning Objectives campus: teaching to the objective. Students only learn the language they actually use!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Mr. Kurisu!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["You'll put the gradual release in order, pick talk routines like our Math Language Routines, make the target language essential, and name teacher moves like recasts and prompts."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -330,8 +338,16 @@ export const NPC_BLESSING: NpcDef = {
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Blessing!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Graphic organizers make the relationships between ideas visible, so MLLs carry a lighter language load. You'll pick organizers by what students do with language, sort signal words, and build the language right into an organizer."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -917,12 +933,20 @@ export const NPC_STAUFFER: NpcDef = {
       root: {
         paragraphs: [
           "Hey, welcome to the lab! I'm Mr. Stauffer, and I teach 6th grade science here in LMU.",
-          "Today I'm facilitating part of our ELD PD: Using Manipulatives to Support MLLs. Hands on the tools, words in their mouths! It only takes about three minutes.",
+          "Today I'm facilitating part of our ELD PD: Using Manipulatives to Support MLLs. Hands on the tools, words in their mouths!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Mr. Stauffer!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Hands-on models give MLLs something to see, touch and talk about. You'll sort real rock samples, build a water molecule from concrete to drawing to formula, turn a cell model into analogy frames, and bust some myths about manipulatives."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1068,6 +1092,7 @@ export const NPC_GUERRERO: NpcDef = {
         options: [
           { label: "What does an Assistant Principal do?", next: "ap" },
           { label: "Any advice for our English learners in the upper grades?", next: "eld" },
+          { label: "Do you have anything I can take with me?", next: "handout" },
           { label: "Thanks, Mr. Guerrero!" },
         ],
       },
@@ -1079,6 +1104,16 @@ export const NPC_GUERRERO: NpcDef = {
         options: [
           { label: "I have another question", next: "root" },
           { label: "Thanks, Mr. Guerrero!" },
+        ],
+      },
+      handout: {
+        paragraphs: [
+          "I do! Here's my quick reference: the CA ELD Standards at a Glance for grades 6 to 8. Every Part I, II and III standard at the Emerging, Expanding and Bridging levels, all on a few pages.",
+          "Keep it next to your lesson plans when you write your language objectives. You can print it or save it as a PDF.",
+        ],
+        options: [
+          { label: "Can I have your handout?", action: "give-eld-handout" },
+          { label: "I have another question", next: "root" },
         ],
       },
       eld: {
@@ -1213,13 +1248,21 @@ export const NPC_SOMOZA: NpcDef = {
       root: {
         paragraphs: [
           "Welcome, welcome! I'm Mr. Somoza, and I teach 7th grade humanities here in LMU!",
-          "I am SO excited you're here today. History is full of amazing stories, and my students tell them best!",
+          "I am SO excited you're here today! My room is Room 10 of our Learning Objectives campus: anchoring objectives in the CA ELD Standards!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Why are you always so excited?", next: "excited" },
           { label: "Thanks, Mr. Somoza!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Four quick-fire GAMES with points and streaks! Mode Match, Standard Detective, Level Up, and Which ELD is it? By the end you'll know the CA ELD Standards inside and out."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1293,12 +1336,20 @@ export const NPC_WEBER: NpcDef = {
       root: {
         paragraphs: [
           "Hi there! I'm Mrs. Weber, and I teach 7th grade English here in USC. Welcome!",
-          "Today I'm facilitating part of our ELD PD: Learning Objectives, and how a language objective helps our multilingual learners reach grade-level content. It only takes about three minutes, and there's a slot machine!",
+          "Today my room is Room 12 of our Learning Objectives campus: objectives across the content areas. Every subject has its own language!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Mrs. Weber!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["You'll hunt for language traps in every subject, build a history objective, fix a math one, and adapt an objective to the subject you teach."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1509,12 +1560,20 @@ export const NPC_GILLETT: NpcDef = {
       root: {
         paragraphs: [
           "Hi, welcome! I'm Ms. Gillett, and I teach 6th grade English here in USC.",
-          "Your assignment is ready whenever you are. Come on in!",
+          "My room is Room 8 of our Learning Objectives campus: the quality check. Come on in!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Gillett!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["A strong language objective meets three criteria: it connects to the task, names the language, and gives students real chances to use it. You'll inspect objectives, catch common mistakes, and fix a curriculum goal."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1581,8 +1640,16 @@ export const NPC_NORORI: NpcDef = {
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Mr. Norori!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Every language objective has three pieces: what students DO, the language they USE, and HOW they use it. You'll build objectives on the formula machine, fix broken ones, and write your own."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1645,12 +1712,20 @@ export const NPC_RAMIREZ: NpcDef = {
       root: {
         paragraphs: [
           "Welcome! I'm Mr. Ramirez, and I teach 8th grade history here in LMU.",
-          "Today I'm facilitating part of our ELD PD: Grading for Equity. Two students, same learning, very different grades. Let's find out why. It only takes about three minutes!",
+          "Today my room is Room 15 of our Learning Objectives campus: assessing the objective. If you don't check it, you don't know!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Mr. Ramirez!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["You'll plan the evidence before the lesson, score an answer on a two-row rubric, choose feedback that helps, and use the evidence to plan tomorrow."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1712,12 +1787,20 @@ export const NPC_MARTINEZ: NpcDef = {
       root: {
         paragraphs: [
           "Hi, welcome! I'm Ms. Martinez, and I teach 7th grade math here in CSUN.",
-          "Your assignment is ready whenever you are. Come on in!",
+          "My room is Room 9 of our Learning Objectives campus: planning backward with an exemplar response. Come on in!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Martinez!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Write the great answer first, and it shows you the language students need. You'll meet your MLL Heart Student, highlight an exemplar, and turn it into a language objective."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1783,7 +1866,14 @@ export const NPC_TRAE: NpcDef = {
         ],
         options: [
           { label: "What are your students learning?", next: "learn" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "Thanks, Mrs. Trae!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["A language function is what students DO with language: explain, compare, predict, argue. You'll find the function hiding in a task, match each function to an organizer, and swap “understand” for something you can actually see and hear."],
+        options: [
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1842,12 +1932,20 @@ export const NPC_BAKOO: NpcDef = {
       root: {
         paragraphs: [
           "Hi there, welcome! I'm Ms. Bakoo, and I teach 7th grade science here in UCLA.",
-          "Your assignment is ready whenever you are. Come on in and explore!",
+          "My room is Room 11 of our Learning Objectives campus: one objective, every learner. Come on in and explore!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Bakoo!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Same destination, different roads! You'll match objectives to proficiency levels, run a rigor check, match student profiles to the right supports, and sort accommodations from modifications."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -1909,12 +2007,20 @@ export const NPC_GETIS: NpcDef = {
       root: {
         paragraphs: [
           "Hi there, welcome! I'm Ms. Getis, and I teach 5th grade English here in UCLA.",
-          "Your assignment is ready whenever you are. Come on in!",
+          "My room is Room 3 of our Learning Objectives campus: the four language domains, plus one. Come on in!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Getis!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["You'll sort tasks into listening, speaking, reading and writing, connect them to California's three modes, and plan how to scaffold up from listening to writing. You'll also see how the domains show up on the ELPAC."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {
@@ -2181,12 +2287,20 @@ export const NPC_APARICIO: NpcDef = {
       root: {
         paragraphs: [
           "Hi, welcome in! I'm Ms. Aparicio, and I teach 6th grade math here in CSUN.",
-          "Your assignment is ready whenever you are. Make yourself comfortable!",
+          "My room is Rooms 5 and 6 of our Learning Objectives campus: language demands, from words to sentences and discourse. Make yourself comfortable!",
         ],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "What will I learn in this room?", next: "topic" },
           { label: "What are your students learning?", next: "learn" },
           { label: "Thanks, Ms. Aparicio!", next: "bye" },
+        ],
+      },
+      topic: {
+        paragraphs: ["Part 1 is words: you'll sort word types, choose the essential few, and visit the cognate café. Part 2 is sentences and discourse: you'll do surgery on a juicy sentence, climb the connector ladder, and put an argument in order."],
+        options: [
+          { label: "Show me the assignment!", action: "open-assignment" },
+          { label: "I have another question", next: "root" },
         ],
       },
       learn: {

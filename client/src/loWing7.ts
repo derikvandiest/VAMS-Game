@@ -6,7 +6,7 @@ import martinezPortrait from "./assets/martinez_portrait.png";
 import somozaPortrait from "./assets/somoza_portrait.png";
 import bakooPortrait from "./assets/bakoo_portrait.png";
 import weberPortrait from "./assets/weber_portrait.png";
-import { badge, build, choose, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, game, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 
@@ -18,9 +18,9 @@ export const ROOM_09 = room(
   [
     order({
       title: "Let's try it",
-      say: "Start at the end! Put the four planning steps from our deck in order.",
+      say: "Start at the end! Put the four planning steps in order.",
       learnSay: "Welcome! I teach 7th grade math. If you know what a great answer sounds like, you know the language students need. Let's plan backward.",
-      learn: `<p>The <b>“Let's Try It”</b> process (deck, slide 16):</p>
+      learn: `<p>The <b>“Let's Try It”</b> process:</p>
 <table><tr><th>Step</th><th>What to do</th></tr>
 <tr><td><b>1</b></td><td>Choose a lesson and identify the <b>content objective</b></td></tr>
 <tr><td><b>2</b></td><td><b>Write an exemplar student response</b> for the task, and notice the function and language it uses. Keep your <b>MLL Heart Student</b> in mind</td></tr>
@@ -35,7 +35,7 @@ export const ROOM_09 = room(
     multi({
       title: "Your MLL Heart Student",
       say: "Plan for one real student, not an imaginary “average” one. Which details belong in your Heart Student's profile?",
-      learn: `<p>Your <b>MLL Heart Student</b> is one focal student whose real needs guide your planning (deck, slide 16):</p>
+      learn: `<p>Your <b>MLL Heart Student</b> is one focal student whose real needs guide your planning:</p>
 <table><tr><th>Profile element</th><th>Example</th></tr>
 <tr><td>Typology</td><td>Long-term EL, 7th grade, 7 years as an EL</td></tr>
 <tr><td>ELPAC</td><td>Oral <b>Level 4</b>, Written <b>Level 2</b></td></tr>
@@ -108,92 +108,106 @@ export const ROOM_09 = room(
 );
 
 // ---------------------------------------------------------------------------------------------------------------
-// Room 10: Anchoring Objectives in the CA ELD Standards (Mr. Somoza, 7th LMU)
+// Room 10: Anchoring Objectives in the CA ELD Standards (Mr. Somoza, 7th LMU), played as four quick-fire games
 // ---------------------------------------------------------------------------------------------------------------
+const MODES = `<div class="ls-modes">
+<div class="ls-c"><b>🤝 A. Collaborative</b>talking and writing <i>with</i> others<ol><li>Exchanging ideas</li><li>Writing together</li><li>Supporting opinions &amp; persuading</li><li>Adapting language</li></ol></div>
+<div class="ls-i"><b>👀 B. Interpretive</b>understanding what we hear and read<ol start="5"><li>Listening actively</li><li>Reading closely</li><li>Evaluating language choices</li><li>Analyzing language choices</li></ol></div>
+<div class="ls-p"><b>🎤 C. Productive</b>creating our own speech and writing<ol start="9"><li>Presenting</li><li>Writing</li><li>Justifying &amp; arguing</li><li>Selecting language resources</li></ol></div></div>`;
+
 export const ROOM_10 = room(
   { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · Room 10 of 16 · with Mr. Somoza`, teacher: "Mr. Somoza", portrait: somozaPortrait },
   [
-    sort({
-      title: "Standards navigator",
-      say: "Language objectives are anchored in the CA ELD Standards. Find the Part I strand behind each task.",
-      learnSay: "Hey, welcome in! I teach 7th grade humanities. Language objectives aren't invented from scratch: they're anchored in the CA ELD Standards.",
-      learn: `<table><tr><th>Part</th><th>Strands</th></tr>
-<tr><td><b>Part I: Interacting in Meaningful Ways</b></td><td><b>Collaborative:</b> 1 exchanging ideas · 2 written exchanges · <b>3 supporting opinions &amp; persuading</b> · 4 adapting language<br><b>Interpretive:</b> 5 listening actively · <b>6 reading/viewing closely</b> · 7–8 evaluating and analyzing language choices<br><b>Productive:</b> <b>9 presenting</b> · <b>10 writing</b> · <b>11 justifying/arguing</b> · <b>12 selecting language resources</b></td></tr>
-<tr><td><b>Part II: How English Works</b></td><td>Structuring cohesive texts · expanding and enriching ideas · connecting and condensing ideas</td></tr>
-<tr><td><b>Part III</b></td><td>Foundational literacy skills</td></tr></table>
-<div class="lo-key">In <b>integrated ELD</b>, content teachers use these <b>in tandem</b> with content standards.</div>`,
-      options: ["I.3 Supporting opinions", "I.6 Reading closely", "I.9 Presenting", "I.10 Writing", "I.11 Justifying/arguing", "I.12 Selecting language"],
-      select: true,
-      cards: [
-        { t: "A partner debate where students persuade each other", a: 0 },
-        { t: "Reading an article closely to explain cause and effect", a: 1 },
-        { t: "Giving a short presentation to the class", a: 2 },
-        { t: "Writing a summary of a chapter", a: 3 },
-        { t: "Defending a claim with text evidence", a: 4 },
-        { t: "Choosing precise words like <i>gradual</i> instead of <i>slow</i>", a: 5 },
+    game({
+      title: "Game 1: Mode Match",
+      say: "Here we go! Game 1: every task lives in one of three MODES. Read each card and tap its mode. First-try answers build your streak!",
+      learnSay: "Welcome, welcome! I teach 7th grade humanities, and today the ELD Standards are a GAME! Language objectives are anchored in these standards. First, the map.",
+      learn: `<p>The CA ELD Standards have <b>three parts</b>. <b>Part I: Interacting in Meaningful Ways</b> is what students <b>do</b> with language, in three modes with 4 standards each:</p>
+${MODES}
+<p><b>Part II: How English Works</b> = building texts, expanding ideas, connecting ideas · <b>Part III</b> = foundational reading skills.</p>`,
+      options: ["🤝 Collaborative", "👀 Interpretive", "🎤 Productive"],
+      rounds: [
+        { t: "Partners debate which character made the better choice", a: 0, why: "Dialogue with others = collaborative." },
+        { t: "Students read a short story closely to find clues", a: 1, why: "Understanding a text = interpretive." },
+        { t: "A student gives a 2-minute presentation", a: 2, why: "Creating speech = productive." },
+        { t: "Students listen to a read-aloud and answer questions", a: 1, why: "Listening to understand = interpretive." },
+        { t: "A small group builds on each other's ideas", a: 0, why: "Exchanging ideas = collaborative." },
+        { t: "Students write a summary of the story", a: 2, why: "Creating writing = productive." },
       ],
+      after: "Collaborative = <b>with</b> others · Interpretive = <b>understanding</b> · Productive = <b>creating</b>.",
     }),
-    multi({
-      title: "Level lens",
-      say: "Each standard is written at three levels. Look through the lens: what CHANGES from Emerging to Bridging?",
-      learn: `<p><b>Part I.11 Justifying/arguing</b> (grade 7):</p>
-<table><tr><th>Emerging</th><th>Expanding</th><th>Bridging</th></tr>
-<tr><td>Justify opinions with <b>some</b> textual evidence, <b>substantial</b> support</td><td>…with <b>relevant</b> evidence, <b>moderate</b> support</td><td>…with <b>detailed and relevant</b> evidence, <b>light</b> support</td></tr>
-<tr><td>Familiar modals (<i>can, may</i>)</td><td>A variety of familiar modals</td><td><b>Nuanced</b> modals</td></tr></table>
-<div class="lo-key">Notice the pattern: across levels the <b>cognitive task stays rigorous</b>. What changes is the <b>complexity of the language</b> and the <b>amount of support</b>.</div>`,
-      prompt: "Tap everything that changes across the levels.",
-      items: [
-        { t: "The amount of support (substantial → light)", ok: true },
-        { t: "How complex the language is", ok: true },
-        { t: "The thinking task (justifying)", ok: false, why: "It stays rigorous at every level." },
-        { t: "How detailed the evidence is", ok: true },
-        { t: "The grade-level content", ok: false, why: "Same content goal for everyone." },
-        { t: "Modals: from can/may to nuanced ones", ok: true },
+    game({
+      title: "Game 2: Standard Detective",
+      say: "Game 2! Each card describes what students are doing. Find the standard behind it.",
+      learn: `<p><b>Part I</b> (the 12 standards in the three modes):</p>
+${MODES}
+<p><b>Part II: Learning About How English Works</b></p>
+<div class="ls-modes">
+<div class="ls-c"><b>A. Structuring texts</b>1. Text structure · 2. Cohesion: linking ideas (<i>as a result, for example</i>)</div>
+<div class="ls-i"><b>B. Expanding ideas</b>3. Verbs · 4. Noun phrases (<i>the scruffy dog with a red collar</i>) · 5. Adding details</div>
+<div class="ls-p"><b>C. Connecting ideas</b>6. Combining clauses (<i>although, because</i>) · 7. Condensing ideas</div></div>`,
+      rounds: [
+        { t: "Students justify their opinion with evidence from the story", options: ["I.11 Justifying & arguing", "I.5 Listening actively", "I.4 Adapting language"], a: 0, why: "Backing up an opinion with evidence is Part I.11." },
+        { t: "A student picks <i>furious</i> instead of <i>mad</i>", options: ["I.9 Presenting", "I.12 Selecting language resources", "I.1 Exchanging ideas"], a: 1, why: "Choosing precise words is Part I.12." },
+        { t: "Students talk differently to the principal than to a friend", options: ["I.4 Adapting language choices", "I.6 Reading closely", "II.3 Verbs"], a: 0, why: "Adjusting to the audience is Part I.4." },
+        { t: "Students link two ideas with <i>as a result</i>", options: ["II.4 Noun phrases", "I.5 Listening actively", "II.2 Cohesion: linking ideas"], a: 2, why: "Connecting words that link ideas across a text are Part II.2." },
+        { t: "“the dog” becomes “the scruffy dog with a red collar”", options: ["II.4 Noun phrases", "II.6 Combining clauses", "I.10 Writing"], a: 0, why: "Expanding a noun phrase is Part II.4." },
+        { t: "Two sentences become one with <i>although</i>", options: ["II.7 Condensing ideas", "II.6 Connecting ideas", "I.8 Analyzing language"], a: 1, why: "Combining clauses to connect ideas is Part II.6." },
       ],
+      after: "When you write an objective, find its <b>Part I</b> standard (what students do) and its <b>Part II</b> standard (the language they use).",
     }),
-    build({
-      title: "Anchor it",
-      say: "Anchor this objective: which Part I strand and which Part II process does it come from?",
-      learn: `<p><b>How to anchor an objective (5 steps):</b></p>
-<ol style="margin:6px 0;padding-left:20px"><li>Start with the content standard and the task</li><li>Name the <b>function</b> (e.g., argue)</li><li>Find the matching <b>Part I strand</b> (e.g., I.11 justifying/arguing)</li><li>Find the <b>Part II process</b> that matches the demand (e.g., II.2b linking ideas: <i>for example, as a result</i>)</li><li>Read the level descriptors for <b>your students' levels</b>, then write the objective and supports</li></ol>
-<div class="lo-key">Students see a student-friendly objective. The standard codes guide <b>your</b> planning.</div>`,
-      prompt: `<span class="kb-task">“Students will <b>justify</b> their position on later school start times using text evidence, modals (<i>should, may</i>) and connectors (<i>as a result, for example</i>) in a written paragraph.”</span>`,
-      lead: "Anchors:",
-      slots: [
-        { name: "Part I", options: ["I.5 Listening actively", "I.11 Justifying/arguing", "I.9 Presenting"], ok: [1], hint: "What is the student doing with the evidence?" },
-        { name: "Part II", options: ["II.2b Linking ideas (as a result, for example)", "Part III foundational skills", "None needed"], ok: [0], hint: "Which part of the demand is about connecting ideas?" },
+    game({
+      title: "Game 3: Level Up!",
+      say: "Game 3! Every standard has three levels. Listen to each student and tap their level: Emerging, Expanding or Bridging?",
+      learn: `<p>Every standard is written at <b>three levels</b>. The <b>thinking stays rigorous</b> at every level; what grows is the <b>language</b>, while the <b>support</b> shrinks.</p>
+<div class="ls-ladder">
+<div></div><div class="h e">Emerging<br><small>substantial support</small></div><div class="h x">Expanding<br><small>moderate support</small></div><div class="h b">Bridging<br><small>light support</small></div>
+<div><b>Linking words</b></div><div class="e"><i>next, at the end</i></div><div class="x"><i>as a result, for example</i></div><div class="b"><i>consequently, in addition</i></div>
+<div><b>Inference verbs</b></div><div class="e"><i>shows that, based on</i></div><div class="x"><i>suggests that, leads to</i></div><div class="b"><i>indicates that, influences</i></div>
+<div><b>Modals</b></div><div class="e"><i>can, may</i></div><div class="x"><i>possibly, likely, could</i></div><div class="b"><i>certainly, should, might</i></div>
+<div><b>Evidence</b></div><div class="e">some evidence</div><div class="x">relevant evidence</div><div class="b">detailed, relevant evidence</div></div>`,
+      options: ["Emerging", "Expanding", "Bridging"],
+      rounds: [
+        { t: "“<b>Next</b>, the water goes up.”", a: 0, why: "An everyday linking word: Emerging." },
+        { t: "“The text <b>suggests that</b> she was nervous.”", a: 1, why: "A more varied inference verb: Expanding." },
+        { t: "“<b>Consequently</b>, the population declined.”", a: 2, why: "An academic transition: Bridging." },
+        { t: "“It <b>can</b> be true.”", a: 0, why: "A familiar modal: Emerging." },
+        { t: "“<b>As a result</b>, the plants died.”", a: 1, why: "A varied connector: Expanding." },
+        { t: "“The evidence <b>indicates that</b> the drought <b>influenced</b> the harvest.”", a: 2, why: "Precise academic verbs: Bridging." },
       ],
-      after: "<b>Level adjustments:</b> Emerging: some evidence, <i>can/may</i>, frames · Expanding: relevant evidence, <i>as a result</i> · Bridging: detailed evidence, nuanced modals, <i>consequently</i>.",
+      after: "Same rigorous thinking at every level. Plan the <b>support</b> (frames, word banks, partners) to match each level.",
     }),
-    sort({
-      title: "Integrated or designated?",
-      say: "Both integrated and designated ELD use language objectives, with different focuses. Which is each?",
+    game({
+      title: "Game 4: Which ELD is it?",
+      say: "Final game! Is each moment integrated ELD or designated ELD, the way we do it here?",
       learn: `<table><tr><th></th><th>Integrated ELD</th><th>Designated ELD</th></tr>
-<tr><td><b>Focus standards</b></td><td>Content standards, with ELD standards in tandem</td><td><b>ELD standards</b></td></tr>
-<tr><td><b>The objective…</b></td><td>supports learning and showing <b>content</b></td><td>targets <b>how English works</b>, using content from students' classes</td></tr>
-<tr><td><b>Example</b></td><td>Science: explain energy flow using <i>as a result</i></td><td>dELD: practice cause-effect connectors using the science text</td></tr></table>
-<p><b>At our school,</b> designated ELD uses National Geographic <b>Lift</b>: Intermediate ELD (levels 1–2), Advanced ELD (level 3), and support ELD on Wednesdays for reading comprehension.</p>`,
+<tr><td><b>Where</b></td><td>Every content class, all day</td><td>Our ELD classes: a protected time</td></tr>
+<tr><td><b>Focus</b></td><td>Content standards, with the ELD standards in tandem</td><td>The <b>ELD standards</b>: how English works</td></tr>
+<tr><td><b>Content</b></td><td>The class's own subject (science, math, history…)</td><td>Our <b>ELD curriculum</b>: <b>National Geographic Lift</b> stories, articles and vocabulary</td></tr></table>
+<p><b>Our designated ELD classes:</b> Intermediate ELD (levels 1–2), Advanced ELD (level 3), and support ELD on Wednesdays focused on reading comprehension. All of them use <b>Lift</b>, not content from other subjects.</p>
+<div class="lo-key">Every English learner gets <b>both</b>, every day. One never replaces the other.</div>`,
       options: ["Integrated ELD", "Designated ELD"],
-      cards: [
-        { t: "Science class: Students will explain energy flow using <i>as a result</i> in partner talk and writing.", a: 0 },
-        { t: "Students will combine clauses with <i>because, as a result, which caused</i> using sentences from their science text.", a: 1 },
-        { t: "Math class: Students will justify a solution using “I know ___ because ___” to a partner.", a: 0 },
-        { t: "Students will practice modals (<i>may, should, must</i>) to soften claims, using the history article they read.", a: 1 },
+      rounds: [
+        { t: "In science, students explain energy flow using <i>as a result</i>", a: 0, why: "A content class with a language objective: integrated." },
+        { t: "In Advanced ELD, students practice inference verbs with a Lift short story", a: 1, why: "The ELD class, with Lift content: designated." },
+        { t: "In math, students justify answers with “I know ___ because ___”", a: 0, why: "Math content with language support: integrated." },
+        { t: "In Intermediate ELD, students learn the Lift unit's vocabulary and use it in frames", a: 1, why: "Designated ELD with our curriculum." },
+        { t: "In Wednesday support ELD, students practice reading comprehension with a Lift text", a: 1, why: "Designated: our reading comprehension focus." },
+        { t: "In history, students analyze a primary source using “The author suggests…”", a: 0, why: "History content with language support: integrated." },
       ],
-      cols: 1,
     }),
     badge({
-      title: "You're a Standards Anchor!",
-      say: "Great work! Same rigor, different support: that's what the ELD Standards are built on.",
-      icon: "⚓",
-      name: "Standards Anchor",
+      title: "You're a Standards Champion!",
+      say: "WOW! Four games, and you crushed them! Same rigor, different support: that's what the ELD Standards are all about. Here we go!",
+      icon: "🏅",
+      name: "Standards Champion",
       sub: "Room 10 · Anchoring Objectives in the CA ELD Standards",
       html: `<ul class="lo-takeaways">
-<li>Anchor objectives in <b>Part I</b> (what students do, in 3 modes) and <b>Part II</b> (how English works).</li>
-<li>Each standard has <b>Emerging, Expanding, Bridging</b> levels: same rigor, different support.</li>
-<li><b>Integrated ELD</b> = content standards + ELD standards in tandem; <b>designated ELD</b> = ELD standards as the focus.</li>
-<li>Find your students' levels on their <b>ELPAC</b> reports, plus your own classroom evidence.</li></ul>
-<p class="lo-tip"><b>Try it:</b> name the Part I strand and Part II process behind one of your objectives.</p>`,
+<li><b>Part I</b> = what students do with language, in 3 modes: <b>collaborative, interpretive, productive</b> (12 standards).</li>
+<li><b>Part II</b> = how English works: structuring texts, expanding ideas, connecting ideas.</li>
+<li>Every standard has <b>Emerging, Expanding, Bridging</b> levels: same rigor, different support.</li>
+<li><b>Integrated ELD</b> happens in every class; <b>designated ELD</b> is our ELD classes, using <b>Lift</b>.</li></ul>
+<p class="lo-tip"><b>Try it:</b> name the Part I and Part II standards behind one of your objectives. Want a quick reference? Ask Mr. Guerrero for his CA ELD Standards handout!</p>`,
     }),
   ]
 );

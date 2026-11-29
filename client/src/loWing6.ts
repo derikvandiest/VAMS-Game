@@ -1,9 +1,9 @@
 /**
- * Learning Objectives campus, 🔧 6th Grade Wing: BUILDING BLOCKS (⭐⭐), Rooms 5–8.
+ * Learning Objectives campus, 🔧 6th Grade Wing: BUILDING BLOCKS (⭐⭐), Rooms 5–8. Rooms 5 and 6 (language demands:
+ * words, then sentences and discourse) are one lesson in 6 CSUN; 6 LMU keeps Mr. Stauffer's Manipulatives lesson.
  * Built from assets/Learning-Objectives-16-Room-Game-Blueprint.md and assets/Learning-Objectives-Rooms/Room-05…08.
  */
 import aparicioPortrait from "./assets/aparicio_portrait.png";
-import staufferPortrait from "./assets/stauffer_portrait.png";
 import noroPortrait from "./assets/norori_portrait.png";
 import gillettPortrait from "./assets/gillett_portrait.png";
 import { badge, build, choose, multi, order, room, sort, write } from "./loKit";
@@ -15,7 +15,7 @@ const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <s
 // Room 5: Language Demands I: Words (Ms. Aparicio, 6th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_05 = room(
-  { roomId: "6th-csun-math", title: "Language Demands I: Words", kicker: `${WING} · Room 5 of 16 · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
+  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · Rooms 5 & 6 · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
   [
     sort({
       title: "Word sort",
@@ -97,32 +97,10 @@ export const ROOM_05 = room(
       ],
       after: "Experience first, then label: let students use the concept, then attach the math word (Moschkovich).",
     }),
-    badge({
-      title: "You're a Word Wizard!",
-      say: "Fantastic! Words are one level of the language demand. Visit Room 6 next door for sentences and discourse.",
-      icon: "🧰",
-      name: "Word Wizard",
-      sub: "Room 5 · Language Demands I: Words",
-      html: `<ul class="lo-takeaways">
-<li>The <b>language demand</b> is the language students need to <b>USE</b>; words are one level of it.</li>
-<li>Prioritize <b>general academic</b> and truly <b>essential</b> words: 3–5, not 20.</li>
-<li>Teach them <b>in depth</b> with cognates, word parts and real use.</li>
-<li>Watch for <b>multiple-meaning words</b> and false cognates.</li></ul>
-<p class="lo-tip">🧰 <b>Language Demand Toolkit, part 1: Words.</b> Try it: list the essential 3–5 words for one of your lessons.</p>`,
-    }),
-  ]
-);
-
-// ---------------------------------------------------------------------------------------------------------------
-// Room 6: Language Demands II: Sentences and Discourse (Mr. Stauffer, 6th LMU)
-// ---------------------------------------------------------------------------------------------------------------
-export const ROOM_06 = room(
-  { roomId: "6th-lmu-science", title: "Language Demands II: Sentences & Discourse", kicker: `${WING} · Room 6 of 16 · with Mr. Stauffer`, teacher: "Mr. Stauffer", portrait: staufferPortrait },
-  [
     sort({
       title: "The road map",
       say: "“If the content is the destination, the language demand is the road to get there!” Sort each demand onto its level of the road.",
-      learnSay: "Welcome to the lab! I teach 6th grade science. Words aren't enough: students need sentences, and organized responses.",
+      learnSay: "Part 2! Words aren't enough: students also need sentences, and organized responses.",
       learn: `<p>Language demands come at <b>three levels</b>:</p>
 <table><tr><th>Level</th><th>Examples</th></tr>
 <tr><td><b>Words</b></td><td>academic vocabulary, precise adjectives (<i>gradual, devastating</i>), citation verbs (<i>argues, states</i>)</td></tr>
@@ -193,17 +171,17 @@ export const ROOM_06 = room(
       after: "Name the discourse demand in your objective when the task is a whole response, e.g. “…using a claim, two pieces of evidence and reasoning.”",
     }),
     badge({
-      title: "You're a Sentence Surgeon!",
-      say: "Great work, scientist! Words + sentences + discourse: now your Language Demand Toolkit is complete.",
-      icon: "🩺",
-      name: "Sentence Surgeon",
-      sub: "Room 6 · Language Demands II: Sentences & Discourse",
+      title: "You're a Language Demand Expert!",
+      say: "Fantastic! Words + sentences + discourse: your Language Demand Toolkit is complete.",
+      icon: "🧰",
+      name: "Language Demand Expert",
+      sub: "Rooms 5 & 6 · Language Demands: Words, Sentences & Discourse",
       html: `<ul class="lo-takeaways">
-<li>Demands come at three levels: <b>words, sentences, discourse</b>.</li>
-<li><b>Part II</b> of the CA ELD Standards describes how English works: cohesion, expanding ideas, connecting and condensing.</li>
-<li><b>Unpack</b> complex sentences instead of avoiding them.</li>
+<li>The <b>language demand</b> is the language students need to <b>USE</b>, at three levels: <b>words, sentences, discourse</b>.</li>
+<li>Teach the essential <b>3–5 words</b> in depth, with cognates and word parts; watch for multiple meanings.</li>
+<li><b>Unpack</b> complex sentences instead of avoiding them (Part II of the CA ELD Standards).</li>
 <li>Frames are <b>flexible starters</b> at different levels, and they fade over time.</li></ul>
-<p class="lo-tip">🧰 <b>Language Demand Toolkit, part 2: Sentences &amp; Discourse.</b> Try it: for one task, name 2 sentence-level demands and 1 discourse demand.</p>`,
+<p class="lo-tip">🧰 <b>Language Demand Toolkit</b> complete. Try it: for one task, list the essential words, 2 sentence-level demands and 1 discourse demand.</p>`,
     }),
   ]
 );
@@ -218,12 +196,12 @@ export const ROOM_07 = room(
       title: "Name that piece",
       say: "Every language objective has three pieces. Is each piece the DO, the USE, or the HOW?",
       learnSay: "Hey, welcome in! I teach 6th grade humanities. This room puts it all together into one formula.",
-      learn: `<p>Three steps (deck, slides 10 and 15):</p>
+      learn: `<p>Three steps:</p>
 <table><tr><th>Step</th><th>Ask</th><th>It's the…</th></tr>
 <tr><td>1</td><td>What will students <b>DO</b> with language?</td><td><span class="kb-f do">function</span> (explain, compare…)</td></tr>
 <tr><td>2</td><td>What language do they need to <b>USE</b>?</td><td><span class="kb-f use">demand</span> (words, structures, frames)</td></tr>
 <tr><td>3</td><td><b>HOW</b> will they use it?</td><td><span class="kb-f how">domain</span> (speaking, writing…)</td></tr></table>
-<div class="kb-ex">Students will <span class="kb-f do">compare</span> two characters <span class="kb-f use">using academic vocabulary and a sentence frame</span> <span class="kb-f how">in speaking and writing</span>. (deck example)</div>
+<div class="kb-ex">Students will <span class="kb-f do">compare</span> two characters <span class="kb-f use">using academic vocabulary and a sentence frame</span> <span class="kb-f how">in speaking and writing</span>.</div>
 <div class="lo-key">HOW is the <b>domain</b>, not the activity: “in a gallery walk” is an activity.</div>`,
       options: ["DO (function)", "USE (demand)", "HOW (domain)"],
       cards: [
@@ -311,7 +289,7 @@ export const ROOM_08 = room(
       title: "The inspector's desk",
       say: "You're the inspector! Diagnose each objective: is it strong, or what's wrong with it?",
       learnSay: "Welcome! I teach 6th grade English. Writing an objective is step one. Now let's check its quality.",
-      learn: `${REVIEW}<p>An effectively written language objective (deck, slides 14 and 18):</p>
+      learn: `${REVIEW}<p>An effectively written language objective:</p>
 <table><tr><th>Criterion</th><th>Ask</th></tr>
 <tr><td><b>1. Connects to the lesson task</b> (function)</td><td>Does it name what students DO with language in <b>this</b> task?</td></tr>
 <tr><td><b>2. Names the language</b> (demand)</td><td>Does it name <b>specific</b> words, structures or frames?</td></tr>
@@ -348,7 +326,7 @@ export const ROOM_08 = room(
     build({
       title: "Curriculum check",
       say: "Curriculum objectives need checking too! This math learning goal has a function, but it's missing two criteria. Add them.",
-      learn: `<p>Deck, slide 16: <i>“Some of our curriculum has the language objective built into the content objective. Check the criteria and adjust accordingly.”</i></p>
+      learn: `<p><i>“Some of our curriculum has the language objective built into the content objective. Check the criteria and adjust accordingly.”</i></p>
 <div class="kb-ex"><b>Example:</b> “Describe how a character changes.” ✅ function (<i>describe</i>) · ❌ no demand · ❌ no domain → add “<b>using <i>at first… but later…</i> and trait words</b> <b>in a partner discussion</b>.”</div>
 <p><b>The “Would a visitor know?” test:</b> could a visitor tell what students are <b>doing</b> with language, which <b>words and structures</b> they use, <b>how</b> they use it, and what <b>evidence</b> you'll collect?</p>`,
       prompt: `<span class="kb-task"><b>Curriculum learning goal:</b> “Explain how to use a ratio table to solve a problem.” ✅ Function: <i>explain</i></span>`,
@@ -362,7 +340,7 @@ export const ROOM_08 = room(
     choose({
       title: "Let's share",
       say: "Peer review makes objectives stronger. Your partner reads you their objective. What's the most helpful thing to ask?",
-      learn: `<p><b>“Let's Share” protocol</b> (deck, slide 18):</p>
+      learn: `<p><b>“Let's Share” protocol</b>:</p>
 <ol style="margin:6px 0;padding-left:20px"><li>Partner A <b>reads</b> their objective aloud.</li><li>Partner B <b>checks each criterion</b>: “I see the function ___. I see the demand ___. I see the domain ___.”</li><li>Partner B asks <b>one question</b>, like “What evidence will you collect?” or “Which frame will you give?”</li><li>Partner A <b>revises</b>. Then switch.</li></ol>
 <table><tr><th>Score</th><th>Quality rubric</th></tr>
 <tr><td><b>3 Strong</b></td><td>Clear function, specific demand, meaningful domain; aligned to the activity and assessment</td></tr>

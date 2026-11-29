@@ -1,114 +1,14 @@
 /**
- * Learning Objectives campus, 🧱 5th Grade Wing: FOUNDATIONS (⭐), Rooms 1–4.
+ * Learning Objectives campus, 🧱 5th Grade Wing: FOUNDATIONS (⭐), Rooms 2–4 (5 CSUN keeps Ms. Blessing's Graphic
+ * Organizers lesson: lessonOrganizers.ts).
  * Built from assets/Learning-Objectives-16-Room-Game-Blueprint.md and assets/Learning-Objectives-Rooms/Room-01…04.
  */
-import blessingPortrait from "./assets/blessing_portrait.png";
 import getisPortrait from "./assets/getis_portrait.png";
 import traePortrait from "./assets/trae_portrait.png";
 import { SUB_PORTRAIT } from "./substitute";
 import { badge, build, choose, multi, order, room, sort } from "./loKit";
 
 const WING = "🧱 5th Grade Wing · Foundations ⭐";
-
-// ---------------------------------------------------------------------------------------------------------------
-// Room 1: Why Objectives? The Dual Purpose (Ms. Blessing, 5th CSUN)
-// ---------------------------------------------------------------------------------------------------------------
-export const ROOM_01 = room(
-  { roomId: "5th-csun-humanities", title: "Why Objectives? The Dual Purpose", kicker: `${WING} · Room 1 of 16 · with Ms. Blessing`, teacher: "Ms. Blessing", portrait: blessingPortrait },
-  [
-    build({
-      title: "What is a language objective?",
-      say: "Welcome to Room 1! Every lesson has language in it. Let's start with the definition from our director's deck. Build it by picking the right word for each blank.",
-      learnSay: "Welcome! I teach 5th grade humanities, and this room is all about WHY we write language objectives. First, the definition.",
-      learn: `<p>From our director's deck:</p>
-<div class="kb-ex">“A language objective describes the <b>specific language</b> students will use to <b>access</b> and <b>demonstrate</b> their <b>learning</b> during a lesson.”</div>
-<table><tr><th>Phrase</th><th>What it means</th></tr>
-<tr><td><b>specific language</b></td><td>Not “academic language” in general, but <i>these</i> words, <i>these</i> sentence structures</td></tr>
-<tr><td><b>access</b></td><td>Language for <b>taking in</b> content: listening to a lecture, reading a text, following directions</td></tr>
-<tr><td><b>demonstrate</b></td><td>Language for <b>showing</b> learning: explaining, writing, presenting, arguing</td></tr>
-<tr><td><b>during a lesson</b></td><td>Lesson-sized and achievable <b>today</b>, not a whole-year goal</td></tr></table>`,
-      prompt: "Pick one word for each blank.",
-      lead: "A language objective describes the",
-      slots: [
-        { name: "Which language?", options: ["general", "specific", "perfect"], ok: [1], hint: "Not language in general: these words, these structures." },
-        { name: "To…", options: ["access and demonstrate", "memorize and repeat", "avoid and replace"], ok: [0], hint: "Taking in content, and showing learning." },
-        { name: "When?", options: ["over the whole year", "during a lesson", "on the ELPAC"], ok: [1], hint: "It's lesson-sized: achievable today." },
-      ],
-      end: "… their learning.",
-      after: "That's it! Specific language, to <b>access</b> (take in) and <b>demonstrate</b> (show) learning, <b>during a lesson</b>.",
-    }),
-    sort({
-      title: "The two purposes",
-      say: "A language objective has a DUAL purpose. Sort each moment: is it about accessing today's content, developing English over time, or both?",
-      learn: `<p>Language objectives do <b>two jobs at once</b> (deck, slide 1):</p>
-<table><tr><th>1. Access the content</th><th>2. Develop English</th></tr>
-<tr><td>An MLL can understand and take part in the lesson <b>today</b>, and meet the content objective</td><td>Across many lessons, the student keeps <b>growing</b> their English knowledge and skills, toward proficiency and reclassification</td></tr>
-<tr><td><i>Example:</i> a word bank and a frame let a newcomer join today's discussion about food webs</td><td><i>Example:</i> over the semester, a student moves from <i>because</i> to <i>as a result</i> to <i>consequently</i></td></tr></table>
-<div class="lo-key">Many moments do <b>both</b>: using the target language today is also practice that grows English over time.</div>`,
-      options: ["Access content", "Develop English", "Both"],
-      cards: [
-        { t: "An MLL can follow today's lab directions.", a: 0 },
-        { t: "An MLL uses <i>therefore</i> more accurately over the semester.", a: 1 },
-        { t: "A newcomer uses the word bank to join today's discussion.", a: 0 },
-        { t: "An LTEL's writing grows across the school year.", a: 1 },
-        { t: "A student explains today's food web using <i>as a result</i>, the language goal for the week.", a: 2, why: "content AND language practice" },
-      ],
-      cols: 2,
-      after: "<b>Access + development.</b> That's why language objectives make language learning <b>intentional</b> instead of left to chance.",
-    }),
-    multi({
-      title: "Benefit bingo",
-      say: "Language objectives help students AND teachers. Tap every moment that shows a real benefit of a language objective.",
-      learn: `<p><b>For students</b> (deck, slide 6), language objectives help them:</p>
-<ul><li>know the academic language they need and <b>access content</b></li><li>get <b>intentional, explicit</b> language instruction in content classes</li><li><b>use academic language</b> in speaking and writing, and build <b>confidence</b></li></ul>
-<p><b>For teachers:</b> sharper planning, the right scaffolds ready, clearer assessment, a shared focus with co-teachers.</p>
-<p><b>Research:</b> content and language objectives are a core feature of the <b>SIOP Model</b>. Teacher clarity and success criteria are among the higher-impact practices in Hattie's <i>Visible Learning</i> (effect sizes around 0.75–0.88: a conversation starter, not a guarantee).</p>`,
-      prompt: "Which of these show a benefit?",
-      items: [
-        { t: "Students know exactly which words to use in today's discussion", ok: true },
-        { t: "The teacher prepares the right sentence frames before class", ok: true },
-        { t: "The lesson gets shorter", ok: false, why: "Not the goal: the content stays grade-level." },
-        { t: "A quiet MLL raises her hand with the frame on the board", ok: true, why: "Confidence!" },
-        { t: "The teacher knows what language to listen for", ok: true, why: "Clearer assessment" },
-        { t: "MLLs get easier content than everyone else", ok: false, why: "Never: same content, more support." },
-      ],
-      after: "Clarity helps <b>every</b> learner, and especially MLLs, who otherwise have to decode the content <b>and</b> the expectations.",
-    }),
-    sort({
-      title: "Myth or fact?",
-      say: "Let's bust some myths you might hear in the staff lounge. Myth or fact?",
-      learn: `<table><tr><th>You might hear…</th><th>The reality</th></tr>
-<tr><td>“Language objectives are only for ELD teachers.”</td><td><b>Every</b> content teacher uses them: that's California's <b>integrated ELD</b> (ELD standards used <i>in tandem with</i> content standards).</td></tr>
-<tr><td>“They're only for MLLs.”</td><td>They help <b>all</b> students with academic language, native English speakers too.</td></tr>
-<tr><td>“They water down the content.”</td><td>They <b>support access</b> to <b>grade-level</b> content.</td></tr>
-<tr><td>“My students speak English fine.”</td><td>Social English isn't academic English. Many LTELs sound fluent but need explicit academic language.</td></tr></table>
-<div class="lo-key">It's a mindset shift: <b>every teacher is a language teacher.</b></div>`,
-      options: ["Myth", "Fact"],
-      cards: [
-        { t: "Language objectives are only needed in ELD class.", a: 0 },
-        { t: "They help native English speakers with academic language too.", a: 1 },
-        { t: "Language objectives water down the content.", a: 0 },
-        { t: "Social English is not the same as academic English.", a: 1 },
-        { t: "It's just one more thing to write on the board.", a: 0, why: "It's planning the language students will practice" },
-        { t: "Every teacher is a language teacher.", a: 1 },
-      ],
-      after: "Want to hear more? Our director's deck features <a href='https://www.youtube.com/watch?v=Ef6ZQE2QM6c' target='_blank' rel='noopener'>Dr. José Medina on language objectives</a> (opens YouTube).",
-    }),
-    badge({
-      title: "You're a Purpose Finder!",
-      say: "Wonderful! Now you know WHY. Visit the other 5th grade rooms to learn WHAT goes into a language objective, and HOW to write one.",
-      icon: "🎯",
-      name: "Purpose Finder",
-      sub: "Room 1 · Why Objectives? The Dual Purpose",
-      html: `<ul class="lo-takeaways">
-<li>A language objective names the <b>specific language</b> students use to <b>access</b> and <b>demonstrate</b> learning.</li>
-<li>It has a <b>dual purpose</b>: access today's content, and develop English over time.</li>
-<li>It makes language development <b>intentional</b>, and clarity helps every learner.</li>
-<li><b>Every teacher is a language teacher.</b></li></ul>
-<p class="lo-tip"><b>Try it this week:</b> think of one MLL in your class. What language did they need last week that you didn't explicitly teach?</p>`,
-    }),
-  ]
-);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 2: Content vs. Language Objectives (substitute for Ms. Bautista, 5th LMU, on the Chromebooks)
@@ -131,7 +31,7 @@ export const ROOM_02 = room(
 <tr><td><b>Answers</b></td><td><b>WHAT</b> will students learn?</td><td><b>HOW</b> will students use language to learn it or show it?</td></tr>
 <tr><td><b>Comes from</b></td><td>Content standards</td><td>The CA ELD Standards + the language of the task</td></tr>
 <tr><td><b>Verbs</b></td><td>identify, solve, investigate, distinguish, hypothesize, create</td><td>listen for, retell, define, compare, summarize, persuade, write</td></tr></table>
-<div class="kb-ex"><b>Content:</b> “Today you will learn about the causes of the American Revolution.”<br><b>Language:</b> “You will be able to <b>explain orally</b> the connection between the French and Indian War and the American Revolution <b>by speaking with a partner</b>.” (deck, slide 7)</div>`,
+<div class="kb-ex"><b>Content:</b> “Today you will learn about the causes of the American Revolution.”<br><b>Language:</b> “You will be able to <b>explain orally</b> the connection between the French and Indian War and the American Revolution <b>by speaking with a partner</b>.”</div>`,
       options: ["Content", "Language"],
       cards: [
         { t: "Students will solve two-step equations.", a: 0 },
@@ -178,27 +78,6 @@ export const ROOM_02 = room(
       ],
       answer: 2,
       right: "<b>Yes!</b> It says what students DO (describe), the language they USE (<i>for every, per</i>), and HOW (to a partner). The others are an activity, and a vocabulary list.",
-    }),
-    sort({
-      title: "The curriculum shelf",
-      say: "Our district Unit Map already has a “Language” section. Which part of it does each piece come from?",
-      learn: `<p>Our curriculum already helps (deck, slide 2): <b>Illustrative Math</b> learning goals and “Access for English Learners” notes, <b>Into Literature</b> and <b>Benchmark Advance</b> language supports.</p>
-<p>The district <b>Unit Map “Language” section</b> has three parts:</p>
-<table><tr><th>Part</th><th>What it lists</th><th>Example</th></tr>
-<tr><td><b>Language Focus</b></td><td>What students learn to DO with language</td><td>“Share opinions and support them with evidence”</td></tr>
-<tr><td><b>Functions &amp; Structures</b></td><td>Sentence frames for each function</td><td>Comparing: “___ is ___er than ___.”</td></tr>
-<tr><td><b>Vocabulary</b></td><td>Academic words and key words</td><td><i>predict, evidence</i> · <i>habitat, species</i></td></tr></table>
-<div class="lo-key">The Unit Map gives you the <b>function</b> and the <b>demand</b>. Add the <b>domain</b> and you have a full language objective!</div>`,
-      options: ["Language Focus", "Functions & Structures", "Vocabulary"],
-      cards: [
-        { t: "“Use adjectives to describe people and abilities”", a: 0 },
-        { t: "“I think ___ is smart because ___.”", a: 1 },
-        { t: "<i>analyze, complex, predict</i>", a: 2 },
-        { t: "“A smart person is someone who ___.”", a: 1 },
-        { t: "<i>ability, trait, ambition</i>", a: 2 },
-      ],
-      cols: 2,
-      after: "Before writing from scratch, <b>check your curriculum and Unit Map first</b>.",
     }),
     badge({
       title: "You're an Objective Sorter!",
@@ -267,7 +146,7 @@ export const ROOM_03 = room(
     order({
       title: "Scaffold staircase",
       say: "Knowing the domain changes how you scaffold UP to the final task. Put this lesson's steps in the best order.",
-      learn: `<p>Deck prompt (slide 9): <i>“How does knowing the language domain impact your planning? How might it change how you scaffold up to the final task?”</i></p>
+      learn: `<p>Ask yourself: <i>“How does knowing the language domain impact your planning? How might it change how you scaffold up to the final task?”</i></p>
 <p>A common progression builds from <b>receptive to productive</b>:</p>
 <table><tr><th>Step</th><th>Example: “Should our school have a garden?”</th></tr>
 <tr><td>👂 <b>Listen</b></td><td>The teacher reads a short article aloud; students listen for reasons</td></tr>

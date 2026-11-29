@@ -11,6 +11,7 @@
 
 import { IEP_HANDOUT_HTML } from "./handoutIep";
 import { COTEACH_HANDOUT_HTML } from "./handoutCoteach";
+import { ELD_STANDARDS_HANDOUT_HTML } from "./handoutEld";
 
 let overlay: HTMLElement | null = null;
 
@@ -145,6 +146,7 @@ const HANDOUTS: Record<string, { bar: string; title: string; theme: string; html
   "community-handout": { bar: "📄 Community Schools Handout", title: "Partners in Learning – Valor Community Schools", theme: "", html: HANDOUT_HTML },
   "iep-handout": { bar: "📘 Ms. Williams's Handout", title: "Both/And – Supporting MLLs with IEPs", theme: "ho-onepage ho-iep", html: IEP_HANDOUT_HTML },
   "coteach-handout": { bar: "📗 Ms. Roldan's Handout", title: "Two Experts, One Classroom – Co-Teaching for MLLs", theme: "ho-onepage ho-cot", html: COTEACH_HANDOUT_HTML },
+  "eld-standards-handout": { bar: "📕 Mr. Guerrero's Handout", title: "The CA ELD Standards at a Glance – Grades 6–8", theme: "ho-eld", html: ELD_STANDARDS_HANDOUT_HTML },
 };
 
 /** Open a print-friendly copy (the browser's print dialog can save it as a PDF) */

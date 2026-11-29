@@ -3075,8 +3075,8 @@ body {
 .lo-wrap { display: flex; flex-direction: column; width: min(900px, 95vw); height: min(760px, 94vh); background: #fffdf8; color: #1f2937; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.5); font: 14.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .lo-top { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; background: linear-gradient(135deg, #1e3a8a, #0f766e); color: #fff; }
 .lo-top > div:first-child { display: flex; flex-direction: column; line-height: 1.2; }
-.lo-top b { font-size: 19px; }
-.lo-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 800; opacity: 0.85; }
+.lo-top b { font-size: 24px; line-height: 1.15; letter-spacing: 0.2px; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
+.lo-kicker { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; opacity: 0.8; margin-bottom: 3px; }
 .lo-dots { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
 .lo-dots span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,0.28); }
 .lo-dots span.done { background: #facc15; }
@@ -3646,3 +3646,60 @@ button.al-read:hover { background: #ede9fe; }
 .kb-deck > div { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 4px 8px; font-size: 12px; color: #475569; display: flex; flex-direction: column; }
 .kb-deck b { color: #3730a3; font-size: 13px; }
 .lo-reveal a, .lo-tip a { color: #1d4ed8; font-weight: 700; }
+
+/* --- Mr. Guerrero's handout: the CA ELD Standards at a Glance (handoutEld.ts) --- */
+.ho-eld .ho-head { background: linear-gradient(135deg, #991b1b, #7c2d12); }
+.ho-eld .eg-key { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 6px; font-size: 12px; line-height: 1.4; }
+.ho-eld .eg-key > div { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 6px 10px; }
+.ho-eld .eg-part { font-size: 15px; color: #7f1d1d; margin: 12px 0 4px; border-bottom: 2px solid #fecaca; padding-bottom: 2px; }
+.ho-eld .eg-table { width: 100%; border-collapse: collapse; font-size: 10.5px; line-height: 1.35; table-layout: fixed; }
+.ho-eld .eg-table th, .ho-eld .eg-table td { border: 1px solid #e5e7eb; padding: 3px 5px; vertical-align: top; text-align: left; }
+.ho-eld .eg-table thead th { background: #f8fafc; font-size: 11px; color: #1f2937; }
+.ho-eld .eg-table thead th:first-child { width: 17%; }
+.ho-eld .eg-table thead th small { display: block; font-weight: 500; color: #64748b; font-size: 9.5px; }
+.ho-eld .eg-table thead th.e { background: #fef3c7; } .ho-eld .eg-table thead th.x { background: #dbeafe; } .ho-eld .eg-table thead th.b { background: #dcfce7; }
+.ho-eld .eg-table tbody th { background: #fafafa; font-weight: 800; color: #1f2937; }
+.ho-eld .eg-table tbody th span { display: inline-block; min-width: 16px; margin-right: 4px; background: #991b1b; color: #fff; border-radius: 4px; text-align: center; font-size: 9.5px; padding: 0 3px; }
+.ho-eld .eg-mode td { background: #7f1d1d; color: #fff; font-weight: 800; font-size: 10.5px; letter-spacing: 0.3px; }
+.ho-eld .eg-table tr { break-inside: avoid; page-break-inside: avoid; }
+.ho-eld .eg-p3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; line-height: 1.4; }
+.ho-eld .eg-p3 > div { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; }
+.ho-eld .eg-foot { margin-top: 10px; font-size: 10px; color: #64748b; border-top: 1px solid #e5e7eb; padding-top: 6px; }
+
+/* --- Learning Objectives rooms: the quick-fire game station (loKit.ts game) --- */
+.kg-board { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 16px; align-items: center; background: linear-gradient(135deg, #1e1b4b, #312e81); color: #e0e7ff; border-radius: 12px; padding: 8px 14px; font-size: 13.5px; margin-bottom: 10px; }
+.kg-board > span:nth-child(3) { justify-self: end; }
+.kg-board b { color: #fde68a; font-size: 16px; }
+.kg-prog { grid-column: 1 / -1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+.kg-prog i { display: block; height: 100%; background: linear-gradient(90deg, #facc15, #22c55e); transition: width 0.4s; }
+.kg-card { background: #fff; border: 3px solid #c7d2fe; border-radius: 16px; padding: 16px 20px; font-size: 18px; font-weight: 700; text-align: center; color: #1f2937; box-shadow: 0 6px 0 #c7d2fe; margin-bottom: 12px; animation: kg-pop 0.25s ease-out; }
+.kg-card.win { border-color: #22c55e; box-shadow: 0 6px 0 #86efac; background: #f0fdf4; }
+.kg-card.miss { border-color: #f87171; box-shadow: 0 6px 0 #fecaca; animation: kg-shake 0.35s; }
+@keyframes kg-pop { from { transform: scale(0.94); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+@keyframes kg-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.kg-opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kg-opts button { flex: 1 1 0; min-width: 150px; border: 0; border-radius: 12px; padding: 12px 10px; font-weight: 900; font-size: 14.5px; cursor: pointer; color: #fff; background: #4f46e5; box-shadow: 0 4px 0 #3730a3; transition: transform 0.08s; }
+.kg-opts button:nth-child(2) { background: #0891b2; box-shadow: 0 4px 0 #0e7490; }
+.kg-opts button:nth-child(3) { background: #c026d3; box-shadow: 0 4px 0 #a21caf; }
+.kg-opts button:nth-child(4) { background: #ea580c; box-shadow: 0 4px 0 #c2410c; }
+.kg-opts button:hover:not(:disabled) { transform: translateY(-2px); }
+.kg-opts button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.kg-opts button.wrong { opacity: 0.35; }
+.kg-opts button.right { background: #16a34a; box-shadow: 0 4px 0 #15803d; }
+.kg-opts button:disabled:not(.right) { opacity: 0.35; cursor: default; }
+.kg-why { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 8px 14px; font-size: 14px; }
+.kg-why b { color: #15803d; }
+.kg-end { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; animation: kg-pop 0.3s; }
+.kg-end b { font-size: 22px; color: #92400e; }
+.kg-end small { color: #78350f; }
+.kg-stars { font-size: 42px; color: #f59e0b; letter-spacing: 4px; line-height: 1; }
+.kg-stars span { color: #e5e7eb; }
+.lo-learn .ls-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+.lo-learn .ls-modes > div { border-radius: 10px; padding: 6px 10px; font-size: 13px; }
+.lo-learn .ls-modes > div b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.lo-learn .ls-modes ol { margin: 0; padding-left: 20px; }
+.lo-learn .ls-c { background: #eef2ff; border: 1px solid #c7d2fe; } .lo-learn .ls-i { background: #ecfeff; border: 1px solid #a5f3fc; } .lo-learn .ls-p { background: #fdf4ff; border: 1px solid #f5d0fe; }
+.lo-learn .ls-ladder { display: grid; grid-template-columns: 110px repeat(3, 1fr); gap: 4px; font-size: 13px; margin: 6px 0; }
+.lo-learn .ls-ladder > div { padding: 4px 8px; border-radius: 6px; background: #f8fafc; }
+.lo-learn .ls-ladder .h { font-weight: 900; text-align: center; }
+.lo-learn .ls-ladder .e { background: #fef3c7; } .lo-learn .ls-ladder .x { background: #dbeafe; } .lo-learn .ls-ladder .b { background: #dcfce7; }

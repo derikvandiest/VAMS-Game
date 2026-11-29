@@ -264,6 +264,86 @@ export function write(b: Base & { prompt: string; placeholder: string; model: st
   };
 }
 
+/**
+ * A quick-fire game: one card per round, tap the answer. A first-try answer scores 100 points plus a streak bonus;
+ * a miss resets the streak (try again until you get it). Stars at the end for first-try accuracy.
+ */
+export function game(b: Base & { options?: string[]; rounds: Array<{ t: string; a: number; why: string; options?: string[] }> }): Station {
+  let i = 0;
+  let score = 0;
+  let streak = 0;
+  let firstTry = 0;
+  let missed = -1; // the wrong option picked this round
+  let missedThisRound = false;
+  let answered = false;
+  const N = b.rounds.length;
+  const done = () => i >= N;
+  const opts = (k: number) => b.rounds[k].options ?? b.options ?? [];
+  return {
+    title: b.title,
+    say: b.say,
+    learn: b.learn,
+    learnSay: b.learnSay,
+    body: () => {
+      const bar = `<div class="kg-board"><span>⭐ <b>${score}</b> pts</span><span>🔥 streak <b>${streak}</b></span><span>Round <b>${Math.min(i + 1, N)}</b> / ${N}</span>
+        <div class="kg-prog"><i style="width:${Math.round((Math.min(i + (answered ? 1 : 0), N) / N) * 100)}%"></i></div></div>`;
+      if (done()) {
+        const stars = firstTry === N ? 3 : firstTry >= N * 0.75 ? 2 : 1;
+        return `${bar}<div class="kg-end"><div class="kg-stars">${"★".repeat(stars)}<span>${"★".repeat(3 - stars)}</span></div>
+          <b>${score} points!</b><small>${firstTry} of ${N} on the first try</small></div>${tip(b.after)}`;
+      }
+      const r = b.rounds[i];
+      return `${bar}
+        <div class="kg-card ${answered ? "win" : missed >= 0 ? "miss" : ""}" ${missed >= 0 && !answered ? `data-shake="${Date.now()}"` : ""}>${r.t}</div>
+        <div class="kg-opts">${opts(i)
+          .map((o, k) => `<button type="button" class="${answered && k === r.a ? "right" : !answered && k === missed ? "wrong" : ""}" data-kg="${k}" ${answered ? "disabled" : ""}>${esc(o)}</button>`)
+          .join("")}</div>
+        ${
+          answered
+            ? `<div class="kg-why"><b>${missedThisRound ? "✓ Got it." : `✓ +${100 + 25 * Math.max(0, streak - 1)}!`}</b> ${r.why}</div>
+               <div class="lo-tryrow"><button type="button" class="lo-try-it" data-kgnext>${i === N - 1 ? "See my score →" : "Next round →"}</button></div>`
+            : missed >= 0
+              ? `<p class="el-no">Not quite. Try again!</p>`
+              : ""
+        }`;
+    },
+    wire: (root) => {
+      root.querySelectorAll<HTMLElement>("[data-kg]").forEach((el) =>
+        el.addEventListener("click", () => {
+          const k = Number(el.dataset.kg);
+          if (k === b.rounds[i].a) {
+            answered = true;
+            if (!missedThisRound) {
+              streak += 1;
+              firstTry += 1;
+              score += 100 + 25 * (streak - 1);
+            }
+          } else {
+            missed = k;
+            missedThisRound = true;
+            streak = 0;
+          }
+          rerender();
+        })
+      );
+      root.querySelector("[data-kgnext]")?.addEventListener("click", () => {
+        i += 1;
+        missed = -1;
+        missedThisRound = false;
+        answered = false;
+        rerender();
+      });
+    },
+    ready: done,
+    need: b.need ?? "Finish every round",
+    reset: () => {
+      i = score = streak = firstTry = 0;
+      missed = -1;
+      missedThisRound = answered = false;
+    },
+  };
+}
+
 /** The last station: the room's badge and takeaways */
 export function badge(b: { title: string; say: string; icon: string; name: string; sub: string; html: string }): Station {
   return {

@@ -8269,13 +8269,15 @@ export function startPlaceholderScene(
           setTimeout(() => showDialog({ name: n.def.profile.name, title: n.def.profile.title, portrait: n.def.portrait }, { start: "r", nodes: { r: { paragraphs: [msg[r]], options: [{ label: es ? "¡Gracias!" : "Thanks!" }] } } }), 0);
         }
         // Mr. Martinez hands out his Community Schools handout (it goes in the backpack)
-        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout") {
+        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout" || event === "give-eld-handout") {
           const r =
             event === "give-iep-handout"
               ? takeHandout("iep-handout", "Ms. Williams's")
               : event === "give-coteach-handout"
                 ? takeHandout("coteach-handout", "Ms. Roldan's")
-                : takeHandout();
+                : event === "give-eld-handout"
+                  ? takeHandout("eld-standards-handout", "Mr. Guerrero's")
+                  : takeHandout();
           const why =
             r === "no-backpack"
               ? "You'll need a backpack to carry it! Grab one from the hooks just inside the MPR doors, then come back and I'll give you a copy."
@@ -8447,8 +8449,27 @@ export function startPlaceholderScene(
   const atChromebookDesk = (): boolean =>
     !!seatedChair && isChromebookRoom(currentClassroom?.id) && currentClassroom!.chairs.indexOf(seatedChair) > 0;
   /** Open the presentation on this desk's Chromebook */
+  /** The classroom assignments open once the PD has begun (the player took a seat in the MPR). Says so if not yet. */
+  function assignmentsLocked(): boolean {
+    if (questStarted()) return false;
+    showDialog({ name: "Not yet!", title: "The PD starts in the MPR" }, {
+      start: "root",
+      nodes: {
+        root: {
+          paragraphs: [
+            "The classroom assignments open once the PD begins. Head to the MPR first and take a seat at one of the tables: Mr. Van Diest will welcome you.",
+            "Then come back to this classroom for its assignment!",
+          ],
+          options: [{ label: "OK" }],
+        },
+      },
+    });
+    return true;
+  }
+
   function openDeskChromebook(): void {
     if (!currentClassroom || isLessonOpen()) return;
+    if (assignmentsLocked()) return;
     const objectiveId = roomById(currentClassroom.id)?.objectiveId;
     const done = !!objectiveId && !!loadSlot(getActiveSlotId())?.objectives.completedIds.includes(objectiveId);
     if (!hasLesson(currentClassroom.id)) {
@@ -8466,6 +8487,7 @@ export function startPlaceholderScene(
 
   function openAssignment(): void {
     if (!currentClassroom) return;
+    if (assignmentsLocked()) return;
     takeRandomSeat(); // working on the assignment happens at a desk; stand up any time (E or move)
     const room = roomById(currentClassroom.id);
     const objectiveId = room?.objectiveId;
@@ -10959,6 +10981,8 @@ export function startPlaceholderScene(
     seatInfo: () => (seatedChair ? { x: seatedChair.chairX, z: seatedChair.chairZ } : null),
     exitRoom: () => exitClassroom(),
     openAssignment: () => openAssignment(),
+    /** Testing aid: put on a backpack (as if taken from the hooks in the MPR) */
+    equipBackpack: (color = "#1f2937") => equipBackpack(color),
     setPlayer: (x: number, z: number, y?: number) => { player.position.x = x; player.position.z = z; if (y !== undefined) player.position.y = y; },
     setCamera: (angle: number, elev: number, dist: number) => { camAngle = angle; camElevation = elev; camDistance = dist; },
     setPlayerVisible: (v: boolean) => { player.visible = v; },

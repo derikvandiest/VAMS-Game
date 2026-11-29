@@ -447,7 +447,7 @@ export function initSettingsModal(onSave?: SaveCb): void {
       body += section("Shoes", itemGrid("shoes", "shoes", shoesFor(g), draft.shoes));
       body += section("Shoe color", colorControl("shoeColor", ACCENT_COLORS, draft.shoeColor));
       // only once the player has picked up a backpack in the MPR
-      if (hasBackpack()) {
+      if (!isNewCharacter && hasBackpack()) {
         const shown = !!draft.backpack;
         body += section(
           "Backpack",

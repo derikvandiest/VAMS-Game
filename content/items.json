@@ -43,7 +43,7 @@
     {
       "id": "student-agenda",
       "name": "Student Agenda",
-      "icon": "📒",
+      "icon": "svg:agenda",
       "description": "Your student agenda planner. Click it to see every objective in detail: what's done and what's left.",
       "stack": 1,
       "starter": true
@@ -74,6 +74,13 @@
       "name": "Co-Teaching Handout",
       "icon": "📗",
       "description": "\"Two Experts, One Classroom\" from Ms. Roldan, creator of Valor's co-teaching program: how co-teaching supports multilingual learners. Click it to read it (you can print it or save it as a PDF).",
+      "stack": 1
+    },
+    {
+      "id": "eld-standards-handout",
+      "name": "CA ELD Standards at a Glance",
+      "icon": "📕",
+      "description": "Mr. Guerrero's quick reference: every CA ELD standard for grades 6–8 at the Emerging, Expanding and Bridging levels. Click it to read it (you can print it or save it as a PDF).",
       "stack": 1
     },
     {

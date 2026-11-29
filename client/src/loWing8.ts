@@ -63,7 +63,7 @@ export const ROOM_13 = room(
     multi({
       title: "Classroom makeover",
       say: "Make it visible and concrete! Tap every idea that makes a language objective visible for MLLs.",
-      learn: `<p>The deck's classroom photos (slide 17) show:</p>
+      learn: `<p>Classrooms make the objective visible with:</p>
 <ul><li><b>“At Table 4, we are…”</b> boards with domain icons and clips marking today's domains</li>
 <li>A <b>domain cube</b> (one domain on each face) rolled to choose a practice mode</li>
 <li>Colored <b>domain keys</b> (<i>Hablar, Escuchar, Escribir, Leer</i>) next to an <b>“I CAN…”</b> chart</li>
@@ -339,21 +339,21 @@ export const ROOM_16 = room(
     }),
     choose({
       title: "The iELD / dELD bridge",
-      say: "Integrated and designated ELD reinforce each other. Which designated ELD objective best supports this science objective?",
+      say: "Integrated and designated ELD reinforce each other. Which designated ELD lesson fits how designated ELD works at our school?",
       learn: `<table><tr><th></th><th>Integrated ELD</th><th>Designated ELD</th></tr>
-<tr><td><b>Who</b></td><td>Every content teacher</td><td>An EL-authorized ELD teacher</td></tr>
+<tr><td><b>Who</b></td><td>Every content teacher</td><td>Our ELD teachers</td></tr>
 <tr><td><b>Focus</b></td><td>Content + ELD standards in tandem</td><td>The ELD standards: <b>how English works</b></td></tr>
-<tr><td><b>Objective</b></td><td>The language needed to learn the <b>content</b></td><td>Builds those structures, using content from students' classes</td></tr></table>
-<p><b>The bridge:</b> the content teacher shares the unit's language demands → the dELD teacher builds those structures → students use them back in science.</p>
-<p><b>At our school,</b> designated ELD uses National Geographic <b>Lift</b>: Intermediate ELD (levels 1–2), Advanced ELD (level 3), and support ELD on Wednesdays focused on reading comprehension, our focus this year.</p>`,
+<tr><td><b>Content</b></td><td>The class's own subject</td><td>Our ELD curriculum, <b>National Geographic Lift</b></td></tr></table>
+<p><b>At our school,</b> designated ELD uses <b>Lift</b> stories, articles and vocabulary, not content from science, math or other subjects: Intermediate ELD (levels 1–2), Advanced ELD (level 3), and support ELD on Wednesdays focused on reading comprehension, our focus this year.</p>
+<div class="lo-key"><b>The bridge:</b> language students practice in designated ELD (like cause-and-effect connectors) is the same language they use in every class, and content teachers can call on it in their language objectives.</div>`,
       prompt: `<span class="kb-task"><b>Science (integrated):</b> Students will explain energy flow using <i>as a result</i> in partner talk and writing.</span>`,
       options: [
-        "dELD: Students will play a vocabulary game unrelated to science.",
-        "dELD: Students will combine clauses to show cause and effect (because, as a result, which caused) using sentences from their science text.",
-        "dELD: Students will reteach the science lesson on food webs.",
+        "dELD: Students reteach the science lesson on food webs.",
+        "dELD: Students practice cause-and-effect connectors (because, as a result, which caused) with a Lift story, then use them in a partner retell.",
+        "dELD: Free reading time with no language focus.",
       ],
       answer: 1,
-      right: "<b>Yes!</b> Designated ELD targets <b>how English works</b> (cause-effect clauses), using the science content, so students bring that language back to science. It's not reteaching content.",
+      right: "<b>Yes!</b> Designated ELD targets <b>how English works</b> using our Lift curriculum, and that same cause-and-effect language helps students in science. It's not reteaching another subject's content.",
     }),
     order({
       title: "The reclassification pathway",
@@ -381,8 +381,8 @@ export const ROOM_16 = room(
 <tr><td>3. An exemplar, with demands highlighted</td><td>8. Activities: modeling, essential talk, talk → write</td></tr>
 <tr><td>4. DO + USE + HOW, anchored to an ELD standard</td><td>9. Exit ticket + two-row rubric + feedback</td></tr>
 <tr><td>5. A check against the 3 criteria</td><td>10. Where it fits in the unit (and dELD)</td></tr></table>
-<div class="lo-key">“Language objectives make language development <b>intentional</b> by identifying the language MLLs need alongside grade-level content. <b>Plan with language development in mind!</b>” (deck, slide 19)</div>`,
-      prompt: "Your <b>public commitment</b> (deck, slide 20): what's one thing you'll do with language objectives?",
+<div class="lo-key">“Language objectives make language development <b>intentional</b> by identifying the language MLLs need alongside grade-level content. <b>Plan with language development in mind!</b>”</div>`,
+      prompt: "Your <b>public commitment</b>: what's one thing you'll do with language objectives?",
       placeholder: "I will…",
       model: "Some commitments from colleagues:",
       check: [

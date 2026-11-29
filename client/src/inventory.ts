@@ -44,6 +44,16 @@ const itemById = (id: string): ItemDef | undefined => ITEMS.find((i) => i.id ===
  * stanley: a 40 oz Stanley Quencher tumbler: tapered body, stainless band, lid with a straw, big side handle.
  */
 const SVG_ICONS: Record<string, string> = {
+  agenda: `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <rect x="14" y="7" width="38" height="50" rx="4" fill="#16171a" stroke="#8b929b" stroke-width="1.6"/>
+    <rect x="14" y="7" width="9" height="50" rx="3" fill="#2a2c31"/>
+    <rect x="47" y="7" width="5" height="50" fill="#0c0d0f"/>
+    <rect x="27" y="17" width="20" height="11" rx="2" fill="#f4f1e8"/>
+    <rect x="30" y="20.5" width="14" height="1.6" rx="0.8" fill="#4b5563"/>
+    <rect x="30" y="23.6" width="10" height="1.6" rx="0.8" fill="#9ca3af"/>
+    <path d="M40 57 V47 L43 50 L46 47 V57" fill="#b91c1c"/>
+    <circle cx="18.5" cy="16" r="1.4" fill="#9ca3af"/><circle cx="18.5" cy="28" r="1.4" fill="#9ca3af"/><circle cx="18.5" cy="40" r="1.4" fill="#9ca3af"/>
+  </svg>`,
   chromebook: `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
     <rect x="12" y="12" width="40" height="27" rx="2.5" fill="#2b2f36"/>
     <rect x="15" y="15" width="34" height="21" rx="1" fill="#5b9be6"/>
@@ -192,7 +202,9 @@ function wearBackpack(color: string | null): void {
 /** The backpack's starting kit: the assignment folder, an empty water bottle, the pencil pouch (with 5 sharpened
  *  pencils inside), a student agenda and a Chromebook (whatever is not already carried) */
 function giveKit(): void {
-  for (const i of ITEMS.filter((x) => x.starter)) {
+  const first = ["student-agenda", "assignment-folder", "water-bottle-empty"];
+  const rank = (id: string): number => (first.includes(id) ? first.indexOf(id) : first.length);
+  for (const i of ITEMS.filter((x) => x.starter).sort((a, b) => rank(a.id) - rank(b.id))) {
     const has = (id: string): boolean => [...state.quick, ...state.bag, ...state.pouch].some((s) => s?.id === id);
     if (has(i.id) || (i.id === "water-bottle-empty" && has("water-bottle-full"))) continue;
     const k = state.bag.indexOf(null);
