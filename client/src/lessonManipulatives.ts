@@ -86,7 +86,7 @@ const STEPS: LessonStep[] = [
 <tr><td><b>Metamorphic</b> (metamórfica)</td><td>Changed by heat and pressure</td><td>Wavy, squeezed bands, often sparkly</td></tr></table>
 <div class="lo-key">Notice the Spanish cognates: point them out so students use what they already know.</div>`,
     say:
-      "Welcome to the lab! I teach 6th grade science, and today I'm facilitating part of our ELD PD: Using Manipulatives to Support MLLs. Every table gets real rock samples and a hand lens. Tap 🔍 on each rock to look closely, then sort it.",
+      "Every table gets real rock samples and a hand lens. Tap 🔍 on each rock to look closely, then sort it.",
     body: () => `
       <div class="mn-rocks">
         ${ROCKS.map((r, i) => {
@@ -253,7 +253,7 @@ export const MANIPULATIVES_LESSON: LessonDef = {
   badge: { icon: "🔬", name: "Master Builder" },
   roomId: "6th-lmu-science",
   title: "Using Manipulatives to Support MLLs",
-  kicker: "ELD PD · facilitated by Mr. Stauffer",
+  kicker: "ELD PD · facilitated by Mr. Van Diest",
   teacher: "Mr. Stauffer",
   portrait: staufferPortrait,
   steps: STEPS,

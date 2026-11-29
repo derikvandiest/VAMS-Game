@@ -45,6 +45,36 @@ const itemById = (id: string): ItemDef | undefined => ITEMS.find((i) => i.id ===
  * stanley: a 40 oz Stanley Quencher tumbler: tapered body, stainless band, lid with a straw, big side handle.
  */
 const SVG_ICONS: Record<string, string> = {
+  "can-coke": `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <rect x="19" y="9" width="26" height="47" rx="4" fill="#c8102e"/>
+    <rect x="21" y="7" width="22" height="4" rx="2" fill="#c9ced6"/><rect x="21" y="54" width="22" height="4" rx="2" fill="#aeb4bd"/>
+    <path d="M19 37 C27 31 37 43 45 35 V41 C37 49 27 37 19 43 Z" fill="#ffffff"/>
+    <text x="32" y="29" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="8.5" fill="#fff">COKE</text>
+    <rect x="23" y="12" width="3" height="40" rx="1.5" fill="#fff" opacity="0.25"/>
+  </svg>`,
+  "can-sprite": `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <rect x="19" y="9" width="26" height="47" rx="4" fill="#0a8a3a"/>
+    <rect x="21" y="7" width="22" height="4" rx="2" fill="#c9ced6"/><rect x="21" y="54" width="22" height="4" rx="2" fill="#aeb4bd"/>
+    <path d="M19 37 C27 31 37 43 45 35 V41 C37 49 27 37 19 43 Z" fill="#f5d90a"/>
+    <text x="32" y="29" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="7" fill="#fff">SPRITE</text>
+    <rect x="23" y="12" width="3" height="40" rx="1.5" fill="#fff" opacity="0.25"/>
+  </svg>`,
+  "can-empty": `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <path d="M20 14 L44 12 L41 30 L46 36 L42 54 L22 54 L18 37 L23 31 Z" fill="#9aa1ab" stroke="#6b7280" stroke-width="1.5"/>
+    <path d="M23 31 L41 30 M18 37 L46 36" stroke="#6b7280" stroke-width="1.5"/>
+    <rect x="21" y="10" width="22" height="4" rx="2" fill="#c9ced6"/>
+  </svg>`,
+  chips: `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <path d="M14 10 H50 L47 33 L50 56 H14 L17 33 Z" fill="#e8590c"/>
+    <path d="M14 10 H50 L49 15 H15 Z M14 56 H50 L49 51 H15 Z" fill="#7c2d12"/>
+    <path d="M24 22 L40 22 L32 38 Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
+    <path d="M30 28 L34 28 L32 32 Z" fill="#f59e0b"/>
+    <text x="32" y="48" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="8" fill="#fff">NACHO</text>
+  </svg>`,
+  "chips-empty": `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
+    <path d="M16 14 L48 11 L44 30 L49 52 L20 56 L22 34 Z" fill="#c2410c" opacity="0.85"/>
+    <path d="M22 34 L44 30 M18 22 L46 20" stroke="#7c2d12" stroke-width="1.5"/>
+  </svg>`,
   agenda: `<svg viewBox="0 0 64 64" class="inv-svg" aria-hidden="true">
     <rect x="14" y="7" width="38" height="50" rx="4" fill="#16171a" stroke="#8b929b" stroke-width="1.6"/>
     <rect x="14" y="7" width="9" height="50" rx="3" fill="#2a2c31"/>
@@ -412,20 +442,32 @@ function renderOptional(): void {
 // ---------------------------------------------------------------------------------------------------------------
 export type GiveResult = "ok" | "no-backpack" | "has" | "full";
 
-/** Receive a burrito (or the vegan one) from Delma or Raquel: one of each at a time */
-export function takeFood(id: "burrito" | "burrito-vegan"): GiveResult {
+export type FoodId = "burrito" | "burrito-vegan" | "soda-coke" | "soda-sprite" | "nachos";
+/** What each food-truck item says when you get it, what it says when you finish it, and the trash it leaves */
+const FOOD: Record<FoodId, { got: string; done: string; trash: string }> = {
+  burrito: { got: "🌯 A warm burrito! Click it in your backpack to eat it.", done: "🌯 Mmm, delicious! (Throw the wrapper away in a trash can.)", trash: "burrito-wrapper" },
+  "burrito-vegan": { got: "🌱 A vegetarian burrito! Click it in your backpack to eat it.", done: "🌱 Mmm, the vegetarian burrito is delicious! (Throw the wrapper away in a trash can.)", trash: "burrito-wrapper" },
+  "soda-coke": { got: "🥤 An ice-cold Coke! Click it in your backpack to drink it.", done: "🥤 Ahh, refreshing! (Throw the empty can away in a trash can.)", trash: "soda-can" },
+  "soda-sprite": { got: "🥤 An ice-cold Sprite! Click it in your backpack to drink it.", done: "🥤 Ahh, refreshing! (Throw the empty can away in a trash can.)", trash: "soda-can" },
+  nachos: { got: "🧀 A bag of nacho chips! Click it in your backpack to eat them.", done: "🧀 Crunchy and cheesy! (Throw the empty bag away in a trash can.)", trash: "chip-bag" },
+};
+export const isFood = (id: string | undefined): id is FoodId => !!id && id in FOOD;
+
+/** Receive a burrito, a soda or nacho chips from Delma or Raquel: one burrito, one soda and one bag of chips at a time */
+export function takeFood(id: FoodId): GiveResult {
   if (!state.backpack) return "no-backpack";
-  if (countItem(id) > 0) return "has";
+  const same = id.startsWith("soda-") ? ["soda-coke", "soda-sprite"] : [id];
+  if (same.some((s) => countItem(s) > 0)) return "has";
   if (addItem(id, 1) === 0) return "full";
-  toast(id === "burrito" ? "🌯 A warm burrito! Click it in your backpack to eat it." : "🌱 A vegan burrito! Click it in your backpack to eat it.");
+  toast(FOOD[id].got);
   return "ok";
 }
 
-/** Eat a burrito (clicking it in the backpack) */
-function eatBurrito(id: string): void {
+/** Eat or drink a food-truck item (clicking it in the backpack): its wrapper, can or bag is left for the trash */
+function consumeFood(id: FoodId): void {
   if (removeItem(id, 1) === 0) return;
-  addItem("burrito-wrapper", 1); // the wrapper is left: throw it away in a trash can
-  toast(id === "burrito" ? "🌯 Mmm, delicious! Thanks, Delma! (Throw the wrapper away in a trash can.)" : "🌱 Mmm, the vegan burrito is delicious! Thanks, Delma! (Throw the wrapper away in a trash can.)");
+  addItem(FOOD[id].trash, 1);
+  toast(FOOD[id].done);
 }
 
 /** A brand-new Stanley cup from Delma, for players who threw theirs away */
@@ -850,7 +892,7 @@ function onPointerUp(e: PointerEvent): void {
     if (clicked === "student-agenda") openAgenda(loadCharacterProfile().name); // every objective, in detail
     if (clicked === "assignment-folder") openBadgeFolder(); // the badge collection: earned in color, the rest grayed out
     if (clicked === "community-handout" || clicked === "iep-handout" || clicked === "coteach-handout" || clicked === "eld-standards-handout" || clicked === "eld5-standards-handout") openHandout(clicked); // Mr. Martinez's / Ms. Williams's / Ms. Roldan's / Mr. Guerrero's / Mrs. Nayfeld's handout
-    if (clicked === "burrito" || clicked === "burrito-vegan") eatBurrito(clicked);
+    if (isFood(clicked)) consumeFood(clicked); // burritos, sodas and nacho chips
     return;
   }
   const target = e.type === "pointerup" ? targetSlot(e) : null;

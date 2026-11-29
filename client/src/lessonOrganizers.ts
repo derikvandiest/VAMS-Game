@@ -56,7 +56,7 @@ const STEPS: LessonStep[] = [
 <li>MLLs can show their thinking with words, drawings or their home language first.</li></ul>
 <div class="lo-key">In a Venn diagram, what both things share goes in the <b>middle</b>; what's unique goes on each side.</div>`,
     say:
-      "Welcome! I teach 5th grade humanities, and today I'm facilitating part of our ELD PD: Graphic Organizers for MLLs. Find one thing the Aztec and Maya BOTH had, and imagine reading this in a language you're still learning…",
+      "Find one thing the Aztec and Maya BOTH had, and imagine reading this in a language you're still learning…",
     body: () => `
       ${
         state.organized
@@ -192,7 +192,7 @@ export const ORGANIZERS_LESSON: LessonDef = {
   badge: { icon: "🗺️", name: "Master Mapmaker" },
   roomId: "5th-csun-humanities",
   title: "Graphic Organizers for MLLs",
-  kicker: "ELD PD · facilitated by Ms. Blessing",
+  kicker: "ELD PD · facilitated by Mr. Van Diest",
   teacher: "Ms. Blessing",
   portrait: blessingPortrait,
   steps: STEPS,

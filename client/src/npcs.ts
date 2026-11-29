@@ -1991,7 +1991,7 @@ export const NPC_MARTINEZ_CS: NpcDef = {
 
 /**
  * Delma, the Dean of Operations, behind her white folding table in front of the food truck by the MPR (scene.ts),
- * handing out burritos (classic or vegan). She also gives a brand-new Stanley cup to players who threw theirs away.
+ * handing out burritos (classic or vegetarian), sodas (Coke or Sprite) and nacho chips. She also gives a brand-new Stanley cup to players who threw theirs away.
  * Matches her portrait: long straight black hair with a center part fading to deep red at the ends, medium tan skin,
  * a black polo.
  */
@@ -2027,14 +2027,24 @@ export const NPC_DELMA: NpcDef = {
       root: {
         paragraphs: [
           "Hi! I'm Delma, the Dean of Operations. Welcome to the food truck!",
-          "We've got warm burritos today, and a vegan option too. What can I get you?",
+          "We've got warm burritos today, a vegetarian option too, plus cold sodas and nacho chips. What can I get you?",
         ],
         options: [
           { label: "Can I have a burrito?", action: "give-burrito" },
-          { label: "Can I have the vegan burrito?", action: "give-burrito-vegan" },
+          { label: "Can I have the vegetarian burrito?", action: "give-burrito-vegan" },
+          { label: "Can I have a soda?", next: "soda" },
+          { label: "Can I have some nacho chips?", action: "give-nachos" },
           { label: "I need a new water bottle", action: "give-bottle" },
           { label: "What does a Dean of Operations do?", next: "role" },
           { label: "Thanks, Delma!", next: "bye" },
+        ],
+      },
+      soda: {
+        paragraphs: ["Sure! We've got Coke and Sprite on ice. Which one would you like?"],
+        options: [
+          { label: "A Coke, please!", action: "give-soda-coke" },
+          { label: "A Sprite, please!", action: "give-soda-sprite" },
+          { label: "Actually, never mind", next: "root" },
         ],
       },
       role: {
@@ -2058,7 +2068,7 @@ export const NPC_DELMA: NpcDef = {
 
 /**
  * Raquel, an assistant, at the second white table in front of the food truck (next to Delma). She only speaks
- * Spanish, and she hands out burritos too. Matches her portrait: long wavy black hair, light-medium skin, a black tee.
+ * Spanish, and she hands out burritos, sodas and nacho chips too. Matches her portrait: long wavy black hair, light-medium skin, a black tee.
  */
 export const NPC_RAQUEL: NpcDef = {
   id: "npc-raquel",
@@ -2090,26 +2100,36 @@ export const NPC_RAQUEL: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "(Texto de muestra) ¡Hola! Soy Raquel. ¡Bienvenido al camión de comida!",
-          "Tenemos burritos calientitos, y también hay opción vegana. ¿Qué te doy?",
+          "¡Hola! Soy Raquel. ¡Bienvenido al camión de comida!",
+          "Tenemos burritos calientitos, opción vegetariana, refrescos bien fríos y nachos. ¿Qué te doy?",
         ],
         options: [
           { label: "¿Me da un burrito, por favor?", action: "give-burrito" },
-          { label: "¿Tiene la opción vegana?", action: "give-burrito-vegan" },
-          { label: "¿Qué hay en el burrito vegano?", next: "vegan" },
+          { label: "¿Tiene la opción vegetariana?", action: "give-burrito-vegan" },
+          { label: "¿Me da un refresco, por favor?", next: "soda" },
+          { label: "¿Me da unos nachos, por favor?", action: "give-nachos" },
+          { label: "¿Qué hay en el burrito vegetariano?", next: "vegan" },
           { label: "¡Gracias, Raquel!", next: "bye" },
         ],
       },
-      vegan: {
-        paragraphs: ["(Texto de muestra) El burrito vegano tiene frijoles, arroz, verduras asadas y salsa. ¡Nada de carne ni de queso, y está bien rico!"],
+      soda: {
+        paragraphs: ["¡Claro! Tenemos Coca y Sprite bien fríos. ¿Cuál quieres?"],
         options: [
-          { label: "¿Me da uno vegano, por favor?", action: "give-burrito-vegan" },
+          { label: "Una Coca, por favor", action: "give-soda-coke" },
+          { label: "Un Sprite, por favor", action: "give-soda-sprite" },
+          { label: "Mejor no, gracias", next: "root" },
+        ],
+      },
+      vegan: {
+        paragraphs: ["El burrito vegetariano tiene frijoles, arroz, verduras asadas, queso y salsa. ¡Nada de carne, y está bien rico!"],
+        options: [
+          { label: "¿Me da uno vegetariano, por favor?", action: "give-burrito-vegan" },
           { label: "Tengo otra pregunta", next: "root" },
           { label: "¡Gracias, Raquel!", next: "bye" },
         ],
       },
       bye: {
-        paragraphs: ["(Texto de muestra) ¡De nada! ¡Que te vaya muy bien!"],
+        paragraphs: ["¡De nada! ¡Que te vaya muy bien!"],
         options: [{ label: "¡Adiós, Raquel!" }],
       },
     },
@@ -2389,7 +2409,7 @@ export const NPC_MARIA: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "(Texto de muestra) ¡Hola, buenos días! Soy Maria, la conserje de la escuela. Hello!",
+          "¡Hola, buenos días! Soy Maria, la conserje de la escuela. Hello!",
           "Aquí cuido que todo esté limpio. ¿Tienes basura? Trash? Yo te ayudo.",
         ],
         options: [
@@ -2400,7 +2420,7 @@ export const NPC_MARIA: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Texto de muestra) Limpio los salones, los baños y el campus, y arreglo cositas. Todos los días, temprano, temprano.",
+          "Limpio los salones, los baños y el campus, y arreglo cositas. Todos los días, temprano, temprano.",
           "Un poquito English: clean school, happy students! Si ves un problema, me avisas, ¿sí?",
         ],
         options: [
@@ -2410,7 +2430,7 @@ export const NPC_MARIA: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Texto de muestra) ¡De nada, mijo! Have a nice day. ¡Que te vaya bien!"],
+        paragraphs: ["¡De nada, mijo! Have a nice day. ¡Que te vaya bien!"],
         options: [{ label: "¡Adiós, Maria! Bye!" }],
       },
     },
@@ -2537,7 +2557,7 @@ export const NPC_NELLY: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "(Texto de muestra) ¡Hola, buenos días! Soy Nelly, la conserje del MPR.",
+          "¡Hola, buenos días! Soy Nelly, la conserje del MPR.",
           "Aquí mantengo todo limpio y ordenado para el día de hoy. ¿Necesitas algo? ¿Tienes basura?",
         ],
         options: [
@@ -2549,7 +2569,7 @@ export const NPC_NELLY: NpcDef = {
       },
       storage: {
         paragraphs: [
-          "(Texto de muestra) ¡Muchas cosas! Lápices, carpetas, papel y estuches para lápices de todos los colores. Toca la puerta del almacén si necesitas un estuche.",
+          "¡Muchas cosas! Lápices, carpetas, papel y estuches para lápices de todos los colores. Toca la puerta del almacén si necesitas un estuche.",
           "Y las mochilas están en la pared, cerca de la entrada del MPR.",
         ],
         options: [
@@ -2559,7 +2579,7 @@ export const NPC_NELLY: NpcDef = {
       },
       role: {
         paragraphs: [
-          "(Texto de muestra) Limpio el MPR, pongo las mesas y las sillas para los eventos, y ayudo a Maria con todo el campus. Un lugar limpio ayuda a los estudiantes a aprender.",
+          "Limpio el MPR, pongo las mesas y las sillas para los eventos, y ayudo a Maria con todo el campus. Un lugar limpio ayuda a los estudiantes a aprender.",
         ],
         options: [
           { label: "Tengo otra pregunta", next: "root" },
@@ -2567,7 +2587,7 @@ export const NPC_NELLY: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["(Texto de muestra) ¡De nada! ¡Que tengas un bonito día!"],
+        paragraphs: ["¡De nada! ¡Que tengas un bonito día!"],
         options: [{ label: "¡Adiós, Nelly!" }],
       },
     },

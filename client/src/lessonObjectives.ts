@@ -84,7 +84,7 @@ const STEPS: LessonStep[] = [
 <tr><td><b>Example</b></td><td>Describe the stages of the water cycle.</td><td>Describe the stages to a partner using <i>first, then, finally</i>.</td></tr></table>
 <div class="lo-key">Quick test: if it names a <b>domain</b> (speak, write, listen, read) and the <b>language</b> to use (a frame, sequence words, vocabulary), it's a language objective.</div>`,
     say:
-      "Welcome to my classroom! I teach 7th grade English, and today I'm facilitating part of our ELD PD: Learning Objectives. The content objective is WHAT students learn. The language objective is HOW they learn it or show it: by listening, speaking, reading, or writing. Sort these four!",
+      "The content objective is WHAT students learn. The language objective is HOW they learn it or show it: by listening, speaking, reading, or writing. Sort these four!",
     body: () => `
       <div class="lo-sort">
         ${CV_CARDS.map((c, i) => {
@@ -230,7 +230,7 @@ export const OBJECTIVES_LESSON: LessonDef = {
   badge: { icon: "🏅", name: "Objective Architect" },
   roomId: "7th-usc-english",
   title: "Learning Objectives",
-  kicker: "ELD PD · facilitated by Mrs. Weber",
+  kicker: "ELD PD · facilitated by Mr. Van Diest",
   teacher: "Mrs. Weber",
   portrait: weberPortrait,
   steps: STEPS,

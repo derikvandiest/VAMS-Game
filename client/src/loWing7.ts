@@ -14,12 +14,12 @@ const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 // Room 9: Plan Backward: The Exemplar Response (Ms. Martinez, 7th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_09 = room(
-  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: `${WING} · with Ms. Martinez`, teacher: "Ms. Martinez", portrait: martinezPortrait },
+  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Martinez", portrait: martinezPortrait },
   [
     order({
       title: "Let's try it",
       say: "Start at the end! Put the four planning steps in order.",
-      learnSay: "Welcome! I teach 7th grade math. If you know what a great answer sounds like, you know the language students need. Let's plan backward.",
+      learnSay: "If you know what a great answer sounds like, you know the language students need. Let's plan backward.",
       learn: `<p>The <b>“Let's Try It”</b> process:</p>
 <table><tr><th>Step</th><th>What to do</th></tr>
 <tr><td><b>1</b></td><td>Choose a lesson and identify the <b>content objective</b></td></tr>
@@ -94,12 +94,12 @@ const MODES = `<div class="ls-modes">
 <div class="ls-p"><b>🎤 C. Productive</b>creating our own speech and writing<ol start="9"><li>Presenting</li><li>Writing</li><li>Justifying &amp; arguing</li><li>Selecting language resources</li></ol></div></div>`;
 
 export const ROOM_10 = room(
-  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · with Mr. Somoza`, teacher: "Mr. Somoza", portrait: somozaPortrait },
+  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Somoza", portrait: somozaPortrait },
   [
     game({
       title: "Game 1: Mode Match",
       say: "Here we go! Game 1: every task lives in one of three MODES. Read each card and tap its mode. First-try answers build your streak!",
-      learnSay: "Welcome, welcome! I teach 7th grade humanities, and today the ELD Standards are a GAME! Language objectives are anchored in these standards. First, the map.",
+      learnSay: "Today the ELD Standards are a GAME! Language objectives are anchored in these standards. First, the map.",
       learn: `<p>The CA ELD Standards have <b>three parts</b>. <b>Part I: Interacting in Meaningful Ways</b> is what students <b>do</b> with language, in three modes with 4 standards each:</p>
 ${MODES}
 <p><b>Part II: How English Works</b> = building texts, expanding ideas, connecting ideas · <b>Part III</b> = foundational reading skills.</p>`,
@@ -174,12 +174,12 @@ ${MODES}
 // Room 11: One Objective, Every Learner (Ms. Bakoo, 7th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_11 = room(
-  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: `${WING} · with Ms. Bakoo`, teacher: "Ms. Bakoo", portrait: bakooPortrait },
+  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Bakoo", portrait: bakooPortrait },
   [
     sort({
       title: "The proficiency ladder",
       say: "Here are three versions of one objective. Which proficiency level is each written for?",
-      learnSay: "Welcome! I teach 7th grade science. Same destination, different roads: one rigorous goal, with the support that each learner needs.",
+      learnSay: "Same destination, different roads: one rigorous goal, with the support that each learner needs.",
       learn: `<p>The <b>content goal stays grade-level</b> for everyone (EL Roadmap Principle 2). The <b>language support</b> changes:</p>
 <table><tr><th>Level</th><th>Example (7th science: photosynthesis)</th></tr>
 <tr><td><b>Emerging</b></td><td>Explain how plants make food using a <b>labeled diagram, a word bank</b> and “Plants use ___ to make ___,” <b>with a partner</b></td></tr>

@@ -99,10 +99,10 @@
     },
     {
       "id": "burrito-vegan",
-      "name": "Vegan Burrito",
+      "name": "Vegetarian Burrito",
       "icon": "🌯",
       "badge": "🌱",
-      "description": "The vegan option from the food truck by the MPR: beans, rice, grilled veggies and salsa, no animal products. Click it to eat it.",
+      "description": "The vegetarian option from the food truck by the MPR: beans, rice, grilled veggies, cheese and salsa, no meat. Click it to eat it.",
       "stack": 1
     },
     {
@@ -111,6 +111,43 @@
       "icon": "🗑️",
       "dim": true,
       "description": "The crumpled foil from your burrito. Throw it away in a trash can (blue ones by the lunch tables, red ones upstairs).",
+      "stack": 2
+    },
+    {
+      "id": "soda-coke",
+      "name": "Coke",
+      "icon": "svg:can-coke",
+      "description": "An ice-cold Coke from the food truck by the MPR (from Delma or Raquel). Click it to drink it.",
+      "stack": 1
+    },
+    {
+      "id": "soda-sprite",
+      "name": "Sprite",
+      "icon": "svg:can-sprite",
+      "description": "An ice-cold Sprite from the food truck by the MPR (from Delma or Raquel). Click it to drink it.",
+      "stack": 1
+    },
+    {
+      "id": "soda-can",
+      "name": "Empty Soda Can",
+      "icon": "svg:can-empty",
+      "dim": true,
+      "description": "The empty can from your soda. Throw it away in a trash can (blue ones by the lunch tables, red ones upstairs).",
+      "stack": 2
+    },
+    {
+      "id": "nachos",
+      "name": "Nacho Chips",
+      "icon": "svg:chips",
+      "description": "A bag of crunchy nacho cheese tortilla chips from the food truck by the MPR (from Delma or Raquel). Click it to eat them.",
+      "stack": 1
+    },
+    {
+      "id": "chip-bag",
+      "name": "Empty Chip Bag",
+      "icon": "svg:chips-empty",
+      "dim": true,
+      "description": "The empty bag from your nacho chips. Throw it away in a trash can (blue ones by the lunch tables, red ones upstairs).",
       "stack": 2
     }
   ]

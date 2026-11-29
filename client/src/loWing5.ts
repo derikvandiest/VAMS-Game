@@ -17,7 +17,7 @@ export const ROOM_02 = room(
   {
     roomId: "5th-lmu-math",
     title: "Content vs. Language Objectives",
-    kicker: `${WING} · Ms. Bautista's class (substitute today)`,
+    kicker: `${WING} · facilitated by Mr. Van Diest`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -99,12 +99,12 @@ export const ROOM_02 = room(
 // Room 3: The Four Domains (+1) (Ms. Getis, 5th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_03 = room(
-  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · with Ms. Getis`, teacher: "Ms. Getis", portrait: getisPortrait },
+  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Getis", portrait: getisPortrait },
   [
     game({
       title: "The domain wall",
       say: "The domain is the HOW of a language objective. Which domain does each task use most?",
-      learnSay: "Hi, welcome! I teach 5th grade English. The domain is HOW students use language. Here are the four, plus one.",
+      learnSay: "The domain is HOW students use language. Here are the four, plus one.",
       learn: `<table><tr><th>Domain</th><th>Type</th><th>In class</th><th>MLL tip</th></tr>
 <tr><td>👂 <b>Listening</b></td><td>Receptive</td><td>Mini-lectures, videos, directions</td><td>Visuals, “listen for” tasks</td></tr>
 <tr><td>🗣️ <b>Speaking</b></td><td>Productive</td><td>Partner talk, debates, presentations</td><td>Frames, wait time, rehearsal</td></tr>
@@ -184,7 +184,7 @@ export const ROOM_03 = room(
 // ---------------------------------------------------------------------------------------------------------------
 const FUNCS = ["Explain", "Compare", "Predict", "Sequence", "Summarize", "Argue", "Interpret"];
 export const ROOM_04 = room(
-  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · Mrs. Trae's class`, teacher: "Mrs. Trae", portrait: traePortrait },
+  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mrs. Trae", portrait: traePortrait },
   [
     game({
       title: "Function or demand?",

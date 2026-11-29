@@ -16,7 +16,7 @@ export const ROOM_13 = room(
   {
     roomId: "8th-csun-english",
     title: "Make It Visible",
-    kicker: `${WING} · Ms. Rae's class (substitute today)`,
+    kicker: `${WING} · facilitated by Mr. Van Diest`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -101,12 +101,12 @@ export const ROOM_13 = room(
 // Room 14: Teach to the Objective (Mr. Kurisu, 8th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_14 = room(
-  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: `${WING} · with Mr. Kurisu`, teacher: "Mr. Kurisu", portrait: kurisuPortrait },
+  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Kurisu", portrait: kurisuPortrait },
   [
     order({
       title: "The language cycle",
       say: "An objective is only as good as the practice behind it. Put the gradual-release steps in order.",
-      learnSay: "Hey, welcome in! I teach 8th grade math. If students never USE the language, they won't learn it. Let's plan the practice.",
+      learnSay: "If students never USE the language, they won't learn it. Let's plan the practice.",
       learn: `<table><tr><th>Phase</th><th>What happens with the target language</th></tr>
 <tr><td><b>I Do</b>: model</td><td>The teacher <b>thinks aloud</b> using it: “The deer decreased. <b>As a result</b>, the wolves…”</td></tr>
 <tr><td><b>We Do</b>: guided</td><td>The class builds sentences together; the teacher <b>revoices</b> and records student language</td></tr>
@@ -179,7 +179,7 @@ export const ROOM_14 = room(
 // Room 15: Assess the Objective (Mr. Ramirez, 8th LMU)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_15 = room(
-  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · with Mr. Ramirez`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
+  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
   [
     connect({
       title: "Evidence match",
@@ -255,7 +255,7 @@ export const ROOM_16 = room(
   {
     roomId: "8th-usc-science",
     title: "Objectives Over Time & the Capstone",
-    kicker: `${WING} · Mr. Drori's class (substitute today)`,
+    kicker: `${WING} · facilitated by Mr. Van Diest`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",

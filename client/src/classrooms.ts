@@ -1435,7 +1435,8 @@ export function buildClassroom(roomId: string, index: number): ClassroomInstance
     tip.position.y = 1.22;
     const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.36), new THREE.MeshStandardMaterial({ map: usFlagTexture(), side: THREE.DoubleSide, roughness: 0.9 }));
     cloth.position.set(0, 0.92, 0.33);
-    cloth.rotation.y = Math.PI / 2;
+    // facing into the room (-x), with the blue field up at the pole (hoist) end like a real US flag
+    cloth.rotation.y = -Math.PI / 2;
     const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.06), frameMat);
     flag.add(pole, tip, cloth, bracket);
     flag.position.set(maxX - 0.4, 2.55, minZ + 0.14);

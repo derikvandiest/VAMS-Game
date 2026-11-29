@@ -47,7 +47,7 @@ import {
 } from "./classrooms";
 import { createAvatarRig, GAME_AVATAR_SCALE, AvatarRig } from "./avatar";
 import { openMap } from "./map";
-import { equipBackpack, backpackColor, fillWaterBottle, countItem, takePencilPouch, pencilQuest, collectPencil, borrowChromebook, returnChromebook, completeOptional, takeHandout, takeFood, takeNewBottle, discardItem } from "./inventory";
+import { equipBackpack, backpackColor, fillWaterBottle, countItem, takePencilPouch, pencilQuest, collectPencil, borrowChromebook, returnChromebook, completeOptional, takeHandout, takeFood, type FoodId, takeNewBottle, discardItem } from "./inventory";
 import { loadCharacterProfile, onProfileChange } from "./profile";
 import { initSettingsModal } from "./settings";
 
@@ -7101,10 +7101,15 @@ export function startPlaceholderScene(
   function openTrashDialog(): void {
     const throwable: Array<[string, string]> = [
       ["burrito-wrapper", "the burrito wrapper"],
+      ["soda-can", "the empty soda can"],
+      ["chip-bag", "the empty chip bag"],
       ["water-bottle-full", "your Stanley cup"],
       ["water-bottle-empty", "your Stanley cup"],
       ["burrito", "the burrito"],
-      ["burrito-vegan", "the vegan burrito"],
+      ["burrito-vegan", "the vegetarian burrito"],
+      ["soda-coke", "the Coke"],
+      ["soda-sprite", "the Sprite"],
+      ["nachos", "the nacho chips"],
       ["community-handout", "Mr. Martinez's handout"],
       ["iep-handout", "Ms. Williams's handout"],
       ["coteach-handout", "Ms. Roldan's handout"],
@@ -7162,7 +7167,7 @@ export function startPlaceholderScene(
         }),
       });
     const classicCard = tentCard("BURRITOS", "Classic · Burrito clásico", "#b45309");
-    const veganCard = tentCard("VEGAN 🌱", "Vegano · No animal products", "#15803d");
+    const veganCard = tentCard("VEGGIE 🌱", "Vegetarian · Vegetariano", "#15803d");
 
     const buildTable = (TX: number, TZ: number): void => {
       const g = new THREE.Group();
@@ -7181,7 +7186,7 @@ export function startPlaceholderScene(
         add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.6, 8), gray), sx, 0.1, 0).rotation.x = Math.PI / 2;
       }
       add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.44, 8), gray), 0, 0.62, 0).rotation.z = Math.PI / 2;
-      // two trays: classic (foil) and vegan (foil with a green paper band), with a tent card in front of each
+      // two trays: classic (foil) and vegetarian (foil with a green paper band), with a tent card in front of each
       for (const [tx, vegan] of [[-0.45, false], [0.45, true]] as const) {
         add(new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.38), trayMat), tx, 0.778, 0.05);
         for (let r = 0; r < 2; r++) {
@@ -7294,10 +7299,12 @@ export function startPlaceholderScene(
           c.strokeStyle = "#facc15"; c.lineWidth = 8; c.strokeRect(8, 8, 344, 424);
           c.fillStyle = "#facc15"; c.font = "900 46px Arial Black, Arial"; c.textAlign = "center"; c.fillText("MENU", 180, 70);
           c.fillStyle = "#fff"; c.font = "bold 30px Arial"; c.textAlign = "left";
-          c.fillText("🌯 Classic Burrito", 30, 150); c.font = "22px Arial"; c.fillStyle = "#cbd5e1"; c.fillText("Burrito clásico", 66, 182);
-          c.fillStyle = "#86efac"; c.font = "bold 30px Arial"; c.fillText("🌱 Vegan Burrito", 30, 250);
-          c.font = "22px Arial"; c.fillStyle = "#cbd5e1"; c.fillText("Burrito vegano", 66, 282);
-          c.fillStyle = "#fff"; c.font = "bold 28px Arial"; c.fillText("🥤 Agua fresca", 30, 350);
+          c.fillText("🌯 Classic Burrito", 30, 130); c.font = "20px Arial"; c.fillStyle = "#cbd5e1"; c.fillText("Burrito clásico", 66, 158);
+          c.fillStyle = "#86efac"; c.font = "bold 28px Arial"; c.fillText("🌱 Veggie Burrito", 30, 205);
+          c.font = "20px Arial"; c.fillStyle = "#cbd5e1"; c.fillText("Vegetarian · vegetariano", 66, 233);
+          c.fillStyle = "#fff"; c.font = "bold 28px Arial"; c.fillText("🥤 Coke · Sprite", 30, 285);
+          c.font = "20px Arial"; c.fillStyle = "#cbd5e1"; c.fillText("Refrescos", 66, 313);
+          c.fillStyle = "#fdba74"; c.font = "bold 28px Arial"; c.fillText("🧀 Nacho Chips", 30, 360);
           c.fillStyle = "#facc15"; c.font = "bold 24px Arial"; c.textAlign = "center"; c.fillText("FREE for Valor staff!", 180, 412);
         }),
       })
@@ -8244,16 +8251,33 @@ export function startPlaceholderScene(
         if (event === "open-map") setTimeout(() => openMap(), 0);
         // Maria (custodian) takes your trash: the same choices as a trash can
         if (event === "trash-dialog") setTimeout(() => openTrashDialog(), 0);
-        // Delma and Raquel at the food truck: burritos (classic or vegan); Delma also replaces a thrown-away Stanley cup
-        if (event === "give-burrito" || event === "give-burrito-vegan" || event === "give-bottle") {
-          const r = event === "give-bottle" ? takeNewBottle() : takeFood(event === "give-burrito" ? "burrito" : "burrito-vegan");
+        // Delma and Raquel at the food truck: burritos (classic or vegetarian), sodas (Coke or Sprite) and nacho chips;
+        // Delma also replaces a thrown-away Stanley cup
+        if (event === "give-burrito" || event === "give-burrito-vegan" || event === "give-soda-coke" || event === "give-soda-sprite" || event === "give-nachos" || event === "give-bottle") {
+          const food = event.slice(5) as FoodId; // "give-soda-coke" -> "soda-coke"
+          const r = event === "give-bottle" ? takeNewBottle() : takeFood(food);
+          const what = food.startsWith("soda") ? "soda" : food === "nachos" ? "nachos" : "burrito";
+          const OK_ES: Record<string, string> = {
+            burrito: "¡Aquí tienes tu burrito! ¡Buen provecho!",
+            "burrito-vegan": "¡Aquí tienes tu burrito vegetariano! ¡Buen provecho!",
+            "soda-coke": "¡Aquí tienes tu Coca bien fría! ¡Salud!",
+            "soda-sprite": "¡Aquí tienes tu Sprite bien frío! ¡Salud!",
+            nachos: "¡Aquí tienes tus nachos! ¡Que los disfrutes!",
+          };
+          const OK_EN: Record<string, string> = {
+            burrito: "Here's your burrito. Enjoy, and don't forget the salsa!",
+            "burrito-vegan": "Here's your vegetarian burrito: beans, rice, grilled veggies, cheese and salsa. Enjoy!",
+            "soda-coke": "Here's an ice-cold Coke. Enjoy!",
+            "soda-sprite": "Here's an ice-cold Sprite. Enjoy!",
+            nachos: "Here's a bag of nacho chips. Enjoy the crunch!",
+          };
           const es = n.def.id === "npc-raquel"; // Raquel only speaks Spanish
           const msg: Record<string, string> = es
             ? {
                 "no-backpack": "¡Ay, necesitas una mochila para llevarlo! Hay mochilas en la entrada del MPR. Luego regresa, ¿sí?",
-                has: "¡Ya tienes uno! Cómetelo primero (haz clic en él en tu mochila) y luego te doy otro.",
+                has: what === "soda" ? "¡Ya tienes un refresco! Tómatelo primero (haz clic en él en tu mochila) y luego te doy otro." : what === "nachos" ? "¡Ya tienes nachos! Cómetelos primero (haz clic en ellos en tu mochila) y luego te doy más." : "¡Ya tienes uno! Cómetelo primero (haz clic en él en tu mochila) y luego te doy otro.",
                 full: "Tu mochila está llena. Haz un poco de espacio y regresa.",
-                ok: event === "give-burrito-vegan" ? "¡Aquí tienes tu burrito vegano! ¡Buen provecho!" : "¡Aquí tienes tu burrito! ¡Buen provecho!",
+                ok: OK_ES[food],
               }
             : event === "give-bottle"
               ? {
@@ -8264,9 +8288,9 @@ export function startPlaceholderScene(
                 }
               : {
                   "no-backpack": "You'll need a backpack to carry it! Grab one from the hooks just inside the MPR doors, then come back.",
-                  has: "You've already got one! Eat that one first (click it in your backpack), then come back for another.",
+                  has: what === "soda" ? "You've already got a soda! Drink that one first (click it in your backpack), then come back for another." : what === "nachos" ? "You've already got a bag of chips! Eat those first (click them in your backpack), then come back for more." : "You've already got one! Eat that one first (click it in your backpack), then come back for another.",
                   full: "Your backpack is full! Make some room and come back.",
-                  ok: event === "give-burrito-vegan" ? "Here's your vegan burrito: beans, rice, grilled veggies and salsa. Enjoy!" : "Here's your burrito. Enjoy, and don't forget the salsa!",
+                  ok: OK_EN[food],
                 };
           setTimeout(() => showDialog({ name: n.def.profile.name, title: n.def.profile.title, portrait: n.def.portrait }, { start: "r", nodes: { r: { paragraphs: [msg[r]], options: [{ label: es ? "¡Gracias!" : "Thanks!" }] } } }), 0);
         }

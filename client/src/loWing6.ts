@@ -15,12 +15,12 @@ const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <s
 // Room 5: Language Demands I: Words (Ms. Aparicio, 6th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_05 = room(
-  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
+  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
   [
     game({
       title: "Word sort",
       say: "Not all words are equal! Sort each word into its type.",
-      learnSay: "Welcome! I teach 6th grade math. The language demand is the specific language students need to USE. This room starts with WORDS.",
+      learnSay: "The language demand is the specific language students need to USE. This room starts with WORDS.",
       learn: `<table><tr><th>Type</th><th>What it is</th><th>Examples</th></tr>
 <tr><td><b>General academic</b></td><td>Used across subjects; rarely taught; high payoff</td><td><i>analyze, evidence, significant, process</i></td></tr>
 <tr><td><b>Content-specific</b></td><td>Tied to one subject</td><td><i>photosynthesis, coefficient, amendment</i></td></tr>
@@ -91,12 +91,12 @@ export const ROOM_05 = room(
 // Room 7: The Formula: DO + USE + HOW (Mr. Norori, 6th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_07 = room(
-  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · with Mr. Norori`, teacher: "Mr. Norori", portrait: noroPortrait },
+  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Norori", portrait: noroPortrait },
   [
     game({
       title: "Name that piece",
       say: "Every language objective has three pieces. Is each piece the DO, the USE, or the HOW?",
-      learnSay: "Hey, welcome in! I teach 6th grade humanities. This room puts it all together into one formula.",
+      learnSay: "This room puts it all together into one formula.",
       learn: `<p>Three steps:</p>
 <table><tr><th>Step</th><th>Ask</th><th>It's the…</th></tr>
 <tr><td>1</td><td>What will students <b>DO</b> with language?</td><td><span class="kb-f do">function</span> (explain, compare…)</td></tr>
@@ -170,12 +170,12 @@ export const ROOM_07 = room(
 // Room 8: The Quality Check (Ms. Gillett, 6th USC)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_08 = room(
-  { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · with Ms. Gillett`, teacher: "Ms. Gillett", portrait: gillettPortrait },
+  { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Gillett", portrait: gillettPortrait },
   [
     game({
       title: "The inspector's desk",
       say: "You're the inspector! Diagnose each objective: is it strong, or what's wrong with it?",
-      learnSay: "Welcome! I teach 6th grade English. Writing an objective is step one. Now let's check its quality.",
+      learnSay: "Writing an objective is step one. Now let's check its quality.",
       learn: `${REVIEW}<p>An effectively written language objective:</p>
 <table><tr><th>Criterion</th><th>Ask</th></tr>
 <tr><td><b>1. Connects to the lesson task</b> (function)</td><td>Does it name what students DO with language in <b>this</b> task?</td></tr>
