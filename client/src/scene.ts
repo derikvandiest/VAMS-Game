@@ -6085,6 +6085,8 @@ export function startPlaceholderScene(
     driverSeatPos: THREE.Vector3;
     bumperFront: number;
     bumperRear: number;
+    /** half the body's width, for the car's collision box */
+    halfW: number;
     collisionRadius: number;
     /** Multiplayer: socket id of whoever is driving it (null = free) */
     driver?: string | null;
@@ -6125,6 +6127,7 @@ export function startPlaceholderScene(
       driverSeatPos: new THREE.Vector3(...h.seat),
       bumperFront: m.frontX,
       bumperRear: m.rearX,
+      halfW: m.halfW,
       collisionRadius: h.radius,
     };
   }
@@ -8655,32 +8658,12 @@ export function startPlaceholderScene(
     });
   }
 
-  /** Rooms whose teacher calls a reminder after you as you leave, once you've done the assignment (once per session) */
-  const LEAVING_REMINDERS: Record<string, { npcId: string; line: string }> = {
-    "7th-usc-english": { npcId: "npc-weber", line: "Don't forget to log your reading minutes for the week and have an adult sign off on it!" },
-  };
-  const remindedRooms = new Set<string>();
-  function remindOnLeaving(roomId: string): void {
-    const r = LEAVING_REMINDERS[roomId];
-    if (!r || remindedRooms.has(roomId)) return;
-    const objectiveId = roomById(roomId)?.objectiveId;
-    if (!objectiveId || !loadSlot(getActiveSlotId())?.objectives.completedIds.includes(objectiveId)) return;
-    const def = npcList.find((n) => n.def.id === r.npcId)?.def;
-    if (!def) return;
-    remindedRooms.add(roomId);
-    window.setTimeout(
-      () => showDialog({ name: def.profile.name, title: def.profile.title, portrait: def.portrait }, { start: "r", nodes: { r: { paragraphs: [r.line], options: [{ label: "Will do!" }] } } }),
-      900
-    );
-  }
-
   function exitClassroom(): void {
     returnChromebook(); // Chromebooks stay in their classroom: it goes back on the laptop cart
     if (!currentClassroom) return;
     if (seatedChair) standUp();
     const roomToExit = currentClassroom;
     const door = roomToExit.campusDoor;
-    remindOnLeaving(roomToExit.id);
     triggerTransition(() => {
       roomToExit.group.visible = false;
       currentClassroom = null;
@@ -8900,6 +8883,101 @@ export function startPlaceholderScene(
     rightElbowPivot.rotation.set(-0.45, 0, 0);
     bodyGroup.position.y = rig.seatDrop ? rig.seatDrop(0.37 / 0.55) : 0;
     rig.syncSkeleton?.();
+  }
+
+  // --- Car collisions: each car is an oriented box (its real length and width) tested against the world's solids,
+  // the closed gate, the map edge and the other cars (separating-axis test). A car that is already touching
+  // something (e.g. parked with its nose close to the hedge) can always move away from it; it just can't go deeper.
+  const CAR_TOP = 1.7; // solids starting above this pass over the car (signs, walkway decks)
+  /** How deep two oriented boxes overlap along their best separating axis (0 = not touching) */
+  function boxOverlap(ax: number, az: number, ahl: number, ahw: number, arot: number, bx: number, bz: number, bhl: number, bhw: number, brot: number): number {
+    const afx = Math.cos(arot), afz = -Math.sin(arot), asx = -afz, asz = afx;
+    const bfx = Math.cos(brot), bfz = -Math.sin(brot), bsx = -bfz, bsz = bfx;
+    const dx = bx - ax, dz = bz - az;
+    let min = Infinity;
+    for (const [ux, uz] of [[afx, afz], [asx, asz], [bfx, bfz], [bsx, bsz]]) {
+      const ra = ahl * Math.abs(afx * ux + afz * uz) + ahw * Math.abs(asx * ux + asz * uz);
+      const rb = bhl * Math.abs(bfx * ux + bfz * uz) + bhw * Math.abs(bsx * ux + bsz * uz);
+      const o = ra + rb - Math.abs(dx * ux + dz * uz);
+      if (o <= 0) return 0;
+      if (o < min) min = o;
+    }
+    return min;
+  }
+  const carHalfLen = (c: DrivableCar): number => (c.bumperFront + c.bumperRear) / 2 - 0.1;
+  /** The car's box centre for a pose (the model's origin isn't always halfway between the bumpers) */
+  function carCentre(c: DrivableCar, x: number, z: number, rot: number): [number, number] {
+    const off = (c.bumperFront - c.bumperRear) / 2;
+    return [x + Math.cos(rot) * off, z - Math.sin(rot) * off];
+  }
+  /** Total overlap of a car at this pose with everything it can hit */
+  function carPenetration(car: DrivableCar, x: number, z: number, rot: number): number {
+    const hl = carHalfLen(car), hw = car.halfW;
+    const [cx, cz] = carCentre(car, x, z, rot);
+    const reach = Math.hypot(hl, hw);
+    let pen = 0;
+    // the edge of the map
+    const ex = hl * Math.abs(Math.cos(rot)) + hw * Math.abs(Math.sin(rot));
+    const ez = hl * Math.abs(Math.sin(rot)) + hw * Math.abs(Math.cos(rot));
+    pen += Math.max(0, -61.0 - (cx - ex)) + Math.max(0, cx + ex - 74.5) + Math.max(0, -54.0 - (cz - ez)) + Math.max(0, cz + ez - 81.5);
+    const boxes: Solid[] = buildingSolids.concat(railingSolids, elevator.solids());
+    for (const s of boxes) {
+      if (s.yTop <= STEP_UP || s.yBase >= CAR_TOP) continue; // curbs under the bumper, or overhead
+      if (Math.abs(s.x - cx) > reach + s.w / 2 || Math.abs(s.z - cz) > reach + s.d / 2) continue;
+      pen += boxOverlap(cx, cz, hl, hw, rot, s.x, s.z, s.w / 2, s.d / 2, 0);
+    }
+    if (gatePanels.length > 0 && (gatePanels[0].userData.open as number) < 0.35) {
+      for (const g of gates) {
+        const gw = g.axis === "z" ? g.thickness : g.length;
+        const gd = g.axis === "z" ? g.length : g.thickness;
+        pen += boxOverlap(cx, cz, hl, hw, rot, g.x, g.z, gw / 2, gd / 2, 0);
+      }
+    }
+    for (const o of parkingCars) {
+      if (o === car) continue;
+      const ohl = carHalfLen(o);
+      const [ox, oz] = carCentre(o, o.group.position.x, o.group.position.z, o.group.rotation.y);
+      if (Math.abs(ox - cx) > reach + ohl + o.halfW || Math.abs(oz - cz) > reach + ohl + o.halfW) continue;
+      pen += boxOverlap(cx, cz, hl, hw, rot, ox, oz, ohl, o.halfW, o.group.rotation.y);
+    }
+    return pen;
+  }
+  /**
+   * Move the driven car toward (nx, nz) with its new heading. Free path: it moves. Glancing hit: it scrapes along the
+   * obstacle (keeping the part of the motion that fits) and loses speed the more head-on it was. Head-on: it stops,
+   * with a small rebound on a hard hit. It may always move in a way that doesn't push it deeper into what it touches.
+   */
+  function moveCarWithCollisions(car: DrivableCar, nx: number, nz: number, prevRot: number): void {
+    const x = car.group.position.x, z = car.group.position.z, rot = car.group.rotation.y;
+    const now = carPenetration(car, x, z, prevRot);
+    const fits = (px: number, pz: number, pr: number): boolean => carPenetration(car, px, pz, pr) <= Math.max(0.002, now - 0.0005);
+    const full = Math.hypot(nx - x, nz - z);
+    if (fits(nx, nz, rot)) {
+      car.group.position.x = nx;
+      car.group.position.z = nz;
+      return;
+    }
+    // scrape along: keep the heading change if it fits, else the old heading; try each axis of the motion
+    const tries: Array<[number, number, number]> = [
+      [nx, z, rot], [x, nz, rot], [nx, z, prevRot], [x, nz, prevRot],
+    ];
+    let best: [number, number, number] | null = null;
+    let bestDist = 0;
+    for (const [px, pz, pr] of tries) {
+      const d = Math.hypot(px - x, pz - z);
+      if (d > bestDist + 1e-6 && fits(px, pz, pr)) { best = [px, pz, pr]; bestDist = d; }
+    }
+    if (best && full > 1e-6) {
+      car.group.position.x = best[0];
+      car.group.position.z = best[1];
+      car.group.rotation.y = best[2];
+      // a glancing hit keeps most of the speed; a steep one loses most of it
+      car.speed *= 0.35 + 0.6 * (bestDist / full);
+      return;
+    }
+    // head-on (or the turn itself doesn't fit): stop, with a small bounce back on a hard hit
+    car.group.rotation.y = fits(x, z, rot) ? rot : prevRot;
+    car.speed = Math.abs(car.speed) > 2 ? -car.speed * 0.15 : 0;
   }
 
   function exitCar(): void {
@@ -9912,27 +9990,8 @@ export function startPlaceholderScene(
       const nextCarX = drivingCar.group.position.x + carFwdX * stepDist;
       const nextCarZ = drivingCar.group.position.z + carFwdZ * stepDist;
 
-      // Collision check for car
-      const frontX = nextCarX + carFwdX * drivingCar.bumperFront;
-      const frontZ = nextCarZ + carFwdZ * drivingCar.bumperFront;
-      const rearX = nextCarX - carFwdX * drivingCar.bumperRear;
-      const rearZ = nextCarZ - carFwdZ * drivingCar.bumperRear;
-
-      let hitOtherCar = false;
-      for (const other of parkingCars) {
-        if (other === drivingCar) continue;
-        const d = Math.hypot(nextCarX - other.group.position.x, nextCarZ - other.group.position.z);
-        if (d < (drivingCar.collisionRadius + other.collisionRadius) * 0.5) { hitOtherCar = true; break; }
-      }
-
-      const hitSolids = collides(frontX, frontZ, 0) || collides(rearX, rearZ, 0) || collides(nextCarX, nextCarZ, 0);
-
-      if (hitSolids || hitOtherCar) {
-        drivingCar.speed = -drivingCar.speed * 0.3;
-      } else {
-        drivingCar.group.position.x = nextCarX;
-        drivingCar.group.position.z = nextCarZ;
-      }
+      // Collisions: the car is a box its own size. The heading change was applied above; it's undone if it can't fit.
+      moveCarWithCollisions(drivingCar, nextCarX, nextCarZ, drivingCar.group.rotation.y - turnRate * dt);
 
       // Wheel roll around axle
       const rollDelta = -(drivingCar.speed * dt) / drivingCar.tireRadius;
@@ -11017,6 +11076,8 @@ export function startPlaceholderScene(
     setCamera: (angle: number, elev: number, dist: number) => { camAngle = angle; camElevation = elev; camDistance = dist; },
     setPlayerVisible: (v: boolean) => { player.visible = v; },
     /** Testing aid: the car being driven, and where the drive home started */
+    /** Testing aid: how deep the driven car overlaps anything (0 = clear) */
+    carPen: () => (drivingCar ? carPenetration(drivingCar, drivingCar.group.position.x, drivingCar.group.position.z, drivingCar.group.rotation.y) : null),
     carInfo: () => (drivingCar ? { x: drivingCar.group.position.x, z: drivingCar.group.position.z, start: driveStart, ended: endingShown } : null),
     /** Testing aid: where an NPC is and whether it is shown */
     npcInfo: (id: string) => {

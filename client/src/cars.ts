@@ -154,6 +154,8 @@ export interface CarModel {
   wheelRadius: number;
   frontX: number;
   rearX: number;
+  /** half the body's width (mirrors included), for collisions */
+  halfW: number;
 }
 
 export function buildCarModel(style: CarStyle, color: string, seed = 0): CarModel {
@@ -375,7 +377,7 @@ export function buildCarModel(style: CarStyle, color: string, seed = 0): CarMode
   wheel.rotation.set(0, Math.PI / 2, 0.45);
   car.add(wheel);
 
-  return { group: car, name: s.name, steerPivots, wheelMeshes, brakeLights, headLights, brakeLightMat, wheelRadius: s.wr, frontX: front + 0.12, rearX: -rear + 0.12 };
+  return { group: car, name: s.name, steerPivots, wheelMeshes, brakeLights, headLights, brakeLightMat, wheelRadius: s.wr, frontX: front + 0.12, rearX: -rear + 0.12, halfW: s.W / 2 + 0.06 };
 }
 
 /** Which style each parking space type gets (a mix, so the lot has variety) */

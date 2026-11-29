@@ -3,10 +3,9 @@
  * walk up to: pressing E at the door opens the office, where the three counselors can be talked to in dialogue windows:
  * Ms. Chavez (lead counselor), Ms. Sosa and Ms. Mendez.
  *
- * Content: assets/Counselors-Supporting-MLLs-Room-Blueprint.md (Olsen / Californians Together Counselor Toolkit 2025;
- * ASCA; U.S. ED Newcomer Toolkit; ELRD Center 2023; Ed Code §234.7, §48985; Plyler v. Doe; CDE on AB 2555). Each
- * counselor covers a third of it: Ms. Chavez the big picture, typologies and social-emotional support; Ms. Sosa
- * placement, scheduling and reclassification; Ms. Mendez families, immigration protections and transitions.
+ * Content: assets/Counselors-Supporting-MLLs-Room-Blueprint.md, kept general to middle school MLLs in California (no
+ * school-specific numbers or duties). Ms. Chavez: the kinds of English learners and social-emotional support; Ms. Sosa:
+ * newcomers and long-term English learners; Ms. Mendez: how families support our students.
  */
 import type { DialogTree, DialogSpeaker } from "./dialog";
 import chavezPortrait from "./assets/chavez_portrait.png";
@@ -62,19 +61,11 @@ export const CHAVEZ: Talk = {
           "Hi, welcome in! I'm Ms. Chavez, the lead counselor. With our multilingual learners, we cover three areas: their academics, their college and career path, and their social-emotional well-being.",
         ],
         options: [
-          { label: "Why do counselors matter so much for MLLs?", next: "why" },
           { label: "Aren't English learners all pretty similar?", next: "types" },
           { label: "How do you support students emotionally?", next: "sel" },
           ...others("chavez"),
           { label: "Thanks, Ms. Chavez!", next: "bye" },
         ],
-      },
-      why: {
-        paragraphs: [
-          "Access! In one study, English learners in schools with counselor time were more likely to be enrolled in core English and math classes than those in schools without a counselor.",
-          "But California averages about 432 students per counselor, and the recommendation is 250. We can't do it alone, so we build systems: data dashboards, scheduling rules, teacher referrals and family liaisons. Every teacher is part of it.",
-        ],
-        options: more("Ms. Chavez"),
       },
       types: {
         paragraphs: [
@@ -104,33 +95,33 @@ export const SOSA: Talk = {
     start: "root",
     nodes: {
       root: {
-        paragraphs: ["Hey, hi! I'm Ms. Sosa, one of the counselors. I do a lot of the scheduling and placement for our English learners."],
+        paragraphs: ["Hey, hi! I'm Ms. Sosa, one of the counselors. I spend a lot of time with two groups of English learners: our newcomers and our long-term English learners."],
         options: [
-          { label: "How do you build an English learner's schedule?", next: "schedule" },
-          { label: "How do you place a new arrival?", next: "place" },
-          { label: "How do you help with reclassification?", next: "reclass" },
+          { label: "Who are newcomers, and what helps them?", next: "newcomers" },
+          { label: "What's a long-term English learner?", next: "ltel" },
+          { label: "How can teachers help both groups?", next: "teachers" },
           ...others("sosa"),
           { label: "Thanks, Ms. Sosa!", next: "bye" },
         ],
       },
-      schedule: {
+      newcomers: {
         paragraphs: [
-          "English learners can't be kept out of core classes, a full course load, advanced classes or electives. We schedule ELD first, then build everything else around it.",
-          "And we avoid the \"ESL ghetto,\" where the same group of English learners is together all day. We don't mix newcomers and long-term English learners in ELD, and electives like music and robotics are a priority, because that's where belonging happens.",
+          "Newcomers are students who recently arrived in the U.S. Some come with strong schooling in their home language; others had their schooling interrupted. Many middle schoolers are also dealing with a new country, a new language and new friendships all at once.",
+          "What helps: a warm welcome, a buddy, predictable routines, visuals and home-language support. And accelerate, don't remediate: they can do grade-level thinking while their English grows, and what they already know in their first language transfers.",
         ],
         options: more("Ms. Sosa"),
       },
-      place: {
+      ltel: {
         paragraphs: [
-          "It depends on the student. A newcomer with strong schooling gets a transcript review and grade-level or even advanced classes with home-language resources. Accelerate, don't remediate: their time is precious.",
-          "A student with interrupted schooling might start in a newcomer class with double ELD. And if a disability is a question, the student study team asks: did they get good ELD, and does the difficulty show up in both languages?",
+          "In California, a long-term English learner has been in U.S. schools for six or more years without reclassifying. Many were born here, sound fluent in conversation, and get overlooked, but they're still building the academic reading and writing that school demands.",
+          "What helps: goal-setting conferences where students look at their own ELPAC results by domain, lots of academic writing and discussion, and language that sees them as on the path to biliteracy, not as a label.",
         ],
         options: more("Ms. Sosa"),
       },
-      reclass: {
+      teachers: {
         paragraphs: [
-          "With goal-setting conferences, especially for our 7th and 8th grade long-term English learners. We look at their ELPAC scores by domain and set goals together. Under AB 2555, the ELPAC is now the only reclassification criterion.",
-          "Labels carry feelings, so we call it being \"on the path to biliteracy,\" not a deficit. And after students reclassify, we keep an eye on their grades for four years.",
+          "Know who your newcomers and long-term English learners are, and plan language objectives with them in mind. Check in often: a quick \"How's it going?\" from a trusted adult goes a long way in middle school.",
+          "And if something seems off, like a student shutting down, falling behind or seeming stressed, let us know. We'd much rather hear early.",
         ],
         options: more("Ms. Sosa"),
       },
@@ -148,33 +139,33 @@ export const MENDEZ: Talk = {
     start: "root",
     nodes: {
       root: {
-        paragraphs: ["Hi there! I'm Ms. Mendez, one of the counselors. I work a lot with our families and with students' plans for the future."],
+        paragraphs: ["Hi there! I'm Ms. Mendez, one of the counselors. I love working with our families: they're some of our biggest supporters."],
         options: [
-          { label: "How do you work with families?", next: "families" },
-          { label: "What if a family is worried about immigration?", next: "rights" },
-          { label: "What about high school and college?", next: "future" },
+          { label: "How do families support our MLLs?", next: "support" },
+          { label: "How do we partner with families?", next: "partner" },
+          { label: "How can teachers connect with families?", next: "teachers" },
           ...others("mendez"),
           { label: "Thanks, Ms. Mendez!", next: "bye" },
         ],
       },
-      families: {
+      support: {
         paragraphs: [
-          "Families are our partners and the experts on their child. We use qualified interpreters, never a student or sibling, and translate key documents. When 15% of our students share a language, notices go home in that language too.",
-          "We hold family nights in home languages to explain grades, credits, the ELPAC and reclassification, offer evening and phone meetings, and invite families to our English Learner Advisory Committee.",
+          "In so many ways! Families are the experts on their child. They keep the home language strong, and talking, reading and telling stories at home in any language builds the skills students bring to English.",
+          "They share their cultures, their jobs and their stories with our classes, cheer at events, volunteer, and push their kids to keep going. Many of our students are working toward biliteracy because their families never let the home language go.",
         ],
         options: more("Ms. Mendez"),
       },
-      rights: {
+      partner: {
         paragraphs: [
-          "Every child has the right to a free public education, regardless of immigration status (Plyler v. Doe). In California, schools don't collect immigration status, and we can't share a student's information with immigration enforcement without parent consent or a court order.",
-          "We share \"Know Your Educational Rights\" guides in home languages, help families with emergency contact plans if they ask, and refer them to trusted legal services. We don't give legal advice ourselves.",
+          "We meet families where they are: qualified interpreters (never a student or a sibling), notices in home languages, and meetings in the evening or by phone when that works better.",
+          "We hold family nights to explain grades, the ELPAC and reclassification, and invite families to join our English Learner Advisory Committee (ELAC), where their voices help shape how we support their kids.",
         ],
         options: more("Ms. Mendez"),
       },
-      future: {
+      teachers: {
         paragraphs: [
-          "It starts in middle school! Our 7th and 8th grade English learners set goals, learn about college, A–G classes and financial aid in their home language, and explore careers where being bilingual is a strength, on the path to the State Seal of Biliteracy.",
-          "For 8th graders, we send each high school an EL student profile, meet with their counselors, and hold a \"Welcome to High School\" night in home languages, so no one gets automatically tracked into lower classes.",
+          "Make the first call home a positive one! Ask families about their child's strengths and interests; you'll learn things that help you teach.",
+          "Use an interpreter when you need one, keep messages short and clear, and remember that a family that can't come to school still cares a lot. A little trust goes a long way.",
         ],
         options: more("Ms. Mendez"),
       },
