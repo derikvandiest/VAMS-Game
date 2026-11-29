@@ -6,7 +6,7 @@
 import aparicioPortrait from "./assets/aparicio_portrait.png";
 import noroPortrait from "./assets/norori_portrait.png";
 import gillettPortrait from "./assets/gillett_portrait.png";
-import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🔧 6th Grade Wing · Building Blocks ⭐⭐";
 const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <span class="kb-f do">DO</span> (function) + <span class="kb-f use">USE</span> (demand) + <span class="kb-f how">HOW</span> (domain).</p>`;
@@ -191,9 +191,9 @@ export const ROOM_08 = room(
         { t: "Students will complete a Venn diagram.", a: 2 },
       ],
     }),
-    match({
+    connect({
       title: "Mistake match",
-      say: "Memory Match! Pair each common mistake with an example of it.",
+      say: "Connect! Tap each common mistake, then an example of it.",
       learn: `<table><tr><th>Mistake</th><th>Weak</th><th>Fix</th></tr>
 <tr><td><b>Not measurable</b></td><td>“Students will understand…”</td><td>Observable verbs: explain, write, compare</td></tr>
 <tr><td><b>Vocabulary only</b></td><td>“Students will learn 10 words.”</td><td>Use the words <b>for a function</b> in a domain</td></tr>
@@ -208,7 +208,6 @@ export const ROOM_08 = room(
         ["Vocabulary only", "Students will learn 10 words."],
         ["Too many", "Four objectives in one lesson"],
       ],
-      cols: 4,
       after: "Spot these mistakes, and fix them with the 3 criteria.",
     }),
     build({

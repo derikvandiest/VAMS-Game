@@ -6,7 +6,7 @@
 import getisPortrait from "./assets/getis_portrait.png";
 import traePortrait from "./assets/trae_portrait.png";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, game, match, multi, order, room, sort } from "./loKit";
+import { badge, build, choose, connect, game, multi, order, room, sort } from "./loKit";
 
 const WING = "🧱 5th Grade Wing · Foundations ⭐";
 
@@ -123,9 +123,9 @@ export const ROOM_03 = room(
       ],
       after: "Pick the domain(s) that fit the <b>task</b>. You don't need all four in every objective, just across the week.",
     }),
-    match({
+    connect({
       title: "Domain & mode match",
-      say: "Memory Match! Flip two cards at a time to pair each domain or mode with what it means.",
+      say: "Connect! Tap each domain or mode, then what it means.",
       learn: `<p>The CA ELD Standards (Part I) organize language into three <b>communicative modes</b>:</p>
 <table><tr><th>Mode</th><th>What it means</th><th>Domains</th></tr>
 <tr><td><b>Collaborative</b></td><td>Engaging in dialogue <b>with others</b></td><td>Speaking + listening (and writing together)</td></tr>
@@ -140,7 +140,6 @@ export const ROOM_03 = room(
         ["🤝 Collaborative", "Talking or writing WITH others"],
         ["👀 Interpretive", "Understanding what you hear and read"],
       ],
-      cols: 4,
       after: "Domains are the HOW; modes group them by purpose: collaborative, interpretive, productive.",
     }),
     order({
@@ -162,7 +161,6 @@ export const ROOM_03 = room(
         { t: "✍️ Write", s: "the CER paragraph" },
       ],
       show: [2, 0, 3, 1],
-      cols: 4,
       after: "Listen → speak → read → write. By the time students write, they've already <b>heard, said and read</b> the language.",
     }),
     badge({
@@ -208,9 +206,9 @@ export const ROOM_04 = room(
         { t: "the frame “If ___, then ___.”", a: 1 },
       ],
     }),
-    match({
+    connect({
       title: "Task & function match",
-      say: "Memory Match! Pair each task with the function it asks for.",
+      say: "Connect! Tap each task, then the function it asks for.",
       learn: `<table><tr><th>If the task says…</th><th>The function is…</th></tr>
 <tr><td>“Why did…?” / “How does…?”</td><td><b>Explain</b></td></tr>
 <tr><td>“How are ___ and ___ alike and different?”</td><td><b>Compare</b></td></tr>
@@ -227,7 +225,6 @@ export const ROOM_04 = room(
         ["What does this graph show?", "Interpret"],
         ["Should schools start later?", "Argue"],
       ],
-      cols: 4,
       after: "The task tells you the function. Read it closely!",
     }),
     multi({

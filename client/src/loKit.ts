@@ -4,7 +4,7 @@
  *
  * Station types: sort (cards into categories), choose (one right answer), multi (tap all that apply), order (tap in
  * order), build (pick one piece per slot to assemble an objective), write (write your own, then compare with a model),
- * game (a quick-fire quiz show), match (a memory game: flip two cards, find the pairs), and the final badge.
+ * game (a quick-fire quiz show), connect (link each term to its match), and the final badge.
  *
  * Every station scores points (first-try answers earn the most); the room adds them up (shown at the top of the lesson)
  * and the badge screen shows the total and 1–3 stars.
@@ -381,23 +381,29 @@ export function game(b: Base & { prompt?: string; options?: string[]; rounds: Ar
 }
 
 /**
- * Memory Match: face-down cards; flip two at a time to find the pairs (a term and its match). A pair found with no
- * mismatch since the last one earns 100; each mismatch costs the next pair 20 (never below 40).
+ * Connect: terms on the left, their matches shuffled on the right. Tap a term, then its match: a correct link locks in
+ * with a numbered color, a wrong one shakes. Each pair linked on the first try earns 100 (+25 per streak).
  */
-export function match(b: Base & { prompt?: string; pairs: Array<[string, string]>; cols?: 3 | 4 }): Station {
-  type Card = { pair: number; side: 0 | 1; t: string };
-  const deal = (): Card[] => {
-    const cards: Card[] = b.pairs.flatMap(([a, c], i) => [{ pair: i, side: 0 as const, t: a }, { pair: i, side: 1 as const, t: c }]);
-    // a fixed shuffle (same every time, so it can be learned and tested), mixing terms and matches
-    return cards.map((c, k) => ({ c, k: (k * 7 + 3) % cards.length })).sort((x, y) => x.k - y.k).map((x) => x.c);
-  };
-  let cards = deal();
-  let found = new Set<number>();
-  let open: number[] = [];
-  let misses = 0;
-  let pts = 0;
-  let flips = 0;
+export function connect(b: Base & { prompt?: string; pairs: Array<[string, string]>; cols?: number }): Station {
   const N = b.pairs.length;
+  // a fixed shuffle of the right column (the same every time) where no match sits beside its own term
+  let seed = b.pairs.reduce((h, [l]) => (h * 31 + l.length) >>> 0, 7);
+  const rand = () => ((seed = (seed * 1103515245 + 12345) >>> 0) % 1000) / 1000;
+  let right: number[] = [];
+  for (let tries = 0; tries < 50; tries++) {
+    right = b.pairs.map((_, i) => i);
+    for (let i = N - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [right[i], right[j]] = [right[j], right[i]];
+    }
+    if (right.every((v, j) => v !== j)) break;
+  }
+  let linked = new Map<number, number>(); // left index → link number (1, 2, 3…)
+  let picked = -1; // left index picked, waiting for its match
+  let wrong = -1; // right index just tried and wrong
+  let missed = new Set<number>(); // left items that had a wrong try
+  let streak = 0;
+  let pts = 0;
   return {
     title: b.title,
     say: b.say,
@@ -405,45 +411,60 @@ export function match(b: Base & { prompt?: string; pairs: Array<[string, string]
     learnSay: b.learnSay,
     body: () => `
       ${b.prompt ? `<p class="kb-prompt">${b.prompt}</p>` : ""}
-      <div class="kg-board"><span>⭐ <b>${pts}</b> pts</span><span>🃏 pairs <b>${found.size}</b> / ${N}</span><span>Flips <b>${flips}</b></span>
-        <div class="kg-prog"><i style="width:${Math.round((found.size / N) * 100)}%"></i></div></div>
-      <div class="km-grid c${b.cols ?? 4}">
-        ${cards
-          .map((c, k) => {
-            const up = found.has(c.pair) || open.includes(k);
-            return `<button type="button" class="km-card ${found.has(c.pair) ? "found" : up ? "up" : ""} ${c.side ? "m" : "t"}" data-km2="${k}" ${up ? "disabled" : ""}>
-              ${up ? `<span>${c.t}</span>` : `<span class="km-back">?</span>`}</button>`;
+      <div class="kg-board"><span>⭐ <b>${pts}</b> pts</span><span>🔥 streak <b>${streak}</b></span><span>Linked <b>${linked.size}</b> / ${N}</span>
+        <div class="kg-prog"><i style="width:${Math.round((linked.size / N) * 100)}%"></i></div></div>
+      <div class="kc-cols">
+        <div class="kc-col">${b.pairs
+          .map(([l], i) => {
+            const n = linked.get(i);
+            return `<button type="button" class="kc-item l ${n ? `done c${n % 6}` : picked === i ? "picked" : ""}" data-kcl="${i}" ${n ? "disabled" : ""}>${n ? `<b class="kc-n">${n}</b>` : ""}<span>${l}</span></button>`;
           })
-          .join("")}
+          .join("")}</div>
+        <div class="kc-col">${right
+          .map((i) => {
+            const n = linked.get(i);
+            return `<button type="button" class="kc-item r ${n ? `done c${n % 6}` : wrong === i ? "wrong" : ""}" data-kcr="${i}" ${n || picked < 0 ? "disabled" : ""}>${n ? `<b class="kc-n">${n}</b>` : ""}<span>${b.pairs[i][1]}</span></button>`;
+          })
+          .join("")}</div>
       </div>
-      ${found.size === N ? tip(b.after ?? "All pairs found!") : open.length === 2 ? `<p class="el-no">Not a pair. Remember where they were!</p>` : ""}`,
-    wire: (root) =>
-      root.querySelectorAll<HTMLElement>("[data-km2]").forEach((el) =>
+      ${linked.size === N ? tip(b.after ?? "All linked!") : picked < 0 ? `<p class="kc-hint">Tap a card on the left, then its match on the right.</p>` : `<p class="kc-hint">Now tap its match on the right →</p>`}`,
+    wire: (root) => {
+      root.querySelectorAll<HTMLElement>("[data-kcl]").forEach((el) =>
         el.addEventListener("click", () => {
-          const k = Number(el.dataset.km2);
-          if (open.length === 2) open = []; // a mismatched pair turns back over on the next flip
-          open.push(k);
-          flips += 1;
-          if (open.length === 2) {
-            const [x, y] = open.map((i) => cards[i]);
-            if (x.pair === y.pair) {
-              found.add(x.pair);
-              pts += Math.max(40, 100 - misses * 20);
-              misses = 0;
-              open = [];
-            } else misses += 1;
+          picked = Number(el.dataset.kcl);
+          wrong = -1;
+          rerender();
+        })
+      );
+      root.querySelectorAll<HTMLElement>("[data-kcr]").forEach((el) =>
+        el.addEventListener("click", () => {
+          const r = Number(el.dataset.kcr);
+          if (picked < 0) return;
+          if (r === picked) {
+            linked.set(picked, linked.size + 1);
+            if (!missed.has(picked)) {
+              streak += 1;
+              pts += 100 + 25 * (streak - 1);
+            }
+            picked = -1;
+            wrong = -1;
+          } else {
+            wrong = r;
+            missed.add(picked);
+            streak = 0;
           }
           rerender();
         })
-      ),
-    ready: () => found.size === N,
-    need: b.need ?? "Find every pair",
-    points: () => [pts, N * 100],
+      );
+    },
+    ready: () => linked.size === N,
+    need: b.need ?? "Link every pair",
+    points: () => [pts, N * 100 + (25 * N * (N - 1)) / 2],
     reset: () => {
-      cards = deal();
-      found = new Set();
-      open = [];
-      misses = pts = flips = 0;
+      linked = new Map();
+      picked = wrong = -1;
+      missed = new Set();
+      streak = pts = 0;
     },
   };
 }

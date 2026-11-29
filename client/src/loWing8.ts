@@ -5,7 +5,7 @@
 import kurisuPortrait from "./assets/kurisu_portrait.png";
 import ramirezPortrait from "./assets/ramirez_portrait.png";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🏆 8th Grade Wing · Mastery ⭐⭐⭐⭐";
 
@@ -123,9 +123,9 @@ export const ROOM_14 = room(
       show: [3, 1, 0, 2],
       cols: 4,
     }),
-    match({
+    connect({
       title: "Routine match",
-      say: "Memory Match! Pair each talk routine with how it works.",
+      say: "Connect! Tap each talk routine, then how it works.",
       learn: `<table><tr><th>Routine</th><th>How it works</th><th>Best for</th></tr>
 <tr><td><b>MLR1 Stronger &amp; Clearer</b></td><td>Write → share with 2–3 partners → revise</td><td>explain, justify</td></tr>
 <tr><td><b>MLR4 Information Gap</b></td><td>Partners hold different information and <b>must</b> ask and explain</td><td>ask/answer, describe</td></tr>
@@ -140,7 +140,6 @@ export const ROOM_14 = room(
         ["MLR7 Compare & Connect", "Compare two strategies"],
         ["Structured debate", "Argue with pro/con roles"],
       ],
-      cols: 4,
       after: "Pick routines where students can't finish without the target language.",
     }),
     game({
@@ -182,9 +181,9 @@ export const ROOM_14 = room(
 export const ROOM_15 = room(
   { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · with Mr. Ramirez`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
   [
-    match({
+    connect({
       title: "Evidence match",
-      say: "Memory Match! Pair each objective with the best evidence to collect.",
+      say: "Connect! Tap each objective, then the best evidence to collect.",
       learn: `<p>Match the evidence to the <b>domain</b> and the <b>timing</b>:</p>
 <table><tr><th>Check</th><th>Good for</th></tr>
 <tr><td><b>Listening checklist</b> (teacher or co-teacher)</td><td>Speaking, during partner talk</td></tr>
@@ -198,7 +197,6 @@ export const ROOM_15 = room(
         ["Compare in a group discussion", "Recording or observation notes"],
         ["Summarize while reading", "Gist statements + summary"],
       ],
-      cols: 4,
       after: "Plan the evidence before the lesson, matched to the domain.",
     }),
     build({

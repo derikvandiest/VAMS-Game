@@ -6,7 +6,7 @@
 import martinezPortrait from "./assets/martinez_portrait.png";
 import somozaPortrait from "./assets/somoza_portrait.png";
 import bakooPortrait from "./assets/bakoo_portrait.png";
-import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 
@@ -213,9 +213,9 @@ export const ROOM_11 = room(
         { t: "Students will sequence the steps of photosynthesis using picture cards and <i>first, then, finally</i>, orally with a partner.", a: 0 },
       ],
     }),
-    match({
+    connect({
       title: "Learner & support match",
-      say: "Memory Match! Pair each learner with the support that helps most.",
+      say: "Connect! Tap each learner, then the support that helps most.",
       learn: `<table><tr><th>Profile</th><th>What helps</th></tr>
 <tr><td><b>Newcomer, literate in L1</b></td><td>L1 texts and glossaries, cognates, a same-language partner; content stays grade-level</td></tr>
 <tr><td><b>Interrupted schooling (SIFE)</b></td><td>Visuals, realia, manipulatives, oral first; foundational literacy <b>alongside</b> grade-level content</td></tr>
@@ -229,7 +229,6 @@ export const ROOM_11 = room(
         ["EL with an IEP", "ELD supports + IEP accommodations"],
         ["Recently reclassified", "Light support, 4-year monitoring"],
       ],
-      cols: 4,
       after: "“EL” isn't one group: match the support to the learner.",
     }),
     badge({
