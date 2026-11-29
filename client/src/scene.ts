@@ -7108,6 +7108,8 @@ export function startPlaceholderScene(
       ["community-handout", "Mr. Martinez's handout"],
       ["iep-handout", "Ms. Williams's handout"],
       ["coteach-handout", "Ms. Roldan's handout"],
+      ["eld-standards-handout", "Mr. Guerrero's handout"],
+      ["eld5-standards-handout", "Mrs. Nayfeld's handout"],
     ];
     const have = throwable.filter(([id]) => countItem(id) > 0);
     showDialog(
@@ -8269,7 +8271,7 @@ export function startPlaceholderScene(
           setTimeout(() => showDialog({ name: n.def.profile.name, title: n.def.profile.title, portrait: n.def.portrait }, { start: "r", nodes: { r: { paragraphs: [msg[r]], options: [{ label: es ? "¡Gracias!" : "Thanks!" }] } } }), 0);
         }
         // Mr. Martinez hands out his Community Schools handout (it goes in the backpack)
-        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout" || event === "give-eld-handout") {
+        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout" || event === "give-eld-handout" || event === "give-eld5-handout") {
           const r =
             event === "give-iep-handout"
               ? takeHandout("iep-handout", "Ms. Williams's")
@@ -8277,6 +8279,8 @@ export function startPlaceholderScene(
                 ? takeHandout("coteach-handout", "Ms. Roldan's")
                 : event === "give-eld-handout"
                   ? takeHandout("eld-standards-handout", "Mr. Guerrero's")
+                  : event === "give-eld5-handout"
+                    ? takeHandout("eld5-standards-handout", "Mrs. Nayfeld's")
                   : takeHandout();
           const why =
             r === "no-backpack"
@@ -10983,6 +10987,8 @@ export function startPlaceholderScene(
     openAssignment: () => openAssignment(),
     /** Testing aid: put on a backpack (as if taken from the hooks in the MPR) */
     equipBackpack: (color = "#1f2937") => equipBackpack(color),
+    /** Testing aid: receive a handout, as if a staff member gave it */
+    takeHandout: (id: string, from = "A staff member's") => takeHandout(id, from),
     setPlayer: (x: number, z: number, y?: number) => { player.position.x = x; player.position.z = z; if (y !== undefined) player.position.y = y; },
     setCamera: (angle: number, elev: number, dist: number) => { camAngle = angle; camElevation = elev; camDistance = dist; },
     setPlayerVisible: (v: boolean) => { player.visible = v; },

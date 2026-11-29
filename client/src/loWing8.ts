@@ -16,7 +16,7 @@ export const ROOM_13 = room(
   {
     roomId: "8th-csun-english",
     title: "Make It Visible",
-    kicker: `${WING} · Room 13 of 16 · Ms. Rae's class (substitute today)`,
+    kicker: `${WING} · Ms. Rae's class (substitute today)`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -104,7 +104,7 @@ export const ROOM_13 = room(
       say: "Great work! I'll let Ms. Rae know you stopped by. Student-friendly, visual, and revisited: that's how objectives come alive.",
       icon: "🔦",
       name: "Visibility Pro",
-      sub: "Room 13 · Make It Visible",
+      sub: "Make It Visible",
       html: `<ul class="lo-takeaways">
 <li>Turn objectives into <b>“I can” / “We are learning to”</b> statements, and keep the target language.</li>
 <li><b>Success criteria</b> (product, process, language) show what success looks and sounds like; co-create them.</li>
@@ -119,7 +119,7 @@ export const ROOM_13 = room(
 // Room 14: Teach to the Objective (Mr. Kurisu, 8th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_14 = room(
-  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: `${WING} · Room 14 of 16 · with Mr. Kurisu`, teacher: "Mr. Kurisu", portrait: kurisuPortrait },
+  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: `${WING} · with Mr. Kurisu`, teacher: "Mr. Kurisu", portrait: kurisuPortrait },
   [
     order({
       title: "The language cycle",
@@ -202,7 +202,7 @@ export const ROOM_14 = room(
       say: "Awesome! Practice makes the objective real. Model it, guide it, and give students a reason to use the language.",
       icon: "🏋️",
       name: "Practice Designer",
-      sub: "Room 14 · Teach to the Objective",
+      sub: "Teach to the Objective",
       html: `<ul class="lo-takeaways">
 <li><b>Model → guide → partners → independent</b>, with talk before writing.</li>
 <li>Choose routines (MLRs, debates, Think-Pair-Share) where the language is <b>essential</b>.</li>
@@ -217,7 +217,7 @@ export const ROOM_14 = room(
 // Room 15: Assess the Objective (Mr. Ramirez, 8th LMU)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_15 = room(
-  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · Room 15 of 16 · with Mr. Ramirez`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
+  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · with Mr. Ramirez`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
   [
     sort({
       title: "Evidence planner",
@@ -294,7 +294,7 @@ export const ROOM_15 = room(
       say: "Excellent! Plan the evidence first, grade the content, coach the language, and use what you learn to plan tomorrow.",
       icon: "📝",
       name: "Evidence Expert",
-      sub: "Room 15 · Assess the Objective",
+      sub: "Assess the Objective",
       html: `<ul class="lo-takeaways">
 <li><b>Plan the evidence first</b>, matched to the domain.</li>
 <li>Use a <b>two-row rubric</b>: grade the content, coach the language.</li>
@@ -312,7 +312,7 @@ export const ROOM_16 = room(
   {
     roomId: "8th-usc-science",
     title: "Objectives Over Time & the Capstone",
-    kicker: `${WING} · Room 16 of 16 · Mr. Drori's class (substitute today)`,
+    kicker: `${WING} · Mr. Drori's class (substitute today)`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -399,7 +399,7 @@ export const ROOM_16 = room(
       say: "Congratulations! I'll let Mr. Drori know. You've reached the top of the Learning Objectives campus. Plan with language development in mind!",
       icon: "🏆",
       name: "Objective Architect",
-      sub: "Room 16 · Objectives Over Time & the Capstone",
+      sub: "Objectives Over Time & the Capstone",
       html: `<ul class="lo-takeaways">
 <li><b>Build language across units</b>: describe → explain → argue, oral → written.</li>
 <li><b>Integrated + designated ELD</b> reinforce each other.</li>

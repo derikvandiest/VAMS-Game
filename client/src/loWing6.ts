@@ -15,7 +15,7 @@ const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <s
 // Room 5: Language Demands I: Words (Ms. Aparicio, 6th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_05 = room(
-  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · Rooms 5 & 6 · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
+  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
   [
     sort({
       title: "Word sort",
@@ -175,7 +175,7 @@ export const ROOM_05 = room(
       say: "Fantastic! Words + sentences + discourse: your Language Demand Toolkit is complete.",
       icon: "🧰",
       name: "Language Demand Expert",
-      sub: "Rooms 5 & 6 · Language Demands: Words, Sentences & Discourse",
+      sub: "Language Demands: Words, Sentences & Discourse",
       html: `<ul class="lo-takeaways">
 <li>The <b>language demand</b> is the language students need to <b>USE</b>, at three levels: <b>words, sentences, discourse</b>.</li>
 <li>Teach the essential <b>3–5 words</b> in depth, with cognates and word parts; watch for multiple meanings.</li>
@@ -190,7 +190,7 @@ export const ROOM_05 = room(
 // Room 7: The Formula: DO + USE + HOW (Mr. Norori, 6th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_07 = room(
-  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · Room 7 of 16 · with Mr. Norori`, teacher: "Mr. Norori", portrait: noroPortrait },
+  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · with Mr. Norori`, teacher: "Mr. Norori", portrait: noroPortrait },
   [
     sort({
       title: "Name that piece",
@@ -268,7 +268,7 @@ export const ROOM_07 = room(
       say: "Awesome! DO + USE + HOW is a planning tool, not a chore: it makes you plan the language.",
       icon: "🧮",
       name: "Formula Builder",
-      sub: "Room 7 · The Formula: DO + USE + HOW",
+      sub: "The Formula: DO + USE + HOW",
       html: `<div class="kb-ex" style="font-size:16px;text-align:center">Students will <span class="kb-f do">[DO]</span> + <span class="kb-f use">[USE]</span> + <span class="kb-f how">[HOW]</span></div>
 <ul class="lo-takeaways"><li><b>DO</b> = function · <b>USE</b> = demand · <b>HOW</b> = domain.</li>
 <li>The pieces must <b>fit the task and each other</b>.</li>
@@ -283,7 +283,7 @@ export const ROOM_07 = room(
 // Room 8: The Quality Check (Ms. Gillett, 6th USC)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_08 = room(
-  { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · Room 8 of 16 · with Ms. Gillett`, teacher: "Ms. Gillett", portrait: gillettPortrait },
+  { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · with Ms. Gillett`, teacher: "Ms. Gillett", portrait: gillettPortrait },
   [
     sort({
       title: "The inspector's desk",
@@ -356,7 +356,7 @@ export const ROOM_08 = room(
       say: "Wonderful! Specific, observable, aligned: that's a strong objective. Check your curriculum's objectives too!",
       icon: "✅",
       name: "Quality Inspector",
-      sub: "Room 8 · The Quality Check",
+      sub: "The Quality Check",
       html: `<ul class="lo-takeaways">
 <li><b>3 criteria:</b> connects to the task (function) · names the language (demand) · real chances to use it (domain).</li>
 <li>Watch for activities, content only, vague demands, unmeasurable verbs, too many objectives and misalignment.</li>

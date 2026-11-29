@@ -84,6 +84,13 @@
       "stack": 1
     },
     {
+      "id": "eld5-standards-handout",
+      "name": "CA ELD Standards at a Glance (Grade 5)",
+      "icon": "📙",
+      "description": "Mrs. Nayfeld's quick reference: every CA ELD standard for grade 5 at the Emerging, Expanding and Bridging levels. Click it to read it (you can print it or save it as a PDF).",
+      "stack": 1
+    },
+    {
       "id": "burrito",
       "name": "Burrito",
       "icon": "🌯",

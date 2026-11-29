@@ -17,7 +17,7 @@ export const ROOM_02 = room(
   {
     roomId: "5th-lmu-math",
     title: "Content vs. Language Objectives",
-    kicker: `${WING} · Room 2 of 16 · Ms. Bautista's class (substitute today)`,
+    kicker: `${WING} · Ms. Bautista's class (substitute today)`,
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -84,7 +84,7 @@ export const ROOM_02 = room(
       say: "Great work! I'll let Ms. Bautista know you stopped by. Content is WHAT, language is HOW, and they work together.",
       icon: "🗂️",
       name: "Objective Sorter",
-      sub: "Room 2 · Content vs. Language Objectives",
+      sub: "Content vs. Language Objectives",
       html: `<ul class="lo-takeaways">
 <li><b>Content objective = WHAT</b> students learn. <b>Language objective = HOW</b> they use language to learn or show it.</li>
 <li>Objectives describe <b>learning</b>, not activities.</li>
@@ -99,12 +99,12 @@ export const ROOM_02 = room(
 // Room 3: The Four Domains (+1) (Ms. Getis, 5th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_03 = room(
-  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · Room 3 of 16 · with Ms. Getis`, teacher: "Ms. Getis", portrait: getisPortrait },
+  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · with Ms. Getis`, teacher: "Ms. Getis", portrait: getisPortrait },
   [
     sort({
       title: "The domain wall",
       say: "The domain is the HOW of a language objective. Which domain does each task use most?",
-      learnSay: "Hi, welcome to Room 3! I teach 5th grade English. The domain is HOW students use language. Here are the four, plus one.",
+      learnSay: "Hi, welcome! I teach 5th grade English. The domain is HOW students use language. Here are the four, plus one.",
       learn: `<table><tr><th>Domain</th><th>Type</th><th>In class</th><th>MLL tip</th></tr>
 <tr><td>👂 <b>Listening</b></td><td>Receptive</td><td>Mini-lectures, videos, directions</td><td>Visuals, “listen for” tasks</td></tr>
 <tr><td>🗣️ <b>Speaking</b></td><td>Productive</td><td>Partner talk, debates, presentations</td><td>Frames, wait time, rehearsal</td></tr>
@@ -188,7 +188,7 @@ export const ROOM_03 = room(
       say: "Wonderful work! Choosing the domain shapes the whole lesson: the scaffolds, the talk, and the final product.",
       icon: "🧭",
       name: "Domain Navigator",
-      sub: "Room 3 · The Four Domains (+1)",
+      sub: "The Four Domains (+1)",
       html: `<ul class="lo-takeaways">
 <li>Domains are the <b>HOW</b>: listening, speaking, reading, writing, plus translanguaging.</li>
 <li>They connect to California's <b>modes</b>: collaborative, interpretive, productive.</li>
@@ -204,7 +204,7 @@ export const ROOM_03 = room(
 // ---------------------------------------------------------------------------------------------------------------
 const FUNCS = ["Explain", "Compare", "Predict", "Sequence", "Summarize", "Argue", "Interpret"];
 export const ROOM_04 = room(
-  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · Room 4 of 16 · Mrs. Trae's class`, teacher: "Mrs. Trae", portrait: traePortrait },
+  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · Mrs. Trae's class`, teacher: "Mrs. Trae", portrait: traePortrait },
   [
     sort({
       title: "Function or demand?",
@@ -297,7 +297,7 @@ export const ROOM_04 = room(
       say: "Great job! I'll check in when I'm back. Keep your Function Card Deck handy whenever you plan a lesson!",
       icon: "📇",
       name: "Function Finder",
-      sub: "Room 4 · Language Functions: What Students DO",
+      sub: "Language Functions: What Students DO",
       html: `<div class="kb-deck">
 <div><b>Describe</b> has, looks like</div><div><b>Explain</b> because, so</div><div><b>Compare</b> both, whereas</div><div><b>Analyze</b> is related to</div>
 <div><b>Argue</b> I claim, according to</div><div><b>Justify</b> the evidence shows</div><div><b>Predict</b> if…then, will</div><div><b>Summarize</b> mostly about</div>

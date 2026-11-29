@@ -3703,3 +3703,9 @@ button.al-read:hover { background: #ede9fe; }
 .lo-learn .ls-ladder > div { padding: 4px 8px; border-radius: 6px; background: #f8fafc; }
 .lo-learn .ls-ladder .h { font-weight: 900; text-align: center; }
 .lo-learn .ls-ladder .e { background: #fef3c7; } .lo-learn .ls-ladder .x { background: #dbeafe; } .lo-learn .ls-ladder .b { background: #dcfce7; }
+/* Mrs. Nayfeld's grade 5 version: a warm orange */
+.ho-eld5 .ho-head { background: linear-gradient(135deg, #c2410c, #b45309); }
+.ho-eld5 .eg-mode td { background: #9a3412; }
+.ho-eld5 .eg-table tbody th span { background: #c2410c; }
+.ho-eld5 .eg-part { color: #9a3412; border-bottom-color: #fed7aa; }
+.ho-eld5 .eg-key > div { background: #fff7ed; border-color: #fed7aa; }

@@ -14,7 +14,7 @@ const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 // Room 9: Plan Backward: The Exemplar Response (Ms. Martinez, 7th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_09 = room(
-  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: `${WING} · Room 9 of 16 · with Ms. Martinez`, teacher: "Ms. Martinez", portrait: martinezPortrait },
+  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: `${WING} · with Ms. Martinez`, teacher: "Ms. Martinez", portrait: martinezPortrait },
   [
     order({
       title: "Let's try it",
@@ -96,7 +96,7 @@ export const ROOM_09 = room(
       say: "Excellent! Write the exemplar first, and keep your Heart Student in mind. Your curriculum's notes and Unit Map help too.",
       icon: "🔙",
       name: "Backward Planner",
-      sub: "Room 9 · Plan Backward: The Exemplar Response",
+      sub: "Plan Backward: The Exemplar Response",
       html: `<ul class="lo-takeaways">
 <li><b>Write the exemplar first</b>: it shows you the language students need.</li>
 <li>Plan for your <b>MLL Heart Student</b>, a real student, not an average.</li>
@@ -116,7 +116,7 @@ const MODES = `<div class="ls-modes">
 <div class="ls-p"><b>🎤 C. Productive</b>creating our own speech and writing<ol start="9"><li>Presenting</li><li>Writing</li><li>Justifying &amp; arguing</li><li>Selecting language resources</li></ol></div></div>`;
 
 export const ROOM_10 = room(
-  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · Room 10 of 16 · with Mr. Somoza`, teacher: "Mr. Somoza", portrait: somozaPortrait },
+  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · with Mr. Somoza`, teacher: "Mr. Somoza", portrait: somozaPortrait },
   [
     game({
       title: "Game 1: Mode Match",
@@ -177,36 +177,16 @@ ${MODES}
       ],
       after: "Same rigorous thinking at every level. Plan the <b>support</b> (frames, word banks, partners) to match each level.",
     }),
-    game({
-      title: "Game 4: Which ELD is it?",
-      say: "Final game! Is each moment integrated ELD or designated ELD, the way we do it here?",
-      learn: `<table><tr><th></th><th>Integrated ELD</th><th>Designated ELD</th></tr>
-<tr><td><b>Where</b></td><td>Every content class, all day</td><td>Our ELD classes: a protected time</td></tr>
-<tr><td><b>Focus</b></td><td>Content standards, with the ELD standards in tandem</td><td>The <b>ELD standards</b>: how English works</td></tr>
-<tr><td><b>Content</b></td><td>The class's own subject (science, math, history…)</td><td>Our <b>ELD curriculum</b>: <b>National Geographic Lift</b> stories, articles and vocabulary</td></tr></table>
-<p><b>Our designated ELD classes:</b> Intermediate ELD (levels 1–2), Advanced ELD (level 3), and support ELD on Wednesdays focused on reading comprehension. All of them use <b>Lift</b>, not content from other subjects.</p>
-<div class="lo-key">Every English learner gets <b>both</b>, every day. One never replaces the other.</div>`,
-      options: ["Integrated ELD", "Designated ELD"],
-      rounds: [
-        { t: "In science, students explain energy flow using <i>as a result</i>", a: 0, why: "A content class with a language objective: integrated." },
-        { t: "In Advanced ELD, students practice inference verbs with a Lift short story", a: 1, why: "The ELD class, with Lift content: designated." },
-        { t: "In math, students justify answers with “I know ___ because ___”", a: 0, why: "Math content with language support: integrated." },
-        { t: "In Intermediate ELD, students learn the Lift unit's vocabulary and use it in frames", a: 1, why: "Designated ELD with our curriculum." },
-        { t: "In Wednesday support ELD, students practice reading comprehension with a Lift text", a: 1, why: "Designated: our reading comprehension focus." },
-        { t: "In history, students analyze a primary source using “The author suggests…”", a: 0, why: "History content with language support: integrated." },
-      ],
-    }),
     badge({
       title: "You're a Standards Champion!",
-      say: "WOW! Four games, and you crushed them! Same rigor, different support: that's what the ELD Standards are all about. Here we go!",
+      say: "WOW! Three games, and you crushed them! Same rigor, different support: that's what the ELD Standards are all about. Here we go!",
       icon: "🏅",
       name: "Standards Champion",
-      sub: "Room 10 · Anchoring Objectives in the CA ELD Standards",
+      sub: "Anchoring Objectives in the CA ELD Standards",
       html: `<ul class="lo-takeaways">
 <li><b>Part I</b> = what students do with language, in 3 modes: <b>collaborative, interpretive, productive</b> (12 standards).</li>
 <li><b>Part II</b> = how English works: structuring texts, expanding ideas, connecting ideas.</li>
-<li>Every standard has <b>Emerging, Expanding, Bridging</b> levels: same rigor, different support.</li>
-<li><b>Integrated ELD</b> happens in every class; <b>designated ELD</b> is our ELD classes, using <b>Lift</b>.</li></ul>
+<li>Every standard has <b>Emerging, Expanding, Bridging</b> levels: same rigor, different support.</li></ul>
 <p class="lo-tip"><b>Try it:</b> name the Part I and Part II standards behind one of your objectives. Want a quick reference? Ask Mr. Guerrero for his CA ELD Standards handout!</p>`,
     }),
   ]
@@ -216,7 +196,7 @@ ${MODES}
 // Room 11: One Objective, Every Learner (Ms. Bakoo, 7th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_11 = room(
-  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: `${WING} · Room 11 of 16 · with Ms. Bakoo`, teacher: "Ms. Bakoo", portrait: bakooPortrait },
+  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: `${WING} · with Ms. Bakoo`, teacher: "Ms. Bakoo", portrait: bakooPortrait },
   [
     sort({
       title: "The proficiency ladder",
@@ -299,7 +279,7 @@ export const ROOM_11 = room(
       say: "Wonderful! One rigorous goal, many supports. And remember to fade the supports as students grow.",
       icon: "📏",
       name: "Ladder Builder",
-      sub: "Room 11 · One Objective, Every Learner",
+      sub: "One Objective, Every Learner",
       html: `<ul class="lo-takeaways">
 <li><b>One rigorous goal, many supports.</b> Amplify, don't simplify.</li>
 <li>Differentiate with <b>tiered objectives</b> or <b>one objective + tiered supports</b>.</li>
@@ -314,7 +294,7 @@ export const ROOM_11 = room(
 // Room 12: Objectives Across the Content Areas (Mrs. Weber, 7th USC)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_12 = room(
-  { roomId: "7th-usc-english", title: "Objectives Across the Content Areas", kicker: `${WING} · Room 12 of 16 · with Mrs. Weber`, teacher: "Mrs. Weber", portrait: weberPortrait },
+  { roomId: "7th-usc-english", title: "Objectives Across the Content Areas", kicker: `${WING} · with Mrs. Weber`, teacher: "Mrs. Weber", portrait: weberPortrait },
   [
     sort({
       title: "Trap finder",
@@ -385,7 +365,7 @@ export const ROOM_12 = room(
       say: "Fantastic! Every subject has its own language, and every teacher is a language teacher.",
       icon: "🔗",
       name: "Content Connector",
-      sub: "Room 12 · Objectives Across the Content Areas",
+      sub: "Objectives Across the Content Areas",
       html: `<ul class="lo-takeaways">
 <li><b>Every subject has its own language</b>: functions, demands and traps.</li>
 <li>Use the <b>formula</b> with your subject's functions and demands.</li>
