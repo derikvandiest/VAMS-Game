@@ -1,6 +1,7 @@
 /**
  * The interactive classroom lessons (a few quick stations a teacher walks the player through, then the assignment is
- * complete). Each lesson (lessonObjectives.ts, lessonGrading.ts, ...) is a LessonDef; lessons.ts lists them by room.
+ * complete). Each lesson is a LessonDef (the 16 Learning Objectives rooms: loWing5.ts … loWing8.ts, built with
+ * loKit.ts); lessons.ts lists them by room.
  */
 
 export interface LessonStep {

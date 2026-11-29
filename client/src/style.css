@@ -3603,3 +3603,46 @@ button.al-read:hover { background: #ede9fe; }
 .lo-tryrow { display: flex; justify-content: flex-end; margin-top: 12px; }
 .lo-try-it { border: 0; border-radius: 10px; background: #4f46e5; color: #fff; font-weight: 800; font-size: 14px; padding: 9px 18px; cursor: pointer; }
 .lo-try-it:hover { background: #4338ca; }
+
+/* --- Learning Objectives rooms: the activity kit (loKit.ts) --- */
+.kb-prompt { margin: 0 0 8px; font-size: 14.5px; }
+.kb-prompt .kb-task { display: block; background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 10px; padding: 8px 14px; margin-top: 6px; font-size: 15px; }
+.kb-grid { display: grid; gap: 8px; }
+.kb-grid.c1 { grid-template-columns: 1fr; }
+.kb-grid.c2 { grid-template-columns: 1fr 1fr; }
+.kb-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+.kb-grid.c4 { grid-template-columns: repeat(4, 1fr); }
+.kb-grid.c5 { grid-template-columns: repeat(5, 1fr); }
+.kb-grid .lo-card { padding: 8px 12px; gap: 5px; }
+.kb-grid .lo-card p { font-size: 14px; }
+.kb-tap { display: flex; flex-direction: column; gap: 3px; text-align: left; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 700; color: #1f2937; cursor: pointer; }
+.kb-tap:hover { border-color: #6366f1; }
+.kb-tap.good { background: #f0fdf4; border-color: #22c55e; cursor: default; }
+.kb-tap.bad { background: #fef2f2; border-color: #fca5a5; cursor: default; }
+.kb-tap small { font-weight: 500; font-size: 12.5px; color: #475569; }
+.kb-grid .mp-strat { padding: 10px 8px; font-size: 13.5px; }
+.kb-grid .mp-strat.on { padding-top: 30px; }
+.kb-build { display: flex; flex-direction: column; gap: 6px; }
+.kb-slot { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 4px 10px; background: #fff; border: 2px solid #e5e7eb; border-radius: 12px; padding: 6px 10px; }
+.kb-slot.good { border-color: #22c55e; background: #f0fdf4; }
+.kb-slot.bad { border-color: #fca5a5; }
+.kb-slot small { grid-column: 2; }
+.kb-slotname { font-weight: 900; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #3730a3; }
+.kb-opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.kb-opts button { border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 8px; padding: 4px 9px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.kb-opts button.on { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.kb-result { margin-top: 8px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 8px 14px; font-size: 14.5px; }
+.kb-result.good { background: #ecfdf5; border: 1px solid #86efac; }
+.kb-result i { color: #94a3b8; }
+.kb-write { display: block; width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14.5px; background: #fff; color: #1f2937; resize: vertical; }
+.kb-model { margin-top: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 8px 14px; font-size: 14px; }
+.kb-model p { margin: 4px 0; }
+.kb-model ul { margin: 4px 0; padding-left: 20px; }
+.lo-learn .kb-ex { background: #f8fafc; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 14px; }
+.lo-learn .kb-f { display: inline-block; border-radius: 6px; padding: 0 6px; font-weight: 800; }
+.kb-f.do { background: #dbeafe; color: #1e40af; } .kb-f.use { background: #fef3c7; color: #92400e; } .kb-f.how { background: #dcfce7; color: #166534; }
+.lo-learn .kb-rev, .kb-rev { margin: 0 0 6px; font-size: 13.5px; color: #475569; }
+.kb-deck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0 4px; }
+.kb-deck > div { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 4px 8px; font-size: 12px; color: #475569; display: flex; flex-direction: column; }
+.kb-deck b { color: #3730a3; font-size: 13px; }
+.lo-reveal a, .lo-tip a { color: #1d4ed8; font-weight: 700; }

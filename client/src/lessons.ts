@@ -1,21 +1,18 @@
-/** The interactive lessons, by classroom (see lessonEngine.ts) */
+/**
+ * The interactive lessons, by classroom (see lessonEngine.ts). All 16 homerooms are the "Learning Objectives campus"
+ * (assets/Learning-Objectives-16-Room-Game-Blueprint.md): Rooms 1–4 in the 5th grade wing (foundations) up to
+ * Rooms 13–16 in the 8th grade wing (mastery). Every room is open from the start (free roam).
+ */
 import { openLessonDef, type LessonDef } from "./lessonEngine";
-import { OBJECTIVES_LESSON } from "./lessonObjectives";
-import { GRADING_LESSON } from "./lessonGrading";
-import { ALGEBRA_LESSON } from "./lessonAlgebra";
-import { ORGANIZERS_LESSON } from "./lessonOrganizers";
-import { MANIPULATIVES_LESSON } from "./lessonManipulatives";
-import { ELPAC_LESSON } from "./lessonElpac";
-import { MATH_PRACTICES_LESSON } from "./lessonMathPractices";
-import { READING_LESSON } from "./lessonReading";
-import { LTEL_LESSON } from "./lessonLtel";
-import { DELD_LESSON } from "./lessonDeld";
-import { MS_MATH_LESSON } from "./lessonMsMath";
-import { TRANSLANGUAGING_LESSON } from "./lessonTranslanguaging";
+import { ROOM_01, ROOM_02, ROOM_03, ROOM_04 } from "./loWing5";
+import { ROOM_05, ROOM_06, ROOM_07, ROOM_08 } from "./loWing6";
+import { ROOM_09, ROOM_10, ROOM_11, ROOM_12 } from "./loWing7";
+import { ROOM_13, ROOM_14, ROOM_15, ROOM_16 } from "./loWing8";
 
 export { isLessonOpen, closeLesson } from "./lessonEngine";
 
-const LESSONS: Record<string, LessonDef> = Object.fromEntries([OBJECTIVES_LESSON, GRADING_LESSON, ALGEBRA_LESSON, ORGANIZERS_LESSON, MANIPULATIVES_LESSON, ELPAC_LESSON, MATH_PRACTICES_LESSON, READING_LESSON, LTEL_LESSON, DELD_LESSON, MS_MATH_LESSON, TRANSLANGUAGING_LESSON].map((l) => [l.roomId, l]));
+const ROOMS = [ROOM_01, ROOM_02, ROOM_03, ROOM_04, ROOM_05, ROOM_06, ROOM_07, ROOM_08, ROOM_09, ROOM_10, ROOM_11, ROOM_12, ROOM_13, ROOM_14, ROOM_15, ROOM_16];
+const LESSONS: Record<string, LessonDef> = Object.fromEntries(ROOMS.map((l) => [l.roomId, l]));
 
 /** The topic of a room's assignment (its lesson's title), if it has one yet */
 export function lessonTitle(roomId: string): string | undefined {
