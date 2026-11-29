@@ -5,10 +5,10 @@
  */
 import getisPortrait from "./assets/getis_portrait.png";
 import traePortrait from "./assets/trae_portrait.png";
+import { assignmentKicker } from "./lessonEngine";
 import { SUB_PORTRAIT } from "./substitute";
 import { badge, build, choose, connect, game, multi, order, room, sort } from "./loKit";
 
-const WING = "🧱 5th Grade Wing · Foundations ⭐";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 2: Content vs. Language Objectives (substitute for Ms. Bautista, 5th LMU, on the Chromebooks)
@@ -17,7 +17,7 @@ export const ROOM_02 = room(
   {
     roomId: "5th-lmu-math",
     title: "Content vs. Language Objectives",
-    kicker: `${WING} · facilitated by Mr. Van Diest`,
+    kicker: assignmentKicker(5),
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -99,7 +99,7 @@ export const ROOM_02 = room(
 // Room 3: The Four Domains (+1) (Ms. Getis, 5th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_03 = room(
-  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Getis", portrait: getisPortrait },
+  { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: assignmentKicker(5), teacher: "Ms. Getis", portrait: getisPortrait },
   [
     game({
       title: "The domain wall",
@@ -184,7 +184,7 @@ export const ROOM_03 = room(
 // ---------------------------------------------------------------------------------------------------------------
 const FUNCS = ["Explain", "Compare", "Predict", "Sequence", "Summarize", "Argue", "Interpret"];
 export const ROOM_04 = room(
-  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mrs. Trae", portrait: traePortrait },
+  { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: assignmentKicker(5), teacher: "Mrs. Trae", portrait: traePortrait },
   [
     game({
       title: "Function or demand?",

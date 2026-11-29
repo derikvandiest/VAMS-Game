@@ -9,7 +9,7 @@
  * completes the assignment.
  */
 import blessingPortrait from "./assets/blessing_portrait.png";
-import { esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
+import { assignmentKicker, esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
 
 const fresh = () => ({
   organized: false,
@@ -175,7 +175,7 @@ const STEPS: LessonStep[] = [
     say:
       "Wonderful! Remember, the organizer isn't the final product. It's the bridge from thinking to talking to writing. And please don't grade the neatness or spelling: it's evidence of thinking.",
     body: () => `
-      <div class="lo-badge"><span>🗺️</span><div><b>Master Mapmaker</b><small>Graphic Organizers for MLLs · ELD PD with Ms. Blessing</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
+      <div class="lo-badge"><span>🗺️</span><div><b>Master Mapmaker</b><small>Graphic Organizers for MLLs</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <div class="go-route"><span>📖 Read</span>→<span>🗺️ Organize</span>→<span>🗣️ Talk it through with frames</span>→<span>✍️ Write</span></div>
       <ul class="lo-takeaways">
         <li><b>Function first:</b> pick the organizer that matches what students do with language.</li>
@@ -192,7 +192,7 @@ export const ORGANIZERS_LESSON: LessonDef = {
   badge: { icon: "🗺️", name: "Master Mapmaker" },
   roomId: "5th-csun-humanities",
   title: "Graphic Organizers for MLLs",
-  kicker: "ELD PD · facilitated by Mr. Van Diest",
+  kicker: assignmentKicker(5),
   teacher: "Ms. Blessing",
   portrait: blessingPortrait,
   steps: STEPS,

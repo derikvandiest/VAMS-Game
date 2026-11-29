@@ -6,16 +6,16 @@
 import aparicioPortrait from "./assets/aparicio_portrait.png";
 import noroPortrait from "./assets/norori_portrait.png";
 import gillettPortrait from "./assets/gillett_portrait.png";
+import { assignmentKicker } from "./lessonEngine";
 import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
-const WING = "🔧 6th Grade Wing · Building Blocks ⭐⭐";
 const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <span class="kb-f do">DO</span> (function) + <span class="kb-f use">USE</span> (demand) + <span class="kb-f how">HOW</span> (domain).</p>`;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 5: Language Demands I: Words (Ms. Aparicio, 6th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_05 = room(
-  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
+  { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: assignmentKicker(6), teacher: "Ms. Aparicio", portrait: aparicioPortrait },
   [
     game({
       title: "Word sort",
@@ -91,7 +91,7 @@ export const ROOM_05 = room(
 // Room 7: The Formula: DO + USE + HOW (Mr. Norori, 6th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_07 = room(
-  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Norori", portrait: noroPortrait },
+  { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: assignmentKicker(6), teacher: "Mr. Norori", portrait: noroPortrait },
   [
     game({
       title: "Name that piece",
@@ -170,7 +170,7 @@ export const ROOM_07 = room(
 // Room 8: The Quality Check (Ms. Gillett, 6th USC)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_08 = room(
-  { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Gillett", portrait: gillettPortrait },
+  { roomId: "6th-usc-english", title: "The Quality Check", kicker: assignmentKicker(6), teacher: "Ms. Gillett", portrait: gillettPortrait },
   [
     game({
       title: "The inspector's desk",

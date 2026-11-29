@@ -197,23 +197,53 @@ export const NPC_PRINCIPAL: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Welcome to Valor Academy! I'm the principal. It's great to see everyone out here today.",
-          "This is placeholder dialogue. The real conversation will go here.",
+          "Good morning, and welcome to Valor Academy! I'm Mr. Perry, the principal. Thank you for being here today.",
+          "Our multilingual learners are at the heart of what we do. Today's ELD PD is about one thing that makes a difference in every classroom: clear learning objectives.",
         ],
         options: [
-          { label: "Tell me about the school", next: "school" },
-          { label: "Goodbye" },
+          { label: "What's the plan for today?", next: "plan" },
+          { label: "Why does ELD matter so much here?", next: "why" },
+          { label: "What do you hope we take away?", next: "takeaway" },
+          { label: "Can I see the campus map?", action: "open-map" },
+          { label: "Thank you, Mr. Perry!", next: "bye" },
         ],
       },
-      school: {
+      plan: {
         paragraphs: [
-          "Our students and teachers work hard every day, and we're proud of this campus.",
-          "Take your time exploring, and let me know if you have any questions.",
+          "We start together in the MPR. Find a seat at one of the tables, and Mr. Van Diest will kick things off.",
+          "After that, visit all 16 classrooms. Each one has a short assignment on learning objectives and a badge to earn. Your agenda and the map will keep you on track.",
         ],
         options: [
+          { label: "Why does ELD matter so much here?", next: "why" },
           { label: "I have another question", next: "root" },
-          { label: "Goodbye" },
+          { label: "Thank you, Mr. Perry!", next: "bye" },
         ],
+      },
+      why: {
+        paragraphs: [
+          "Every one of our teachers is a language teacher. When our MLLs know exactly what they're learning and how they'll use language to show it, they participate more, they grow faster, and more of them reclassify.",
+          "That isn't one department's job. It's a whole-school commitment, and it's one I take personally.",
+        ],
+        options: [
+          { label: "What do you hope we take away?", next: "takeaway" },
+          { label: "I have another question", next: "root" },
+          { label: "Thank you, Mr. Perry!", next: "bye" },
+        ],
+      },
+      takeaway: {
+        paragraphs: [
+          "One habit: a content objective and a language objective, posted, said out loud, and revisited at the end of every lesson.",
+          "When I visit classrooms this year, that's what I'll be looking for, and I'll be celebrating it when I see it. Please ask your students what they're learning, and listen for the language they use.",
+        ],
+        options: [
+          { label: "What's the plan for today?", next: "plan" },
+          { label: "I have another question", next: "root" },
+          { label: "Thank you, Mr. Perry!", next: "bye" },
+        ],
+      },
+      bye: {
+        paragraphs: ["Thank you for all you do for our students. Enjoy the day, and go collect those badges!"],
+        options: [{ label: "See you, Mr. Perry!" }],
       },
     },
   },
@@ -1308,7 +1338,7 @@ export const NPC_WEBER: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["You'll hunt for language traps in every subject, build a history objective, fix a math one, and adapt an objective to the subject you teach."],
+        paragraphs: ["You'll race to spot the language traps in each subject, build an objective for history, and fix one for math."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },

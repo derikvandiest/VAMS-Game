@@ -1,3 +1,13 @@
+
+/** The grade wings of the Learning Objectives campus (the level of each room's assignment) */
+const WINGS: Record<5 | 6 | 7 | 8, string> = {
+  5: "🧱 5th Grade Wing · Foundations ⭐",
+  6: "🔧 6th Grade Wing · Building Blocks ⭐⭐",
+  7: "🎯 7th Grade Wing · Applying ⭐⭐⭐",
+  8: "🏆 8th Grade Wing · Mastery ⭐⭐⭐⭐",
+};
+/** Every assignment's header line: its grade wing, facilitated by Mr. Van Diest (the same format in all 16 rooms) */
+export const assignmentKicker = (grade: 5 | 6 | 7 | 8): string => `${WINGS[grade]} · facilitated by Mr. Van Diest`;
 /**
  * The interactive classroom lessons (a few quick stations a teacher walks the player through, then the assignment is
  * complete). Each lesson is a LessonDef (the 16 Learning Objectives rooms: loWing5.ts … loWing8.ts, built with
@@ -27,7 +37,7 @@ export interface LessonStep {
 export interface LessonDef {
   roomId: string;
   title: string;
-  /** Small line above the title, e.g. "ELD PD · facilitated by Mrs. Weber" */
+  /** Small line above the title: always assignmentKicker(grade), the same format in every room */
   kicker: string;
   teacher: string;
   portrait: string;
@@ -89,10 +99,10 @@ export function rerender(): void {
   const ready = !learning && (s.ready ? s.ready() : true);
   const last = step === steps.length - 1;
   const sc = overlay.querySelector<HTMLElement>(".lo-score")!;
-  if (lesson.score) {
-    sc.hidden = false;
-    sc.textContent = `⭐ ${lesson.score()[0]} pts`;
-  }
+  // every assignment shows its score in the header; a lesson without its own scoring earns 100 per station solved
+  const pts = lesson.score ? lesson.score()[0] : steps.slice(0, -1).filter((x) => x.ready?.() ?? false).length * 100;
+  sc.hidden = false;
+  sc.textContent = `⭐ ${pts} pts`;
   overlay.querySelector(".lo-dots")!.innerHTML = steps.map((_, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}"></span>`).join("");
   const name = overlay.querySelector<HTMLElement>(".lo-stepname")!;
   name.innerHTML = `<span>Station ${step + 1} of ${steps.length} · ${esc(s.title)}${learning ? " · Learn" : ""}</span>${

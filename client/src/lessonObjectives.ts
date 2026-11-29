@@ -9,7 +9,7 @@
  * station completes the assignment.
  */
 import weberPortrait from "./assets/weber_portrait.png";
-import { esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
+import { assignmentKicker, esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
 
 /** Each activity's progress, so Back / reopening keep what the player already did */
 const fresh = () => ({
@@ -216,7 +216,7 @@ const STEPS: LessonStep[] = [
     say:
       "That's it! Language objectives make language development intentional. One last thing: keep the content rigorous for everyone and adjust the support, from substantial (Emerging) to moderate (Expanding) to light (Bridging).",
     body: () => `
-      <div class="lo-badge"><span>🏅</span><div><b>Objective Architect</b><small>Learning Objectives · ELD PD with Mrs. Weber</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
+      <div class="lo-badge"><span>🏅</span><div><b>Objective Architect</b><small>Learning Objectives</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <ul class="lo-takeaways">
         <li><b>Two jobs:</b> access to the content <i>and</i> continued English growth.</li>
         <li><b>The formula:</b> Students will <b class="f1">[DO]</b> + <b class="f2">[USE]</b> + <b class="f3">[HOW]</b>.</li>
@@ -230,7 +230,7 @@ export const OBJECTIVES_LESSON: LessonDef = {
   badge: { icon: "🏅", name: "Objective Architect" },
   roomId: "7th-usc-english",
   title: "Learning Objectives",
-  kicker: "ELD PD · facilitated by Mr. Van Diest",
+  kicker: assignmentKicker(7),
   teacher: "Mrs. Weber",
   portrait: weberPortrait,
   steps: STEPS,

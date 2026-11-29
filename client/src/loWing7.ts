@@ -1,20 +1,20 @@
 /**
- * Learning Objectives campus, 🎯 7th Grade Wing: APPLYING (⭐⭐⭐), Rooms 9–11 (7 USC keeps Mrs. Weber's Learning
- * Objectives lesson: lessonObjectives.ts).
+ * Learning Objectives campus, 🎯 7th Grade Wing: APPLYING (⭐⭐⭐), Rooms 9–12.
  * Built from assets/Learning-Objectives-16-Room-Game-Blueprint.md and assets/Learning-Objectives-Rooms/Room-09…12.
  */
 import martinezPortrait from "./assets/martinez_portrait.png";
 import somozaPortrait from "./assets/somoza_portrait.png";
 import bakooPortrait from "./assets/bakoo_portrait.png";
+import weberPortrait from "./assets/weber_portrait.png";
+import { assignmentKicker } from "./lessonEngine";
 import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
-const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 9: Plan Backward: The Exemplar Response (Ms. Martinez, 7th CSUN)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_09 = room(
-  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Martinez", portrait: martinezPortrait },
+  { roomId: "7th-csun-math", title: "Plan Backward: The Exemplar Response", kicker: assignmentKicker(7), teacher: "Ms. Martinez", portrait: martinezPortrait },
   [
     order({
       title: "Let's try it",
@@ -94,7 +94,7 @@ const MODES = `<div class="ls-modes">
 <div class="ls-p"><b>🎤 C. Productive</b>creating our own speech and writing<ol start="9"><li>Presenting</li><li>Writing</li><li>Justifying &amp; arguing</li><li>Selecting language resources</li></ol></div></div>`;
 
 export const ROOM_10 = room(
-  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Somoza", portrait: somozaPortrait },
+  { roomId: "7th-lmu-humanities", title: "Anchoring Objectives in the CA ELD Standards", kicker: assignmentKicker(7), teacher: "Mr. Somoza", portrait: somozaPortrait },
   [
     game({
       title: "Game 1: Mode Match",
@@ -174,7 +174,7 @@ ${MODES}
 // Room 11: One Objective, Every Learner (Ms. Bakoo, 7th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_11 = room(
-  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Ms. Bakoo", portrait: bakooPortrait },
+  { roomId: "7th-ucla-science", title: "One Objective, Every Learner", kicker: assignmentKicker(7), teacher: "Ms. Bakoo", portrait: bakooPortrait },
   [
     sort({
       title: "The proficiency ladder",
@@ -243,6 +243,79 @@ export const ROOM_11 = room(
 <li>Different profiles need <b>different</b> supports; LTELs need academic writing.</li>
 <li>Use <b>accommodations</b>, not modifications; <b>fade</b> supports and avoid labels.</li></ul>
 <p class="lo-tip">📏 <b>Proficiency Ladder</b> earned. Try it: differentiate one objective for E, X and B without lowering the content.</p>`,
+    }),
+  ]
+);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Room 12: Objectives Across the Content Areas (Mrs. Weber, 7th USC)
+// ---------------------------------------------------------------------------------------------------------------
+export const ROOM_12 = room(
+  { roomId: "7th-usc-english", title: "Objectives Across the Content Areas", kicker: assignmentKicker(7), teacher: "Mrs. Weber", portrait: weberPortrait },
+  [
+    game({
+      title: "Trap finder",
+      say: "Quick-fire round! Every subject has its own language, and its own traps for MLLs. Which subject does each trap belong to?",
+      learnSay: "Mathematicians, scientists and historians all use language differently. Here's what to watch for in each subject.",
+      learn: `<table><tr><th>Subject</th><th>Common functions</th><th>Typical demands and traps</th></tr>
+<tr><td>🔢 <b>Math</b></td><td>explain, justify, interpret</td><td>multiple meanings (<i>table, mean</i>); word order: “5 <b>less than</b> x” = x − 5</td></tr>
+<tr><td>🔬 <b>Science</b></td><td>explain, predict, argue from evidence</td><td><b>passive voice</b> (<i>the water is heated</i>); cause-effect connectors; data language</td></tr>
+<tr><td>🏛️ <b>Social studies</b></td><td>sequence, analyze sources, argue</td><td>past tense; <b>sourcing</b> language; <i>state, party, bill</i></td></tr>
+<tr><td>📚 <b>ELA</b></td><td>summarize, analyze, interpret</td><td><b>idioms and figurative language</b>; shades of meaning</td></tr></table>
+<div class="lo-key"><b>Every subject has its own language</b>, so every teacher is a language teacher.</div>`,
+      options: ["🔢 Math", "🔬 Science", "🏛️ Social studies", "📚 ELA"],
+      rounds: [
+        { t: "“5 <b>less than</b> x” means x − 5", a: 0, why: "Word order flips in math." },
+        { t: "Passive voice: “The solution <b>was heated</b>.”", a: 1, why: "Lab reports love the passive voice." },
+        { t: "<i>state, party, bill</i> mean something new here", a: 2, why: "Everyday words, civic meanings." },
+        { t: "Idioms: “It's raining cats and dogs.”", a: 3, why: "Figurative language is literal-language-proof!" },
+        { t: "<i>mean, table, product</i> are not what they seem", a: 0, why: "Multiple-meaning words." },
+      ],
+    }),
+    build({
+      title: "Subject doors: history",
+      say: "Step through the history door. Build an objective that fits how historians use language.",
+      learn: `<p><b>Disciplinary literacy:</b> experts in each subject read and write differently (Shanahan &amp; Shanahan; Reading Like a Historian). The formula <b>DO + USE + HOW</b> works everywhere: swap in your subject's function and language.</p>
+<table><tr><th>Subject</th><th>Sample objective</th></tr>
+<tr><td>Math</td><td>Students will <b>interpret</b> slope in context using “The ___ represents ___ per ___” in writing.</td></tr>
+<tr><td>Science</td><td>Students will <b>predict</b> what happens to a food web using <i>if…then</i> and <i>as a result</i> in a partner discussion.</td></tr>
+<tr><td>ELA</td><td>Students will <b>summarize</b> a chapter using “Somebody-Wanted-But-So-Then” in writing.</td></tr></table>
+<div class="lo-key">Historians <b>source</b> documents: who wrote it, when, and why?</div>`,
+      prompt: `<span class="kb-task"><b>Task:</b> Read a soldier's letter from 1776 and discuss what it tells us.</span>`,
+      lead: "Students will",
+      slots: [
+        { name: "DO", options: ["analyze a primary source", "color a map", "learn about 1776"], ok: [0], hint: "What do historians do with a letter?" },
+        { name: "USE", options: ["using if…then and probably", "using “The author was ___, so they might believe ___”", "using first, next, finally"], ok: [1], hint: "Pick the sourcing language historians use." },
+        { name: "HOW", options: ["in a small-group discussion", "by finishing the packet", "in a gallery walk"], ok: [0], hint: "The task says discuss: which domain?" },
+      ],
+    }),
+    choose({
+      title: "Math corner",
+      say: "This math objective ignores a multiple-meaning word that will trip up MLLs. Which revision fixes it?",
+      learn: `<p>Math is full of <b>multiple-meaning words</b> (<i>mean, table, volume, product, base</i>) and <b>word-order traps</b> (<i>5 less than x</i>). A strong math objective <b>names</b> the language students need and plans for the trap:</p>
+<ul><li>Use the math term in a <b>frame</b> students say and write</li><li>Contrast the <b>everyday</b> and <b>math</b> meanings (with a picture on the word wall)</li><li>Have students <b>explain</b> or <b>justify</b>, not just compute</li></ul>
+<div class="lo-key"><b>Team move:</b> agree on one shared language function a month (e.g., “October = cause and effect”) so students practice it in <b>every</b> class.</div>`,
+      prompt: `<span class="kb-task"><b>Original:</b> “Students will find the mean of a data set.”</span>`,
+      options: [
+        "Students will find the mean quickly.",
+        "Students will explain how they found the mean (the average, not “unkind”) using “The mean is ___ because ___” in writing.",
+        "Students will learn what mean means.",
+      ],
+      answer: 1,
+      right: "<b>Yes!</b> It plans for the trap (<i>mean</i> ≠ unkind), names the frame, and has students <b>explain</b> in writing.",
+    }),
+    badge({
+      title: "You're a Content Connector!",
+      say: "Fantastic! Every subject has its own language, and every teacher is a language teacher.",
+      icon: "🔗",
+      name: "Content Connector",
+      sub: "Objectives Across the Content Areas",
+      html: `<ul class="lo-takeaways">
+<li><b>Every subject has its own language</b>: functions, demands and traps.</li>
+<li>Use the <b>formula</b> (DO + USE + HOW) with your subject's functions and demands.</li>
+<li><b>Anticipate traps:</b> multiple meanings, word order, passive voice, sourcing.</li>
+<li><b>Collaborate across subjects</b> on shared academic language.</li></ul>
+<p class="lo-tip"><b>Try it:</b> write two objectives for your subject, and name one language trap you'll address.</p>`,
     }),
   ]
 );

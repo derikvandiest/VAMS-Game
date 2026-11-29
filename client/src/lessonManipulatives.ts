@@ -9,7 +9,7 @@
  * takeaways (show it → say it → draw it → write it). Finishing the last station completes the assignment.
  */
 import staufferPortrait from "./assets/stauffer_portrait.png";
-import { esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
+import { assignmentKicker, esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
 
 const fresh = () => ({
   looked: new Set<number>(),
@@ -238,7 +238,7 @@ const STEPS: LessonStep[] = [
     say:
       "Great work, scientist! A model a student built is real evidence of learning, even before they can explain it in English. Hands on the models, words in their mouths!",
     body: () => `
-      <div class="lo-badge"><span>🔬</span><div><b>Master Builder</b><small>Manipulatives for MLLs · ELD PD with Mr. Stauffer</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
+      <div class="lo-badge"><span>🔬</span><div><b>Master Builder</b><small>Using Manipulatives to Support MLLs</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <div class="go-route mn-route"><span>🧱 Show it</span>→<span>🗣️ Say it</span>→<span>✏️ Draw it</span>→<span>✍️ Write it</span></div>
       <ul class="lo-takeaways">
         <li><b>Real objects and simple models:</b> rock kits, bead or molecule kits, cell models, a water cycle in a zip bag, magnets, balances and masses.</li>
@@ -253,7 +253,7 @@ export const MANIPULATIVES_LESSON: LessonDef = {
   badge: { icon: "🔬", name: "Master Builder" },
   roomId: "6th-lmu-science",
   title: "Using Manipulatives to Support MLLs",
-  kicker: "ELD PD · facilitated by Mr. Van Diest",
+  kicker: assignmentKicker(6),
   teacher: "Mr. Stauffer",
   portrait: staufferPortrait,
   steps: STEPS,

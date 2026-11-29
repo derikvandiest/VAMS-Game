@@ -4,10 +4,10 @@
  */
 import kurisuPortrait from "./assets/kurisu_portrait.png";
 import ramirezPortrait from "./assets/ramirez_portrait.png";
+import { assignmentKicker } from "./lessonEngine";
 import { SUB_PORTRAIT } from "./substitute";
 import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
 
-const WING = "🏆 8th Grade Wing · Mastery ⭐⭐⭐⭐";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 13: Make It Visible (substitute for Ms. Rae, 8th CSUN, on the Chromebooks)
@@ -16,7 +16,7 @@ export const ROOM_13 = room(
   {
     roomId: "8th-csun-english",
     title: "Make It Visible",
-    kicker: `${WING} · facilitated by Mr. Van Diest`,
+    kicker: assignmentKicker(8),
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
@@ -25,6 +25,7 @@ export const ROOM_13 = room(
     game({
       title: "Success criteria builder",
       say: "Success criteria show what success looks and sounds like. Is each one about the product, the process, or the language?",
+      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: making objectives visible to students.",
       learn: `<p>The <b>learning intention</b> says what students will <b>learn</b>. The <b>success criteria</b> say how they'll <b>know</b> they learned it.</p>
 <div class="kb-ex"><b>We are learning to</b> explain how energy moves in a food web. <b>I'm successful when I…</b> ✅ name the producer and two consumers ✅ use <i>because</i> or <i>as a result</i> ✅ speak in complete sentences ✅ write two sentences</div>
 <table><tr><th>Type</th><th>Example</th></tr>
@@ -101,7 +102,7 @@ export const ROOM_13 = room(
 // Room 14: Teach to the Objective (Mr. Kurisu, 8th UCLA)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_14 = room(
-  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Kurisu", portrait: kurisuPortrait },
+  { roomId: "8th-ucla-math", title: "Teach to the Objective", kicker: assignmentKicker(8), teacher: "Mr. Kurisu", portrait: kurisuPortrait },
   [
     order({
       title: "The language cycle",
@@ -126,18 +127,19 @@ export const ROOM_14 = room(
     connect({
       title: "Routine match",
       say: "Connect! Tap each talk routine, then how it works.",
-      learn: `<table><tr><th>Routine</th><th>How it works</th><th>Best for</th></tr>
-<tr><td><b>MLR1 Stronger &amp; Clearer</b></td><td>Write → share with 2–3 partners → revise</td><td>explain, justify</td></tr>
-<tr><td><b>MLR4 Information Gap</b></td><td>Partners hold different information and <b>must</b> ask and explain</td><td>ask/answer, describe</td></tr>
-<tr><td><b>MLR6 Three Reads</b></td><td>Read a problem 3 times, each with a different focus</td><td>interpret a word problem</td></tr>
-<tr><td><b>MLR7 Compare &amp; Connect</b></td><td>Compare strategies or representations</td><td>compare, analyze</td></tr>
-<tr><td><b>Structured debate</b></td><td>Pro/con roles with argument frames</td><td>argue, justify</td></tr></table>
+      learn: `<p><b>MLR = Mathematical Language Routine.</b> Stanford's Understanding Language team designed 8 numbered talk routines (MLR 1–8) that get students using math language, and many math curricula use them. Here are four favorites, plus one for any subject:</p>
+<table><tr><th>Routine</th><th>How it works</th><th>Best for</th></tr>
+<tr><td><b>Stronger &amp; Clearer</b> <small>(MLR 1)</small></td><td>Write → share with 2–3 partners → revise</td><td>explain, justify</td></tr>
+<tr><td><b>Information Gap</b> <small>(MLR 4)</small></td><td>Partners hold different information and <b>must</b> ask and explain</td><td>ask/answer, describe</td></tr>
+<tr><td><b>Three Reads</b> <small>(MLR 6)</small></td><td>Read a problem 3 times, each with a different focus</td><td>interpret a word problem</td></tr>
+<tr><td><b>Compare &amp; Connect</b> <small>(MLR 7)</small></td><td>Compare strategies or representations</td><td>compare, analyze</td></tr>
+<tr><td><b>Structured debate</b> <small>(any subject)</small></td><td>Pro/con roles with argument frames</td><td>argue, justify</td></tr></table>
 <p>Also great: Think-Pair-Share, Stand Up-Hand Up-Pair Up, Inside-Outside Circle.</p>`,
       pairs: [
-        ["MLR1 Stronger & Clearer", "Write, share with partners, revise"],
-        ["MLR4 Information Gap", "Partners must ask for the missing info"],
-        ["MLR6 Three Reads", "Read a problem three times"],
-        ["MLR7 Compare & Connect", "Compare two strategies"],
+        ["Stronger & Clearer", "Write, share with partners, revise"],
+        ["Information Gap", "Partners must ask for the missing info"],
+        ["Three Reads", "Read a problem three times"],
+        ["Compare & Connect", "Compare two strategies"],
         ["Structured debate", "Argue with pro/con roles"],
       ],
       after: "Pick routines where students can't finish without the target language.",
@@ -167,7 +169,7 @@ export const ROOM_14 = room(
       sub: "Teach to the Objective",
       html: `<ul class="lo-takeaways">
 <li><b>Model → guide → partners → independent</b>, with talk before writing.</li>
-<li>Choose routines (MLRs, debates, Think-Pair-Share) where the language is <b>essential</b>.</li>
+<li>Choose routines (Math Language Routines, debates, Think-Pair-Share) where the language is <b>essential</b>.</li>
 <li>Match <b>scaffolds to the demand</b>: words, sentences, organization, concepts.</li>
 <li>Use <b>recasts, prompts, revoicing</b> and wait time.</li></ul>
 <p class="lo-tip"><b>Try it:</b> plan one objective's activities with modeling, one structured talk task, and a talk → write step.</p>`,
@@ -179,7 +181,7 @@ export const ROOM_14 = room(
 // Room 15: Assess the Objective (Mr. Ramirez, 8th LMU)
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_15 = room(
-  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · facilitated by Mr. Van Diest`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
+  { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: assignmentKicker(8), teacher: "Mr. Ramirez", portrait: ramirezPortrait },
   [
     connect({
       title: "Evidence match",
@@ -255,7 +257,7 @@ export const ROOM_16 = room(
   {
     roomId: "8th-usc-science",
     title: "Objectives Over Time & the Capstone",
-    kicker: `${WING} · facilitated by Mr. Van Diest`,
+    kicker: assignmentKicker(8),
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
