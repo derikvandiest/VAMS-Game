@@ -171,49 +171,11 @@ const STEPS: LessonStep[] = [
     need: "Sort all six words",
   },
   {
-    title: "Upgrade it: build the language in",
-    learn: `<p>A blank organizer is a thinking tool. Add language supports to make it a <b>language tool</b> too:</p>
-<ul><li><b>Signal words</b> printed on it</li>
-<li><b>A word bank</b> with pictures and cognates</li>
-<li><b>Sentence frames by proficiency level:</b> Emerging, Expanding, Bridging</li>
-<li><b>Room for drawings and the home language</b></li></ul>
-<div class="lo-key">Then <b>fade</b> it: mostly completed for Emerging, partly completed for Expanding, blank for Bridging. Model it first: I do → we do → you do.</div>`,
-    say:
-      "A blank Venn diagram is a thinking tool. Let's make it a LANGUAGE tool too. Tap each upgrade to add it.",
-    body: () => `
-      <div class="go-upgrade">
-        <div class="go-plain">
-          <div class="go-venn mini"><div class="go-circle l"><b>Aztec</b></div><div class="go-mid"><b>Both</b></div><div class="go-circle r"><b>Maya</b></div></div>
-          ${UPGRADES.filter((_, i) => state.upgrades.has(i))
-            .map((u) => `<div class="go-added"><span>${u.icon}</span><div><b>${u.name}</b><small>${esc(u.show)}</small></div></div>`)
-            .join("")}
-        </div>
-        <div class="go-tools">
-          ${UPGRADES.map((u, i) => `<button type="button" class="go-tool ${state.upgrades.has(i) ? "on" : ""}" data-up="${i}" ${state.upgrades.has(i) ? "disabled" : ""}>${u.icon} ${u.name}</button>`).join("")}
-        </div>
-      </div>
-      ${
-        state.upgrades.size === UPGRADES.length
-          ? `<div class="lo-reveal"><p><b>Then fade it:</b> Emerging gets it mostly completed with pictures and frames, Expanding partially completed, Bridging blank (or their own). Model it first: I do → we do → you do.</p></div>`
-          : ""
-      }`,
-    wire: (root) => {
-      root.querySelectorAll<HTMLElement>("[data-up]").forEach((b) =>
-        b.addEventListener("click", () => {
-          state.upgrades.add(Number(b.dataset.up));
-          rerender();
-        })
-      );
-    },
-    ready: () => state.upgrades.size === UPGRADES.length,
-    need: "Add all four upgrades",
-  },
-  {
     title: "You're a Master Mapmaker!",
     say:
       "Wonderful! Remember, the organizer isn't the final product. It's the bridge from thinking to talking to writing. And please don't grade the neatness or spelling: it's evidence of thinking.",
     body: () => `
-      <div class="lo-badge"><span>🗺️</span><div><b>Master Mapmaker</b><small>Graphic Organizers for MLLs · ELD PD with Ms. Blessing</small></div></div>
+      <div class="lo-badge"><span>🗺️</span><div><b>Master Mapmaker</b><small>Graphic Organizers for MLLs · ELD PD with Ms. Blessing</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <div class="go-route"><span>📖 Read</span>→<span>🗺️ Organize</span>→<span>🗣️ Talk it through with frames</span>→<span>✍️ Write</span></div>
       <ul class="lo-takeaways">
         <li><b>Function first:</b> pick the organizer that matches what students do with language.</li>
@@ -227,6 +189,7 @@ const STEPS: LessonStep[] = [
 ];
 
 export const ORGANIZERS_LESSON: LessonDef = {
+  badge: { icon: "🗺️", name: "Master Mapmaker" },
   roomId: "5th-csun-humanities",
   title: "Graphic Organizers for MLLs",
   kicker: "ELD PD · facilitated by Ms. Blessing",

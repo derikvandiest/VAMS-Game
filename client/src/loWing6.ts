@@ -6,7 +6,7 @@
 import aparicioPortrait from "./assets/aparicio_portrait.png";
 import noroPortrait from "./assets/norori_portrait.png";
 import gillettPortrait from "./assets/gillett_portrait.png";
-import { badge, build, choose, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🔧 6th Grade Wing · Building Blocks ⭐⭐";
 const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <span class="kb-f do">DO</span> (function) + <span class="kb-f use">USE</span> (demand) + <span class="kb-f how">HOW</span> (domain).</p>`;
@@ -17,7 +17,7 @@ const REVIEW = `<p class="kb-rev"><b>Quick review:</b> a language objective = <s
 export const ROOM_05 = room(
   { roomId: "6th-csun-math", title: "Language Demands: Words, Sentences & Discourse", kicker: `${WING} · with Ms. Aparicio`, teacher: "Ms. Aparicio", portrait: aparicioPortrait },
   [
-    sort({
+    game({
       title: "Word sort",
       say: "Not all words are equal! Sort each word into its type.",
       learnSay: "Welcome! I teach 6th grade math. The language demand is the specific language students need to USE. This room starts with WORDS.",
@@ -28,8 +28,7 @@ export const ROOM_05 = room(
 <tr><td><b>Signal words</b></td><td>Show how ideas connect: the logic of a text</td><td><i>because, however, as a result</i></td></tr></table>
 <div class="lo-key">General academic words appear in <b>every</b> subject, so they're often the most valuable to teach.</div>`,
       options: ["General academic", "Content-specific", "Multiple-meaning", "Signal word"],
-      select: true,
-      cards: [
+      rounds: [
         { t: "<b>analyze</b>", a: 0 },
         { t: "<b>photosynthesis</b>", a: 1 },
         { t: "<b>table</b>", a: 2 },
@@ -38,83 +37,6 @@ export const ROOM_05 = room(
         { t: "<b>coefficient</b>", a: 1 },
         { t: "<b>mean</b>", a: 2 },
         { t: "<b>as a result</b>", a: 3 },
-      ],
-    }),
-    multi({
-      title: "The essential few",
-      say: "Less is more: teach 3–5 essential words in depth, not a list of 20. Tap the words that are truly essential for THIS task.",
-      learn: `<p>To choose the essential 3–5 words, ask:</p>
-<ol style="margin:6px 0;padding-left:20px"><li>Is it <b>essential</b> to understanding the concept or doing the task?</li><li>Is it a <b>general academic</b> word students will see again and again?</li><li>Will students need to <b>use</b> it (say or write it), not just recognize it?</li><li>Could it be taught <b>in context</b> instead? (Teach the rest during the lesson.)</li></ol>
-<div class="kb-ex"><b>Example task (6th math):</b> “Explain whether the two ratios are equivalent.” → Essential: <i>ratio, equivalent, for every, because</i>. Not essential today: <i>proportional, unit rate</i> (they come later).</div>
-<div class="lo-key">Find the words in the <b>exemplar answer</b>, the <b>text</b>, and your <b>Unit Map's Vocabulary</b> section.</div>`,
-      prompt: `<span class="kb-task"><b>Task (7th science):</b> “Explain how a decrease in producers affects consumers in a food web.”</span>`,
-      items: [
-        { t: "producer", ok: true },
-        { t: "chlorophyll", ok: false, why: "Interesting, but not needed for this task." },
-        { t: "consumer", ok: true },
-        { t: "latitude", ok: false, why: "Not part of this task." },
-        { t: "decrease", ok: true, why: "A general academic word they'll use everywhere" },
-        { t: "mitochondria", ok: false, why: "A different lesson!" },
-        { t: "as a result", ok: true, why: "The signal word that carries the explanation" },
-        { t: "biome", ok: false, why: "Not needed to explain this." },
-      ],
-      after: "Four essential words, taught in depth. The rest can wait or be taught in context.",
-    }),
-    sort({
-      title: "Cognate café",
-      say: "Many academic words have Spanish cousins! Which are true cognates, which are false friends, and which aren't cognates at all?",
-      learn: `<ul><li><b>Cognates:</b> same origin, similar spelling and meaning: <i>analyze / analizar, conclusion / conclusión, equation / ecuación, democracy / democracia</i>.</li>
-<li><b>False cognates</b> look alike but mean something else: <i>embarrassed ≠ embarazada</i> (pregnant), <i>actual</i> ≠ <i>actual</i> (current), <i>éxito</i> = success, not exit.</li>
-<li><b>Not cognates</b>, so teach them directly: <i>slope = pendiente</i>, <i>amendment = enmienda</i>.</li></ul>
-<p><b>Word parts</b> unlock thousands of words: prefixes (<i>un-, re-, bio-, geo-</i>), roots (<i>port, struct, graph</i>), suffixes (<i>-tion, -ology, -ment</i>).</p>`,
-      options: ["True cognate", "False cognate", "Not a cognate"],
-      cards: [
-        { t: "evidence / evidencia", a: 0 },
-        { t: "embarrassed / embarazada", a: 1, why: "embarazada means pregnant!" },
-        { t: "slope / pendiente", a: 2 },
-        { t: "energy / energía", a: 0 },
-        { t: "actual / actual", a: 1, why: "in Spanish it means current" },
-        { t: "variable / variable", a: 0 },
-      ],
-    }),
-    sort({
-      title: "Multiple-meaning mirror",
-      say: "MLLs may know the everyday meaning of a word and miss the math one. In each sentence, which meaning is it?",
-      learn: `<p><b>Multiple-meaning words</b> are hidden traps: a student may “know” the word, but the <b>wrong</b> meaning.</p>
-<table><tr><th>Subject</th><th>Words to watch</th></tr>
-<tr><td>Math</td><td><i>table, mean, volume, base, product, rate, plane, degree</i></td></tr>
-<tr><td>Science</td><td><i>cell, matter, current, force, solution</i></td></tr>
-<tr><td>Social studies</td><td><i>state, party, bill, court, depression</i></td></tr></table>
-<p><b>Teach words in depth</b> (What Works Clearinghouse: <b>strong evidence</b>): say it → see it → connect it (cognate? word parts?) → a student-friendly definition → example and non-example → <b>use it</b> in talk and writing, then revisit all week.</p>`,
-      options: ["Everyday meaning", "Math meaning"],
-      cards: [
-        { t: "“The <b>mean</b> of 4, 6 and 8 is 6.”", a: 1 },
-        { t: "“Don't be <b>mean</b> to your sister.”", a: 0 },
-        { t: "“Find the <b>volume</b> of the box.”", a: 1 },
-        { t: "“Please turn down the <b>volume</b>.”", a: 0 },
-        { t: "“Record the data in a <b>table</b>.”", a: 1 },
-        { t: "“Put your books on the <b>table</b>.”", a: 0 },
-      ],
-      after: "Experience first, then label: let students use the concept, then attach the math word (Moschkovich).",
-    }),
-    sort({
-      title: "The road map",
-      say: "“If the content is the destination, the language demand is the road to get there!” Sort each demand onto its level of the road.",
-      learnSay: "Part 2! Words aren't enough: students also need sentences, and organized responses.",
-      learn: `<p>Language demands come at <b>three levels</b>:</p>
-<table><tr><th>Level</th><th>Examples</th></tr>
-<tr><td><b>Words</b></td><td>academic vocabulary, precise adjectives (<i>gradual, devastating</i>), citation verbs (<i>argues, states</i>)</td></tr>
-<tr><td><b>Sentences</b></td><td>complex sentences (<i>Although…</i>), connectors, noun phrases, past-tense verbs, prepositional phrases, subject-verb agreement</td></tr>
-<tr><td><b>Discourse</b></td><td>how a whole response is organized: claim → evidence → reasoning; first → next → finally</td></tr></table>
-<p>This is <b>Part II</b> of the CA ELD Standards, “Learning About How English Works”: <b>structuring cohesive texts</b>, <b>expanding and enriching ideas</b>, and <b>connecting and condensing ideas</b>.</p>`,
-      options: ["Words", "Sentences", "Discourse"],
-      cards: [
-        { t: "the term <i>photosynthesis</i>", a: 0 },
-        { t: "a complex sentence with <i>although</i>", a: 1 },
-        { t: "claim → evidence → reasoning", a: 2 },
-        { t: "past-tense verbs (<i>the colonists protested</i>)", a: 1 },
-        { t: "steps in order: goal → materials → procedure", a: 2 },
-        { t: "precise adjectives (<i>gradual</i>, <i>significant</i>)", a: 0 },
       ],
     }),
     build({
@@ -132,27 +54,6 @@ export const ROOM_05 = room(
       ],
       end: "",
       after: "Then reuse the structure: “<b>Although</b> ___, ___.” Amplify, don't simplify.",
-    }),
-    order({
-      title: "Connector ladder",
-      say: "Connectors grow in complexity across proficiency levels. Climb the ladder: tap from Emerging, to Expanding, to Bridging.",
-      learn: `<p>The CA ELD Standards (grade 7, Part II.2b, linking ideas) show connectors growing across levels:</p>
-<table><tr><th>Emerging</th><th>Expanding</th><th>Bridging</th></tr>
-<tr><td>everyday words: <i>at the end, next</i></td><td><i>for example, as a result, on the other hand</i></td><td><i>for instance, in addition, consequently</i></td></tr></table>
-<p><b>Sentence frames</b> make demands concrete:</p>
-<table><tr><th>Do</th><th>Don't</th></tr>
-<tr><td>Match the frame to the function and demand</td><td>Hand out random frames</td></tr>
-<tr><td>Offer frames at <b>different levels</b></td><td>Give everyone one rigid frame</td></tr>
-<tr><td>Treat them as <b>starters</b>; <b>fade</b> them over time</td><td>Require exact frame use forever</td></tr></table>`,
-      prompt: "Tap the connectors from Emerging → Expanding → Bridging.",
-      items: [
-        { t: "next", s: "Emerging" },
-        { t: "as a result", s: "Expanding" },
-        { t: "consequently", s: "Bridging" },
-      ],
-      show: [1, 2, 0],
-      cols: 3,
-      after: "Same thinking (cause and effect) at every level; the <b>language</b> grows more academic.",
     }),
     order({
       title: "Discourse puzzle",
@@ -192,7 +93,7 @@ export const ROOM_05 = room(
 export const ROOM_07 = room(
   { roomId: "6th-ucla-humanities", title: "The Formula: DO + USE + HOW", kicker: `${WING} · with Mr. Norori`, teacher: "Mr. Norori", portrait: noroPortrait },
   [
-    sort({
+    game({
       title: "Name that piece",
       say: "Every language objective has three pieces. Is each piece the DO, the USE, or the HOW?",
       learnSay: "Hey, welcome in! I teach 6th grade humanities. This room puts it all together into one formula.",
@@ -204,7 +105,7 @@ export const ROOM_07 = room(
 <div class="kb-ex">Students will <span class="kb-f do">compare</span> two characters <span class="kb-f use">using academic vocabulary and a sentence frame</span> <span class="kb-f how">in speaking and writing</span>.</div>
 <div class="lo-key">HOW is the <b>domain</b>, not the activity: “in a gallery walk” is an activity.</div>`,
       options: ["DO (function)", "USE (demand)", "HOW (domain)"],
-      cards: [
+      rounds: [
         { t: "explain", a: 0 },
         { t: "using <i>if…then</i> and <i>probably</i>", a: 1 },
         { t: "in a lab notebook entry", a: 2 },
@@ -245,23 +146,9 @@ export const ROOM_07 = room(
         { t: "Students will compare plant and animal cells in writing.", a: 1 },
         { t: "Students will explain how energy flows using <i>because</i> and <i>as a result</i>.", a: 2 },
         { t: "Students will use the words <i>numerator</i> and <i>denominator</i> with a partner.", a: 0 },
-        { t: "Students will describe the properties of matter to a partner.", a: 1 },
         { t: "Students will argue whether teens need more sleep using “I claim… According to…”.", a: 2 },
       ],
       cols: 1,
-    }),
-    write({
-      title: "Build your own",
-      say: "Now write one! Use the formula for this content objective.",
-      learn: `<p>Turning a content objective into a language objective:</p>
-<table><tr><th>Content objective</th><th>DO</th><th>USE</th><th>HOW</th></tr>
-<tr><td>Identify the main idea of an informational text.</td><td>summarize</td><td>“The text is mostly about ___. One key detail is ___.”</td><td>writing</td></tr>
-<tr><td>Understand the water cycle.</td><td>sequence / explain</td><td><i>evaporation, condensation</i>; <i>first, then, after that</i></td><td>labeled diagram + oral</td></tr></table>
-<div class="lo-key">Name the <b>most important</b> language: the key structure, 2–4 key words, and the frame if you give one. One clear objective beats three vague ones.</div>`,
-      prompt: `<span class="kb-task"><b>Content objective:</b> Students will compare two fractions.</span> Write the language objective: Students will [DO] [USE] [HOW].`,
-      placeholder: "Students will…",
-      model: "Students will <b>compare</b> two fractions <b>using <i>greater than / less than</i>, <i>because</i>, and the terms <i>numerator</i> and <i>denominator</i></b> <b>with a partner and in two written sentences</b>.",
-      check: ["Did yours name a function students DO?", "Did it name specific words or a frame to USE?", "Did it say HOW (speaking, writing…)?"],
     }),
     badge({
       title: "You're a Formula Builder!",
@@ -285,7 +172,7 @@ export const ROOM_07 = room(
 export const ROOM_08 = room(
   { roomId: "6th-usc-english", title: "The Quality Check", kicker: `${WING} · with Ms. Gillett`, teacher: "Ms. Gillett", portrait: gillettPortrait },
   [
-    sort({
+    game({
       title: "The inspector's desk",
       say: "You're the inspector! Diagnose each objective: is it strong, or what's wrong with it?",
       learnSay: "Welcome! I teach 6th grade English. Writing an objective is step one. Now let's check its quality.",
@@ -296,32 +183,33 @@ export const ROOM_08 = room(
 <tr><td><b>3. Gives opportunities to use it</b> (domain)</td><td>Will students <b>actually practice</b> it, in a meaningful way?</td></tr></table>
 <p><b>Common mistakes:</b> it's an <b>activity</b> (“do a jigsaw”), it's <b>content only</b> (“learn about volcanoes”), or the demand is <b>vague</b> (“use academic language”).</p>`,
       options: ["✅ Strong", "Vague demand", "It's an activity", "Content only"],
-      cards: [
+      rounds: [
         { t: "Students will use academic language to discuss the story.", a: 1 },
         { t: "Students will do a jigsaw on volcanoes.", a: 2 },
         { t: "Students will learn about the Constitution.", a: 3 },
         { t: "Students will discuss the theme using “The author's message is ___ because ___” in a small group.", a: 0 },
         { t: "Students will complete a Venn diagram.", a: 2 },
       ],
-      cols: 1,
     }),
-    sort({
-      title: "More mistakes to catch",
-      say: "Four more common mistakes. Match each objective to what's wrong with it.",
+    match({
+      title: "Mistake match",
+      say: "Memory Match! Pair each common mistake with an example of it.",
       learn: `<table><tr><th>Mistake</th><th>Weak</th><th>Fix</th></tr>
 <tr><td><b>Not measurable</b></td><td>“Students will understand…”</td><td>Observable verbs: explain, write, compare</td></tr>
 <tr><td><b>Vocabulary only</b></td><td>“Students will learn 10 words.”</td><td>Use the words <b>for a function</b> in a domain</td></tr>
 <tr><td><b>Too many</b></td><td>4 language objectives in one lesson</td><td>Focus on <b>one</b> (maybe two)</td></tr>
 <tr><td><b>Misaligned</b></td><td>The objective says “write,” the lesson is all discussion</td><td>Line up objective, activity and assessment</td></tr></table>
 <div class="lo-key">Specific and measurable: if you can't <b>see or hear</b> it, you can't assess it.</div>`,
-      options: ["Not measurable", "Vocabulary only", "Too many", "Misaligned"],
-      cards: [
-        { t: "Students will understand fractions.", a: 0 },
-        { t: "Students will learn 10 vocabulary words.", a: 1 },
-        { t: "Four language objectives are posted for one 50-minute lesson.", a: 2 },
-        { t: "The objective says “write an argument,” but the lesson has no writing time.", a: 3 },
+      pairs: [
+        ["It's an activity", "Students will do a jigsaw."],
+        ["Content only", "Students will learn about volcanoes."],
+        ["Vague demand", "…using academic language."],
+        ["Not measurable", "Students will understand fractions."],
+        ["Vocabulary only", "Students will learn 10 words."],
+        ["Too many", "Four objectives in one lesson"],
       ],
-      cols: 1,
+      cols: 4,
+      after: "Spot these mistakes, and fix them with the 3 criteria.",
     }),
     build({
       title: "Curriculum check",
@@ -336,20 +224,6 @@ export const ROOM_08 = room(
         { name: "Add the domain", options: ["to a partner, then in writing", "in a jigsaw", "quietly"], ok: [0], hint: "Which domains will students actually use?" },
       ],
       after: "Now it meets all 3 criteria: function ✅ demand ✅ domain ✅.",
-    }),
-    choose({
-      title: "Let's share",
-      say: "Peer review makes objectives stronger. Your partner reads you their objective. What's the most helpful thing to ask?",
-      learn: `<p><b>“Let's Share” protocol</b>:</p>
-<ol style="margin:6px 0;padding-left:20px"><li>Partner A <b>reads</b> their objective aloud.</li><li>Partner B <b>checks each criterion</b>: “I see the function ___. I see the demand ___. I see the domain ___.”</li><li>Partner B asks <b>one question</b>, like “What evidence will you collect?” or “Which frame will you give?”</li><li>Partner A <b>revises</b>. Then switch.</li></ol>
-<table><tr><th>Score</th><th>Quality rubric</th></tr>
-<tr><td><b>3 Strong</b></td><td>Clear function, specific demand, meaningful domain; aligned to the activity and assessment</td></tr>
-<tr><td><b>2 Developing</b></td><td>2 of 3 criteria, or a vague demand</td></tr>
-<tr><td><b>1 Beginning</b></td><td>An activity or content only</td></tr></table>`,
-      prompt: `<span class="kb-task">“Students will explain how volcanoes form using <i>when, because</i> and <i>as a result</i> in a discussion and a written summary.”</span>`,
-      options: ["“Looks great to me!”", "“What evidence will you collect, and which frame will you give?”", "“Could you add three more language objectives?”"],
-      answer: 1,
-      right: "<b>Yes!</b> It meets the 3 criteria, so the best question pushes on <b>alignment</b>: the evidence and the support. One focused objective beats four.",
     }),
     badge({
       title: "You're a Quality Inspector!",

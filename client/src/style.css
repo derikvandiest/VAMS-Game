@@ -3709,3 +3709,46 @@ button.al-read:hover { background: #ede9fe; }
 .ho-eld5 .eg-table tbody th span { background: #c2410c; }
 .ho-eld5 .eg-part { color: #9a3412; border-bottom-color: #fed7aa; }
 .ho-eld5 .eg-key > div { background: #fff7ed; border-color: #fed7aa; }
+
+/* --- Gamified rooms: score in the header, the badge's score, Memory Match --- */
+.lo-score { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.6); color: #fde68a; font-weight: 900; font-size: 13px; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.lo-badge.kb-earned { align-items: center; animation: kg-pop 0.35s; }
+.kb-score { margin-left: auto; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.kb-score .kg-stars { font-size: 26px; letter-spacing: 2px; }
+.kb-score b { font-size: 20px !important; color: #92400e; display: block; }
+.kb-score small { color: #92400e; font-size: 11px; }
+.kb-folder { margin: 8px 0 0; font-size: 13px; color: #475569; }
+.km-grid { display: grid; gap: 8px; }
+.km-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+.km-grid.c4 { grid-template-columns: repeat(4, 1fr); }
+.km-card { min-height: 58px; border: 0; border-radius: 12px; padding: 6px 8px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; color: #fff; background: linear-gradient(135deg, #4338ca, #7c3aed); box-shadow: 0 4px 0 #312e81; transition: transform 0.12s; display: flex; align-items: center; justify-content: center; text-align: center; }
+.km-card:hover:not(:disabled) { transform: translateY(-2px) rotate(-1deg); }
+.km-back { font-size: 24px; opacity: 0.85; }
+.km-card.up { background: #fff; color: #1f2937; border: 2px solid #a5b4fc; box-shadow: 0 4px 0 #c7d2fe; animation: kg-pop 0.2s; cursor: default; }
+.km-card.found { background: #dcfce7; color: #14532d; border: 2px solid #22c55e; box-shadow: 0 4px 0 #86efac; cursor: default; }
+.km-card.found.m, .km-card.up.m { font-weight: 600; }
+
+/* --- The Assignment Folder's badge collection (badgeFolder.ts) --- */
+.bf-overlay { display: flex; align-items: center; justify-content: center; z-index: 3600; }
+.bf-wrap { width: min(860px, 95vw); max-height: 94vh; display: flex; flex-direction: column; background: #fffdf8; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.5); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2937; }
+.bf-top { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; background: linear-gradient(135deg, #92400e, #b45309); color: #fff; }
+.bf-top > div:first-child { display: flex; flex-direction: column; line-height: 1.2; flex: 1; }
+.bf-top b { font-size: 22px; }
+.bf-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 800; opacity: 0.85; }
+.bf-count { background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
+.bf-count b { font-size: 18px; color: #fde68a; }
+.bf-close { background: rgba(255,255,255,0.15); color: #fff; border: 0; border-radius: 8px; width: 34px; height: 34px; font-size: 16px; cursor: pointer; }
+.bf-prog { height: 6px; background: #fde68a55; }
+.bf-prog i { display: block; height: 100%; background: linear-gradient(90deg, #facc15, #22c55e); }
+.bf-main { overflow-y: auto; padding: 8px 18px 12px; }
+.bf-wing { font-size: 11.5px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #92400e; margin: 8px 0 5px; }
+.bf-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bf-badge { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; padding: 8px 6px 7px; border-radius: 12px; background: linear-gradient(160deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; box-shadow: 0 3px 0 #d97706; }
+.bf-badge .bf-icon { font-size: 30px; line-height: 1.1; }
+.bf-badge b { font-size: 12.5px; color: #78350f; }
+.bf-badge small { font-size: 10.5px; color: #92400e; opacity: 0.85; }
+.bf-badge i { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: 12px; }
+.bf-check { color: #15803d; font-weight: 900; }
+.bf-badge.locked { background: #f1f5f9; border-color: #cbd5e1; box-shadow: 0 3px 0 #cbd5e1; filter: grayscale(1); opacity: 0.55; }
+.bf-badge.locked b, .bf-badge.locked small { color: #64748b; }
+.bf-foot { padding: 9px 18px; border-top: 1px solid #e5e7eb; background: #fff; font-size: 13px; color: #475569; }

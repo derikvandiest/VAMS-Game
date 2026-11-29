@@ -6,7 +6,7 @@
 import getisPortrait from "./assets/getis_portrait.png";
 import traePortrait from "./assets/trae_portrait.png";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, multi, order, room, sort } from "./loKit";
+import { badge, build, choose, game, match, multi, order, room, sort } from "./loKit";
 
 const WING = "🧱 5th Grade Wing · Foundations ⭐";
 
@@ -43,7 +43,7 @@ export const ROOM_02 = room(
       ],
       after: "They're <b>partners</b>: the language objective serves the content objective. Usually 1 content + 1 language objective per lesson.",
     }),
-    sort({
+    game({
       title: "Objective or activity?",
       say: "Careful: an objective names the LEARNING, not the activity. Flip each card: objective or activity?",
       learn: `<table><tr><th>❌ Activity (what students do)</th><th>✅ Objective (what students learn)</th></tr>
@@ -52,7 +52,7 @@ export const ROOM_02 = room(
 <tr><td>Students will work in groups.</td><td>Students will <b>justify</b> a group answer using <i>because</i> and evidence in a discussion.</td></tr></table>
 <div class="lo-key"><b>The test:</b> if students could do it and learn nothing, it's an activity, not an objective.</div>`,
       options: ["Objective", "Activity"],
-      cards: [
+      rounds: [
         { t: "Students will complete page 45.", a: 1 },
         { t: "Students will explain a step of their solution using <i>so that</i>, orally.", a: 0 },
         { t: "Students will do a jigsaw.", a: 1 },
@@ -101,7 +101,7 @@ export const ROOM_02 = room(
 export const ROOM_03 = room(
   { roomId: "5th-ucla-english", title: "The Four Domains (+1)", kicker: `${WING} · with Ms. Getis`, teacher: "Ms. Getis", portrait: getisPortrait },
   [
-    sort({
+    game({
       title: "The domain wall",
       say: "The domain is the HOW of a language objective. Which domain does each task use most?",
       learnSay: "Hi, welcome! I teach 5th grade English. The domain is HOW students use language. Here are the four, plus one.",
@@ -113,7 +113,7 @@ export const ROOM_03 = room(
 <p><b>The “+1”:</b> many classrooms add a fifth icon for <b>translanguaging</b>: making connections across languages (e.g., comparing <i>because</i> and <i>porque</i>).</p>
 <div class="lo-key">MLLs often understand (receptive) more than they can yet produce.</div>`,
       options: ["Listening", "Speaking", "Reading", "Writing"],
-      cards: [
+      rounds: [
         { t: "Listen for three causes of the drought in a short video", a: 0 },
         { t: "Explain your solution path to a partner", a: 1 },
         { t: "Annotate the author's claim in an article", a: 2 },
@@ -123,25 +123,25 @@ export const ROOM_03 = room(
       ],
       after: "Pick the domain(s) that fit the <b>task</b>. You don't need all four in every objective, just across the week.",
     }),
-    sort({
-      title: "Mode mixer",
-      say: "California's ELD Standards also group language into three MODES. Mix each task into the right mode.",
+    match({
+      title: "Domain & mode match",
+      say: "Memory Match! Flip two cards at a time to pair each domain or mode with what it means.",
       learn: `<p>The CA ELD Standards (Part I) organize language into three <b>communicative modes</b>:</p>
 <table><tr><th>Mode</th><th>What it means</th><th>Domains</th></tr>
 <tr><td><b>Collaborative</b></td><td>Engaging in dialogue <b>with others</b></td><td>Speaking + listening (and writing together)</td></tr>
 <tr><td><b>Interpretive</b></td><td><b>Understanding</b> texts and speech</td><td>Listening + reading</td></tr>
 <tr><td><b>Productive</b></td><td><b>Creating</b> presentations and written texts</td><td>Speaking + writing</td></tr></table>
 <div class="kb-ex">A <b>debate</b> = speaking + listening, <b>collaborative</b>. A <b>lab report</b> = writing, <b>productive</b>. <b>Reading a primary source closely</b> = <b>interpretive</b>.</div>`,
-      options: ["Collaborative", "Interpretive", "Productive"],
-      cards: [
-        { t: "A partner debate about later school start times", a: 0 },
-        { t: "Reading an article closely to find evidence", a: 1 },
-        { t: "Giving a 2-minute presentation", a: 2 },
-        { t: "Listening to a mini-lecture and taking notes", a: 1 },
-        { t: "A small-group discussion building on each other's ideas", a: 0 },
-        { t: "Writing an argument paragraph", a: 2 },
+      pairs: [
+        ["👂 Listening", "Receptive: taking in spoken language"],
+        ["📖 Reading", "Receptive: taking in written text"],
+        ["🗣️ Speaking", "Productive: saying it out loud"],
+        ["✍️ Writing", "Productive: putting it on paper"],
+        ["🤝 Collaborative", "Talking or writing WITH others"],
+        ["👀 Interpretive", "Understanding what you hear and read"],
       ],
-      cols: 2,
+      cols: 4,
+      after: "Domains are the HOW; modes group them by purpose: collaborative, interpretive, productive.",
     }),
     order({
       title: "Scaffold staircase",
@@ -164,24 +164,6 @@ export const ROOM_03 = room(
       show: [2, 0, 3, 1],
       cols: 4,
       after: "Listen → speak → read → write. By the time students write, they've already <b>heard, said and read</b> the language.",
-    }),
-    choose({
-      title: "The ELPAC window",
-      say: "The ELPAC tests these same four domains. Here's a student like many of ours. What should your objectives focus on?",
-      learn: `<p>The <b>ELPAC</b> tests all four domains, combined into two scores:</p>
-<table><tr><th>Composite</th><th>Domains</th></tr>
-<tr><td><b>Oral language</b></td><td>👂 Listening + 🗣️ Speaking</td></tr>
-<tr><td><b>Written language</b></td><td>📖 Reading + ✍️ Writing</td></tr></table>
-<p>In grades 1–12, the overall score is <b>50% oral, 50% written</b>. Under the new law (AB 2555), <b>Overall Level 4</b> means a student reclassifies.</p>
-<div class="lo-key">Many middle school long-term English learners are strong speakers, but <b>reading and writing</b> hold them back. Objectives that regularly target reading and writing help them get there.</div>`,
-      prompt: `<span class="kb-task">Your 6th grader is a long-term English learner: ELPAC <b>Oral Level 4</b>, <b>Written Level 2</b>.</span>`,
-      options: [
-        "More partner talk: speaking is the key",
-        "Regular reading and writing objectives, with talk as the bridge to writing",
-        "Long vocabulary lists to memorize",
-      ],
-      answer: 1,
-      right: "<b>Exactly.</b> His speaking is already strong. Objectives that build <b>reading and writing</b> (with talk first) grow his Written score, the path to Overall Level 4.",
     }),
     badge({
       title: "You're a Domain Navigator!",
@@ -206,7 +188,7 @@ const FUNCS = ["Explain", "Compare", "Predict", "Sequence", "Summarize", "Argue"
 export const ROOM_04 = room(
   { roomId: "5th-usc-science", title: "Language Functions: What Students DO", kicker: `${WING} · Mrs. Trae's class`, teacher: "Mrs. Trae", portrait: traePortrait },
   [
-    sort({
+    game({
       title: "Function or demand?",
       say: "A function is what students DO with language. A demand is the language they USE to do it. Sort the cards!",
       learnSay: "Hi! I'm out on campus today, so I left you this lesson on my whiteboard. It's all about language FUNCTIONS: what students DO with language.",
@@ -217,7 +199,7 @@ export const ROOM_04 = room(
 <div class="kb-ex"><b>Function:</b> <i>explain</i> how a character changes · <b>Demand:</b> use <i>at first… but later…</i>, <i>because</i>, and trait words</div>
 <div class="lo-key">In the formula <b>DO + USE + HOW</b>, the function is the <b>DO</b>.</div>`,
       options: ["Function (DO)", "Demand (USE)"],
-      cards: [
+      rounds: [
         { t: "compare", a: 0 },
         { t: "use <i>whereas</i> and <i>both</i>", a: 1 },
         { t: "justify", a: 0 },
@@ -226,9 +208,9 @@ export const ROOM_04 = room(
         { t: "the frame “If ___, then ___.”", a: 1 },
       ],
     }),
-    sort({
-      title: "Read the task, find the function",
-      say: "The task tells you the function. Read each task closely: which function does it ask for?",
+    match({
+      title: "Task & function match",
+      say: "Memory Match! Pair each task with the function it asks for.",
       learn: `<table><tr><th>If the task says…</th><th>The function is…</th></tr>
 <tr><td>“Why did…?” / “How does…?”</td><td><b>Explain</b></td></tr>
 <tr><td>“How are ___ and ___ alike and different?”</td><td><b>Compare</b></td></tr>
@@ -237,38 +219,16 @@ export const ROOM_04 = room(
 <tr><td>“What is this mostly about?”</td><td><b>Summarize</b></td></tr>
 <tr><td>“Do you agree?” / “Which is better?”</td><td><b>Argue</b> (or evaluate)</td></tr>
 <tr><td>“What does this graph show?”</td><td><b>Interpret</b></td></tr></table>`,
-      options: FUNCS,
-      select: true,
-      cards: [
-        { t: "What will happen to the deer if the wolves disappear?", a: 2 },
-        { t: "Why did the colonists protest the Stamp Act?", a: 0 },
-        { t: "How are plant and animal cells alike and different?", a: 1 },
-        { t: "Describe the steps of the water cycle.", a: 3 },
-        { t: "What does this temperature graph show?", a: 6 },
-        { t: "Should schools start later? Do you agree?", a: 5 },
-        { t: "What is this article mostly about?", a: 4 },
+      pairs: [
+        ["What will happen if the wolves disappear?", "Predict"],
+        ["Why did the colonists protest?", "Explain"],
+        ["How are plant and animal cells alike and different?", "Compare"],
+        ["Describe the steps of the water cycle.", "Sequence"],
+        ["What does this graph show?", "Interpret"],
+        ["Should schools start later?", "Argue"],
       ],
-      need: "Find all seven functions",
-    }),
-    sort({
-      title: "Function → organizer",
-      say: "Each function has its own organizer and frame. Pick the organizer that fits each function.",
-      learn: `<table><tr><th>Function</th><th>Signal words</th><th>Frame</th><th>Organizer</th></tr>
-<tr><td><b>Compare</b></td><td><i>both, however, whereas</i></td><td>“Both ___, but ___.”</td><td>Venn / double bubble</td></tr>
-<tr><td><b>Sequence</b></td><td><i>first, next, finally</i></td><td>“First ___. Next ___.”</td><td>Flow chart / timeline</td></tr>
-<tr><td><b>Argue</b></td><td><i>I claim, according to</i></td><td>“I claim ___. According to ___.”</td><td>Claim-Evidence-Reasoning</td></tr>
-<tr><td><b>Explain</b> (cause)</td><td><i>because, as a result</i></td><td>“___ happens because ___.”</td><td>Cause &amp; effect chart</td></tr>
-<tr><td><b>Classify</b></td><td><i>is a type of, belongs to</i></td><td>“___ is a type of ___.”</td><td>Tree map</td></tr></table>`,
-      options: ["Venn diagram", "Flow chart", "Claim-Evidence-Reasoning", "Cause & effect chart", "Tree map"],
-      select: true,
-      cards: [
-        { t: "<b>Compare</b> two habitats", a: 0 },
-        { t: "<b>Sequence</b> the stages of a butterfly's life", a: 1 },
-        { t: "<b>Argue</b> whether recess should be longer", a: 2 },
-        { t: "<b>Explain</b> why the ice melted", a: 3 },
-        { t: "<b>Classify</b> animals as mammals, reptiles or birds", a: 4 },
-      ],
-      cols: 1,
+      cols: 4,
+      after: "The task tells you the function. Read it closely!",
     }),
     multi({
       title: "Is it observable?",

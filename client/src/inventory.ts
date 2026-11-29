@@ -15,6 +15,7 @@ import { openChromebook, isChromebookOpen, closeChromebook } from "./chromebook"
 import { openAgenda, isAgendaOpen, closeAgenda } from "./agenda";
 import { openHandout, isHandoutOpen, closeHandout } from "./handout";
 import { isLessonOpen } from "./lessons";
+import { openBadgeFolder, isBadgeFolderOpen } from "./badgeFolder";
 import { loadCharacterProfile, saveCharacterProfile } from "./profile";
 
 export interface ItemDef {
@@ -757,7 +758,7 @@ export function closeBackpack(): void {
 
 function onGlobalKey(e: KeyboardEvent): void {
   if (!bar) return; // not in a game
-  if (isChromebookOpen() || isAgendaOpen() || isHandoutOpen() || isLessonOpen()) return; // the laptop / agenda / handout has the keyboard
+  if (isChromebookOpen() || isAgendaOpen() || isHandoutOpen() || isLessonOpen() || isBadgeFolderOpen()) return; // the laptop / agenda / handout / badges have the keyboard
   const t = e.target as HTMLElement | null;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (document.querySelector(".dialog-overlay, #map-overlay, #settings-modal-overlay[style*='flex']")) return;
@@ -847,6 +848,7 @@ function onPointerUp(e: PointerEvent): void {
     if (clicked === "water-bottle-full") drinkWaterBottle();
     if (clicked === "chromebook") openChromebook(loadCharacterProfile().name); // open the laptop at its login screen
     if (clicked === "student-agenda") openAgenda(loadCharacterProfile().name); // every objective, in detail
+    if (clicked === "assignment-folder") openBadgeFolder(); // the badge collection: earned in color, the rest grayed out
     if (clicked === "community-handout" || clicked === "iep-handout" || clicked === "coteach-handout" || clicked === "eld-standards-handout" || clicked === "eld5-standards-handout") openHandout(clicked); // Mr. Martinez's / Ms. Williams's / Ms. Roldan's / Mr. Guerrero's / Mrs. Nayfeld's handout
     if (clicked === "burrito" || clicked === "burrito-vegan") eatBurrito(clicked);
     return;

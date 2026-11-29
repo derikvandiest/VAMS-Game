@@ -36,6 +36,10 @@ export interface LessonDef {
   device?: "chromebook";
   /** Clear everything the player did (the "Start over" button) */
   reset: () => void;
+  /** The badge earned at the end (shown in the Assignment Folder) */
+  badge?: { icon: string; name: string };
+  /** The room's running score [earned, possible], shown in the header */
+  score?: () => [number, number];
 }
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -84,6 +88,11 @@ export function rerender(): void {
   const learning = !!s.learn && !learnedIn(id).has(step); // the station's learn screen comes first
   const ready = !learning && (s.ready ? s.ready() : true);
   const last = step === steps.length - 1;
+  const sc = overlay.querySelector<HTMLElement>(".lo-score")!;
+  if (lesson.score) {
+    sc.hidden = false;
+    sc.textContent = `⭐ ${lesson.score()[0]} pts`;
+  }
   overlay.querySelector(".lo-dots")!.innerHTML = steps.map((_, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}"></span>`).join("");
   const name = overlay.querySelector<HTMLElement>(".lo-stepname")!;
   name.innerHTML = `<span>Station ${step + 1} of ${steps.length} · ${esc(s.title)}${learning ? " · Learn" : ""}</span>${
@@ -142,6 +151,7 @@ export function openLessonDef(def: LessonDef, alreadyDone: boolean, complete: ()
       <div class="lo-top">
         <div><span class="lo-kicker">${esc(def.kicker)}</span><b>${esc(def.title)}</b></div>
         <div class="lo-dots"></div>
+        <div class="lo-score" hidden></div>
         <button type="button" class="lo-close" aria-label="Close (you can come back)">✕</button>
       </div>
       <div class="lo-stepname"></div>

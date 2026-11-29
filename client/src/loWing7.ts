@@ -1,12 +1,12 @@
 /**
- * Learning Objectives campus, 🎯 7th Grade Wing: APPLYING (⭐⭐⭐), Rooms 9–12.
+ * Learning Objectives campus, 🎯 7th Grade Wing: APPLYING (⭐⭐⭐), Rooms 9–11 (7 USC keeps Mrs. Weber's Learning
+ * Objectives lesson: lessonObjectives.ts).
  * Built from assets/Learning-Objectives-16-Room-Game-Blueprint.md and assets/Learning-Objectives-Rooms/Room-09…12.
  */
 import martinezPortrait from "./assets/martinez_portrait.png";
 import somozaPortrait from "./assets/somoza_portrait.png";
 import bakooPortrait from "./assets/bakoo_portrait.png";
-import weberPortrait from "./assets/weber_portrait.png";
-import { badge, build, choose, game, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🎯 7th Grade Wing · Applying ⭐⭐⭐";
 
@@ -32,28 +32,7 @@ export const ROOM_09 = room(
       show: [2, 0, 3, 1],
       cols: 4,
     }),
-    multi({
-      title: "Your MLL Heart Student",
-      say: "Plan for one real student, not an imaginary “average” one. Which details belong in your Heart Student's profile?",
-      learn: `<p>Your <b>MLL Heart Student</b> is one focal student whose real needs guide your planning:</p>
-<table><tr><th>Profile element</th><th>Example</th></tr>
-<tr><td>Typology</td><td>Long-term EL, 7th grade, 7 years as an EL</td></tr>
-<tr><td>ELPAC</td><td>Oral <b>Level 4</b>, Written <b>Level 2</b></td></tr>
-<tr><td>Strengths</td><td>Strong speaker, funny, loves soccer, bilingual</td></tr>
-<tr><td>Needs</td><td>Academic writing, complex sentences, citing evidence</td></tr>
-<tr><td>What helps</td><td>Talk before writing, frames, a partner</td></tr></table>
-<div class="lo-key">Planning for one real student makes the language demands <b>concrete</b>, and everyone benefits.</div>`,
-      prompt: "Tap everything that belongs in the profile.",
-      items: [
-        { t: "Typology (newcomer, LTEL…)", ok: true },
-        { t: "ELPAC levels (oral, written)", ok: true },
-        { t: "Their strengths and interests", ok: true },
-        { t: "What they need, and what helps", ok: true },
-        { t: "Their name posted on the board", ok: false, why: "Keep it private: it's a planning tool." },
-        { t: "The class average score", ok: false, why: "Plan for a real student, not the “average.”" },
-      ],
-    }),
-    sort({
+    game({
       title: "Exemplar highlighter",
       say: "Here's the exemplar I wrote for my task. Highlight the demands: is each part a word, a sentence structure, or the organization?",
       learn: `<p><b>The exemplar reveals the demand.</b> Write a strong grade-level answer, then highlight what it uses:</p>
@@ -64,14 +43,13 @@ export const ROOM_09 = room(
 <tr><td><b>Organization</b></td><td>change → effect → ripple effect</td></tr></table>`,
       prompt: `<span class="kb-task"><b>Task:</b> “Explain whether 3/4 or 5/8 is greater.” <b>Exemplar:</b> <i>“3/4 is greater than 5/8. First, I changed 3/4 to 6/8 so that both fractions have the same denominator. Since 6/8 is more than 5/8, 3/4 is greater.”</i></span>`,
       options: ["Word", "Sentence structure", "Organization"],
-      cards: [
+      rounds: [
         { t: "<i>denominator</i>", a: 0 },
         { t: "“…<i>so that</i> both fractions have…” (a purpose clause)", a: 1 },
         { t: "“<i>Since</i> 6/8 is more than 5/8, …” (a reason clause)", a: 1 },
         { t: "Answer first → the steps → why it's correct", a: 2 },
         { t: "<i>greater than</i>", a: 0 },
       ],
-      cols: 2,
     }),
     build({
       title: "From exemplar to objective",
@@ -94,7 +72,7 @@ export const ROOM_09 = room(
     badge({
       title: "You're a Backward Planner!",
       say: "Excellent! Write the exemplar first, and keep your Heart Student in mind. Your curriculum's notes and Unit Map help too.",
-      icon: "🔙",
+      icon: "⏪",
       name: "Backward Planner",
       sub: "Plan Backward: The Exemplar Response",
       html: `<ul class="lo-takeaways">
@@ -218,7 +196,7 @@ export const ROOM_11 = room(
       cols: 1,
       after: "Same content. Same function (<b>explain</b>). Different language complexity and support.",
     }),
-    sort({
+    game({
       title: "Rigor check",
       say: "Amplify, don't simplify! These are versions for Emerging students. Did each keep the rigor, or water it down?",
       learn: `<table><tr><th>Stays the same ✅</th><th>Can change 🔄</th></tr>
@@ -228,51 +206,31 @@ export const ROOM_11 = room(
 <tr><td>High <b>expectations</b></td><td>Talk first; product length or format</td></tr></table>
 <div class="lo-key"><b>Fail</b> = the task got easier or changed. <b>Pass</b> = the same concept, with more support.</div>`,
       options: ["✅ Keeps rigor", "❌ Watered down"],
-      cards: [
+      rounds: [
         { t: "Students will copy the definition of photosynthesis.", a: 1 },
         { t: "Students will explain photosynthesis using a labeled diagram, a word bank and “Plants use ___ to make ___.”", a: 0 },
         { t: "Students will color the parts of a plant.", a: 1 },
         { t: "Students will sequence the steps of photosynthesis using picture cards and <i>first, then, finally</i>, orally with a partner.", a: 0 },
       ],
-      cols: 1,
     }),
-    sort({
-      title: "Student profile match",
-      say: "“EL” isn't one group. Match each student to the support that helps most.",
+    match({
+      title: "Learner & support match",
+      say: "Memory Match! Pair each learner with the support that helps most.",
       learn: `<table><tr><th>Profile</th><th>What helps</th></tr>
 <tr><td><b>Newcomer, literate in L1</b></td><td>L1 texts and glossaries, cognates, a same-language partner; content stays grade-level</td></tr>
 <tr><td><b>Interrupted schooling (SIFE)</b></td><td>Visuals, realia, manipulatives, oral first; foundational literacy <b>alongside</b> grade-level content</td></tr>
 <tr><td><b>Long-term EL (LTEL)</b></td><td>Push <b>academic writing</b> and complex sentences; don't over-scaffold speaking</td></tr>
 <tr><td><b>Dually identified</b> (EL + IEP)</td><td>ELD supports <b>plus</b> IEP accommodations; goals aligned with LAGOS</td></tr>
 <tr><td><b>Reclassified (RFEP)</b></td><td>Light support for discipline-specific language; monitored for 4 years</td></tr></table>`,
-      options: ["L1 texts, cognates, same-language partner", "Visuals, manipulatives, oral first", "Push academic writing and complex sentences", "ELD supports plus IEP accommodations", "Light support, monitored 4 years"],
-      select: true,
-      cards: [
-        { t: "Newcomer who reads well in Spanish", a: 0 },
-        { t: "Student with interrupted schooling", a: 1 },
-        { t: "Long-term EL, strong speaker", a: 2 },
-        { t: "EL with an IEP", a: 3 },
-        { t: "Recently reclassified student", a: 4 },
+      pairs: [
+        ["Newcomer who reads in Spanish", "L1 texts + cognates"],
+        ["Interrupted schooling (SIFE)", "Visuals, manipulatives, oral first"],
+        ["Long-term EL", "Push academic writing"],
+        ["EL with an IEP", "ELD supports + IEP accommodations"],
+        ["Recently reclassified", "Light support, 4-year monitoring"],
       ],
-      cols: 1,
-    }),
-    sort({
-      title: "Accommodation or modification?",
-      say: "For MLLs, we almost always want accommodations. Sort each support.",
-      learn: `<table><tr><th>Accommodation (the usual goal)</th><th>Modification (rare; documented)</th></tr>
-<tr><td>Changes <b>how</b> students access or show learning</td><td>Changes <b>what</b> students are expected to learn</td></tr>
-<tr><td>Same standard and objective</td><td>A different standard (e.g., through an IEP)</td></tr>
-<tr><td>Frames, word banks, oral responses, extra time</td><td>A lower-grade standard</td></tr></table>
-<p><b>Avoid labels:</b> use flexible groups, offer supports to everyone (“use the frame if it helps”), and never announce levels out loud.</p>`,
-      options: ["Accommodation", "Modification"],
-      cards: [
-        { t: "A sentence frame", a: 0 },
-        { t: "Answering orally instead of in writing", a: 0 },
-        { t: "Grading against a 5th grade standard in 7th grade", a: 1 },
-        { t: "A bilingual word bank", a: 0 },
-        { t: "Fewer and easier standards than classmates", a: 1 },
-        { t: "Extra time", a: 0 },
-      ],
+      cols: 4,
+      after: "“EL” isn't one group: match the support to the learner.",
     }),
     badge({
       title: "You're a Ladder Builder!",
@@ -286,92 +244,6 @@ export const ROOM_11 = room(
 <li>Different profiles need <b>different</b> supports; LTELs need academic writing.</li>
 <li>Use <b>accommodations</b>, not modifications; <b>fade</b> supports and avoid labels.</li></ul>
 <p class="lo-tip">📏 <b>Proficiency Ladder</b> earned. Try it: differentiate one objective for E, X and B without lowering the content.</p>`,
-    }),
-  ]
-);
-
-// ---------------------------------------------------------------------------------------------------------------
-// Room 12: Objectives Across the Content Areas (Mrs. Weber, 7th USC)
-// ---------------------------------------------------------------------------------------------------------------
-export const ROOM_12 = room(
-  { roomId: "7th-usc-english", title: "Objectives Across the Content Areas", kicker: `${WING} · with Mrs. Weber`, teacher: "Mrs. Weber", portrait: weberPortrait },
-  [
-    sort({
-      title: "Trap finder",
-      say: "Every subject has its own language, and its own traps for MLLs. Which subject does each trap belong to?",
-      learnSay: "Welcome to my classroom! I teach 7th grade English. Mathematicians, scientists and historians all use language differently.",
-      learn: `<table><tr><th>Subject</th><th>Common functions</th><th>Typical demands and traps</th></tr>
-<tr><td>🔢 <b>Math</b></td><td>explain, justify, interpret</td><td>multiple meanings (<i>table, mean</i>); word order: “5 <b>less than</b> x” = x − 5</td></tr>
-<tr><td>🔬 <b>Science</b></td><td>explain, predict, argue from evidence</td><td><b>passive voice</b> (<i>the water is heated</i>); cause-effect connectors; data language</td></tr>
-<tr><td>🏛️ <b>Social studies</b></td><td>sequence, analyze sources, argue</td><td>past tense; <b>sourcing</b> language; <i>state, party, bill</i></td></tr>
-<tr><td>📚 <b>ELA</b></td><td>summarize, analyze, interpret</td><td><b>idioms and figurative language</b>; shades of meaning</td></tr>
-<tr><td>🎨 <b>PE / arts / electives</b></td><td>sequence, describe, give instructions</td><td><b>imperatives</b> (<i>hold, place, stretch</i>); sequence words</td></tr></table>`,
-      options: ["Math", "Science", "Social studies", "ELA", "PE / electives"],
-      select: true,
-      cards: [
-        { t: "“5 <b>less than</b> x” means x − 5", a: 0 },
-        { t: "Passive voice: “The solution <b>was heated</b>.”", a: 1 },
-        { t: "<i>state, party, bill</i> mean something new here", a: 2 },
-        { t: "Idioms: “It's raining cats and dogs.”", a: 3 },
-        { t: "Imperatives: “<b>Bend</b> your knees, <b>follow</b> through.”", a: 4 },
-      ],
-      cols: 1,
-    }),
-    build({
-      title: "Subject doors: history",
-      say: "Step through the history door. Build an objective that fits how historians use language.",
-      learn: `<p><b>Disciplinary literacy:</b> experts in each subject read and write differently (Shanahan &amp; Shanahan; Reading Like a Historian).</p>
-<table><tr><th>Subject</th><th>Sample objective</th></tr>
-<tr><td>Math</td><td>Students will <b>interpret</b> slope in context using “The ___ represents ___ per ___” in writing.</td></tr>
-<tr><td>Science</td><td>Students will <b>predict</b> what happens to a food web using <i>if…then</i> and <i>as a result</i> in a partner discussion.</td></tr>
-<tr><td>ELA</td><td>Students will <b>summarize</b> a chapter using “Somebody-Wanted-But-So-Then” in writing.</td></tr>
-<tr><td>PE</td><td>Students will <b>give instructions</b> for a layup using <i>first, next, then, finally</i> to a teammate.</td></tr></table>
-<div class="lo-key">Historians <b>source</b> documents: who wrote it, when, and why?</div>`,
-      prompt: `<span class="kb-task"><b>Task:</b> Read a soldier's letter from 1776 and discuss what it tells us.</span>`,
-      lead: "Students will",
-      slots: [
-        { name: "DO", options: ["analyze a primary source", "color a map", "learn about 1776"], ok: [0], hint: "What do historians do with a letter?" },
-        { name: "USE", options: ["using if…then and probably", "using “The author was ___, so they might believe ___”", "using first, next, finally"], ok: [1], hint: "Pick the sourcing language historians use." },
-        { name: "HOW", options: ["in a small-group discussion", "by finishing the packet", "in a gallery walk"], ok: [0], hint: "The task says discuss: which domain?" },
-      ],
-    }),
-    choose({
-      title: "Math corner",
-      say: "This math objective ignores a multiple-meaning word that will trip up MLLs. Which revision fixes it?",
-      learn: `<p>Math is full of <b>multiple-meaning words</b> (<i>mean, table, volume, product, base</i>) and <b>word-order traps</b> (<i>5 less than x</i>). A strong math objective <b>names</b> the language students need and plans for the trap:</p>
-<ul><li>Use the math term in a <b>frame</b> students say and write</li><li>Contrast the <b>everyday</b> and <b>math</b> meanings (with a picture on the word wall)</li><li>Have students <b>explain</b> or <b>justify</b>, not just compute</li></ul>
-<div class="kb-ex"><b>Example:</b> “Students will justify whether two ratios are equivalent using ‘For every ___, there are ___’ and <i>because</i>, to a partner and in writing.”</div>`,
-      prompt: `<span class="kb-task"><b>Original:</b> “Students will find the mean of a data set.”</span>`,
-      options: [
-        "Students will find the mean quickly.",
-        "Students will explain how they found the mean (the average, not “unkind”) using “The mean is ___ because ___” in writing.",
-        "Students will learn what mean means.",
-      ],
-      answer: 1,
-      right: "<b>Yes!</b> It plans for the trap (<i>mean</i> ≠ unkind), names the frame, and has students <b>explain</b> in writing.",
-    }),
-    write({
-      title: "Swap shop",
-      say: "Trade with a colleague! Adapt this science objective to YOUR subject.",
-      learn: `<p><b>The formula works in every subject:</b> keep DO + USE + HOW, and swap in your discipline's function and language.</p>
-<p><b>Grade-level team move:</b> agree on <b>one shared language function</b> per month (e.g., “October = cause and effect”) so students practice it in <b>every</b> class. Word Generation found that discussing the same academic words across subjects drove word learning.</p>
-<div class="kb-ex"><b>Science original:</b> Students will <b>predict</b> what happens to a food web using <i>if…then</i> and <i>as a result</i> in a partner discussion.</div>`,
-      prompt: "Adapt the science objective (predict, <i>if…then</i>, <i>as a result</i>, partner discussion) to your own subject.",
-      placeholder: "Students will predict…",
-      model: "<b>Math:</b> Students will <b>predict</b> how the total cost changes if the number of tickets doubles using <i>if…then</i> and <i>as a result</i> with a partner.<br><b>ELA:</b> Students will <b>predict</b> what the character will do next using <i>if…then</i> and text evidence in a partner discussion.<br><b>History:</b> Students will <b>predict</b> how the colonists would react to a new tax using <i>if…then</i> and <i>as a result</i> in a small group.",
-    }),
-    badge({
-      title: "You're a Content Connector!",
-      say: "Fantastic! Every subject has its own language, and every teacher is a language teacher.",
-      icon: "🔗",
-      name: "Content Connector",
-      sub: "Objectives Across the Content Areas",
-      html: `<ul class="lo-takeaways">
-<li><b>Every subject has its own language</b>: functions, demands and traps.</li>
-<li>Use the <b>formula</b> with your subject's functions and demands.</li>
-<li><b>Anticipate traps:</b> multiple meanings, word order, passive voice, sourcing.</li>
-<li><b>Collaborate across subjects</b> on shared academic language.</li></ul>
-<p class="lo-tip"><b>Try it:</b> write two objectives for your subject, and name one language trap you'll address.</p>`,
     }),
   ]
 );

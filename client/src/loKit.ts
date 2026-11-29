@@ -4,11 +4,22 @@
  *
  * Station types: sort (cards into categories), choose (one right answer), multi (tap all that apply), order (tap in
  * order), build (pick one piece per slot to assemble an objective), write (write your own, then compare with a model),
- * and the final badge.
+ * game (a quick-fire quiz show), match (a memory game: flip two cards, find the pairs), and the final badge.
+ *
+ * Every station scores points (first-try answers earn the most); the room adds them up (shown at the top of the lesson)
+ * and the badge screen shows the total and 1–3 stars.
  */
 import { esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
 
-export type Station = LessonStep & { reset?: () => void };
+export type Station = LessonStep & {
+  reset?: () => void;
+  /** [points earned, points possible] */
+  points?: () => [number, number];
+  /** The room's badge (only on the badge station) */
+  badgeInfo?: { icon: string; name: string };
+  /** The badge station is told how to read the room's total score */
+  setScore?: (fn: () => [number, number]) => void;
+};
 
 interface Base {
   title: string;
@@ -27,6 +38,7 @@ const tip = (html?: string): string => (html ? `<p class="lo-tip">${html}</p>` :
 /** Sort each card into one of the options (2–4 buttons, or a dropdown with `select`) */
 export function sort(b: Base & { prompt?: string; options: string[]; cards: Array<{ t: string; a: number; why?: string }>; cols?: 1 | 2 | 3; select?: boolean }): Station {
   let picks = new Map<number, number>();
+  let missed = new Set<number>();
   const done = () => b.cards.every((c, i) => picks.get(i) === c.a);
   return {
     title: b.title,
@@ -56,29 +68,32 @@ export function sort(b: Base & { prompt?: string; options: string[]; cards: Arra
       </div>
       ${done() ? tip(b.after) : ""}`,
     wire: (root) => {
-      root.querySelectorAll<HTMLElement>("[data-kc]").forEach((el) =>
-        el.addEventListener("click", () => {
-          picks.set(Number(el.dataset.kc), Number(el.dataset.v));
-          rerender();
-        })
-      );
+      const pick = (i: number, v: number) => {
+        picks.set(i, v);
+        if (v !== b.cards[i].a) missed.add(i);
+        rerender();
+      };
+      root.querySelectorAll<HTMLElement>("[data-kc]").forEach((el) => el.addEventListener("click", () => pick(Number(el.dataset.kc), Number(el.dataset.v))));
       root.querySelectorAll<HTMLSelectElement>("[data-ks]").forEach((el) =>
         el.addEventListener("change", () => {
-          if (el.value === "") return;
-          picks.set(Number(el.dataset.ks), Number(el.value));
-          rerender();
+          if (el.value !== "") pick(Number(el.dataset.ks), Number(el.value));
         })
       );
     },
     ready: done,
     need: b.need ?? "Sort them all",
-    reset: () => (picks = new Map()),
+    points: () => [b.cards.filter((c, i) => picks.get(i) === c.a && !missed.has(i)).length * 100, b.cards.length * 100],
+    reset: () => {
+      picks = new Map();
+      missed = new Set();
+    },
   };
 }
 
 /** One question, one right answer (the other choices explain why they're not it) */
 export function choose(b: Base & { prompt: string; options: string[]; answer: number; right: string; wrong?: string }): Station {
   let pick = -1;
+  let missedOnce = false;
   return {
     title: b.title,
     say: b.say,
@@ -97,12 +112,17 @@ export function choose(b: Base & { prompt: string; options: string[]; answer: nu
       root.querySelectorAll<HTMLElement>("[data-kp]").forEach((el) =>
         el.addEventListener("click", () => {
           pick = Number(el.dataset.kp);
+          if (pick !== b.answer) missedOnce = true;
           rerender();
         })
       ),
     ready: () => pick === b.answer,
     need: b.need ?? "Pick the best answer",
-    reset: () => (pick = -1),
+    points: () => [pick === b.answer && !missedOnce ? 100 : 0, 100],
+    reset: () => {
+      pick = -1;
+      missedOnce = false;
+    },
   };
 }
 
@@ -138,6 +158,7 @@ export function multi(b: Base & { prompt: string; items: Array<{ t: string; ok: 
       ),
     ready: () => found() === goal,
     need: b.need ?? `Find all ${goal}`,
+    points: () => [Math.max(0, found() * 100 - b.items.filter((x, i) => !x.ok && tapped.has(i)).length * 50), goal * 100],
     reset: () => (tapped = new Set()),
   };
 }
@@ -146,6 +167,7 @@ export function multi(b: Base & { prompt: string; items: Array<{ t: string; ok: 
 export function order(b: Base & { prompt: string; items: Array<{ t: string; s?: string }>; show: number[]; cols?: 2 | 3 | 4 | 5 }): Station {
   let seq: number[] = [];
   let wrong = -1;
+  let slipped = new Set<number>(); // positions where a wrong card was tapped first
   const done = () => seq.length === b.items.length;
   return {
     title: b.title,
@@ -173,15 +195,20 @@ export function order(b: Base & { prompt: string; items: Array<{ t: string; s?: 
           if (i === seq.length) {
             seq.push(i);
             wrong = -1;
-          } else wrong = i;
+          } else {
+            wrong = i;
+            slipped.add(seq.length);
+          }
           rerender();
         })
       ),
     ready: done,
     need: b.need ?? "Put them all in order",
+    points: () => [seq.filter((_, k) => !slipped.has(k)).length * 100, b.items.length * 100],
     reset: () => {
       seq = [];
       wrong = -1;
+      slipped = new Set();
     },
   };
 }
@@ -192,6 +219,7 @@ export function order(b: Base & { prompt: string; items: Array<{ t: string; s?: 
  */
 export function build(b: Base & { prompt: string; lead: string; slots: Array<{ name: string; options: string[]; ok: number[]; hint: string }>; end?: string }): Station {
   let picks: number[] = b.slots.map(() => -1);
+  let missed = new Set<number>();
   const good = (s: number) => b.slots[s].ok.includes(picks[s]);
   const done = () => b.slots.every((_, s) => good(s));
   return {
@@ -215,13 +243,19 @@ export function build(b: Base & { prompt: string; lead: string; slots: Array<{ n
     wire: (root) =>
       root.querySelectorAll<HTMLElement>("[data-kb]").forEach((el) =>
         el.addEventListener("click", () => {
-          picks[Number(el.dataset.kb)] = Number(el.dataset.v);
+          const s = Number(el.dataset.kb);
+          picks[s] = Number(el.dataset.v);
+          if (!good(s)) missed.add(s);
           rerender();
         })
       ),
     ready: done,
     need: b.need ?? "Fill every slot so it works",
-    reset: () => (picks = b.slots.map(() => -1)),
+    points: () => [b.slots.filter((_, s) => good(s) && !missed.has(s)).length * 100, b.slots.length * 100],
+    reset: () => {
+      picks = b.slots.map(() => -1);
+      missed = new Set();
+    },
   };
 }
 
@@ -257,6 +291,7 @@ export function write(b: Base & { prompt: string; placeholder: string; model: st
     },
     ready: () => shown,
     need: b.need ?? "Write yours, then compare",
+    points: () => [shown ? 100 : 0, 100],
     reset: () => {
       text = "";
       shown = false;
@@ -268,7 +303,7 @@ export function write(b: Base & { prompt: string; placeholder: string; model: st
  * A quick-fire game: one card per round, tap the answer. A first-try answer scores 100 points plus a streak bonus;
  * a miss resets the streak (try again until you get it). Stars at the end for first-try accuracy.
  */
-export function game(b: Base & { options?: string[]; rounds: Array<{ t: string; a: number; why: string; options?: string[] }> }): Station {
+export function game(b: Base & { prompt?: string; options?: string[]; rounds: Array<{ t: string; a: number; why?: string; options?: string[] }> }): Station {
   let i = 0;
   let score = 0;
   let streak = 0;
@@ -293,14 +328,14 @@ export function game(b: Base & { options?: string[]; rounds: Array<{ t: string; 
           <b>${score} points!</b><small>${firstTry} of ${N} on the first try</small></div>${tip(b.after)}`;
       }
       const r = b.rounds[i];
-      return `${bar}
+      return `${bar}${b.prompt ? `<p class="kb-prompt">${b.prompt}</p>` : ""}
         <div class="kg-card ${answered ? "win" : missed >= 0 ? "miss" : ""}" ${missed >= 0 && !answered ? `data-shake="${Date.now()}"` : ""}>${r.t}</div>
         <div class="kg-opts">${opts(i)
           .map((o, k) => `<button type="button" class="${answered && k === r.a ? "right" : !answered && k === missed ? "wrong" : ""}" data-kg="${k}" ${answered ? "disabled" : ""}>${esc(o)}</button>`)
           .join("")}</div>
         ${
           answered
-            ? `<div class="kg-why"><b>${missedThisRound ? "✓ Got it." : `✓ +${100 + 25 * Math.max(0, streak - 1)}!`}</b> ${r.why}</div>
+            ? `<div class="kg-why"><b>${missedThisRound ? "✓ Got it." : `✓ +${100 + 25 * Math.max(0, streak - 1)}!`}</b> ${r.why ?? ""}</div>
                <div class="lo-tryrow"><button type="button" class="lo-try-it" data-kgnext>${i === N - 1 ? "See my score →" : "Next round →"}</button></div>`
             : missed >= 0
               ? `<p class="el-no">Not quite. Try again!</p>`
@@ -336,6 +371,7 @@ export function game(b: Base & { options?: string[]; rounds: Array<{ t: string; 
     },
     ready: done,
     need: b.need ?? "Finish every round",
+    points: () => [score, N * 100 + (25 * N * (N - 1)) / 2],
     reset: () => {
       i = score = streak = firstTry = 0;
       missed = -1;
@@ -344,16 +380,106 @@ export function game(b: Base & { options?: string[]; rounds: Array<{ t: string; 
   };
 }
 
-/** The last station: the room's badge and takeaways */
-export function badge(b: { title: string; say: string; icon: string; name: string; sub: string; html: string }): Station {
+/**
+ * Memory Match: face-down cards; flip two at a time to find the pairs (a term and its match). A pair found with no
+ * mismatch since the last one earns 100; each mismatch costs the next pair 20 (never below 40).
+ */
+export function match(b: Base & { prompt?: string; pairs: Array<[string, string]>; cols?: 3 | 4 }): Station {
+  type Card = { pair: number; side: 0 | 1; t: string };
+  const deal = (): Card[] => {
+    const cards: Card[] = b.pairs.flatMap(([a, c], i) => [{ pair: i, side: 0 as const, t: a }, { pair: i, side: 1 as const, t: c }]);
+    // a fixed shuffle (same every time, so it can be learned and tested), mixing terms and matches
+    return cards.map((c, k) => ({ c, k: (k * 7 + 3) % cards.length })).sort((x, y) => x.k - y.k).map((x) => x.c);
+  };
+  let cards = deal();
+  let found = new Set<number>();
+  let open: number[] = [];
+  let misses = 0;
+  let pts = 0;
+  let flips = 0;
+  const N = b.pairs.length;
   return {
     title: b.title,
     say: b.say,
-    body: () => `<div class="lo-badge"><span>${b.icon}</span><div><b>${b.name}</b><small>${b.sub}</small></div></div>${b.html}`,
+    learn: b.learn,
+    learnSay: b.learnSay,
+    body: () => `
+      ${b.prompt ? `<p class="kb-prompt">${b.prompt}</p>` : ""}
+      <div class="kg-board"><span>⭐ <b>${pts}</b> pts</span><span>🃏 pairs <b>${found.size}</b> / ${N}</span><span>Flips <b>${flips}</b></span>
+        <div class="kg-prog"><i style="width:${Math.round((found.size / N) * 100)}%"></i></div></div>
+      <div class="km-grid c${b.cols ?? 4}">
+        ${cards
+          .map((c, k) => {
+            const up = found.has(c.pair) || open.includes(k);
+            return `<button type="button" class="km-card ${found.has(c.pair) ? "found" : up ? "up" : ""} ${c.side ? "m" : "t"}" data-km2="${k}" ${up ? "disabled" : ""}>
+              ${up ? `<span>${c.t}</span>` : `<span class="km-back">?</span>`}</button>`;
+          })
+          .join("")}
+      </div>
+      ${found.size === N ? tip(b.after ?? "All pairs found!") : open.length === 2 ? `<p class="el-no">Not a pair. Remember where they were!</p>` : ""}`,
+    wire: (root) =>
+      root.querySelectorAll<HTMLElement>("[data-km2]").forEach((el) =>
+        el.addEventListener("click", () => {
+          const k = Number(el.dataset.km2);
+          if (open.length === 2) open = []; // a mismatched pair turns back over on the next flip
+          open.push(k);
+          flips += 1;
+          if (open.length === 2) {
+            const [x, y] = open.map((i) => cards[i]);
+            if (x.pair === y.pair) {
+              found.add(x.pair);
+              pts += Math.max(40, 100 - misses * 20);
+              misses = 0;
+              open = [];
+            } else misses += 1;
+          }
+          rerender();
+        })
+      ),
+    ready: () => found.size === N,
+    need: b.need ?? "Find every pair",
+    points: () => [pts, N * 100],
+    reset: () => {
+      cards = deal();
+      found = new Set();
+      open = [];
+      misses = pts = flips = 0;
+    },
   };
 }
 
-/** A room: its stations, with "Start over" clearing every station */
+/** 1–3 stars for a score */
+export const starsFor = (got: number, max: number): number => (max <= 0 ? 3 : got / max >= 0.9 ? 3 : got / max >= 0.65 ? 2 : 1);
+
+/** The last station: the room's badge (with the room's score and stars) and takeaways */
+export function badge(b: { title: string; say: string; icon: string; name: string; sub: string; html: string }): Station {
+  let score: () => [number, number] = () => [0, 0];
+  return {
+    title: b.title,
+    say: b.say,
+    badgeInfo: { icon: b.icon, name: b.name },
+    setScore: (fn) => (score = fn),
+    body: () => {
+      const [got, max] = score();
+      const stars = starsFor(got, max);
+      return `<div class="lo-badge kb-earned"><span>${b.icon}</span><div><b>${b.name}</b><small>${b.sub}</small></div>
+        <div class="kb-score"><div class="kg-stars">${"★".repeat(stars)}<span>${"★".repeat(3 - stars)}</span></div><b>${got}</b><small>of ${max} points</small></div></div>
+        ${b.html}<p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>`;
+    },
+  };
+}
+
+/** A room: its stations, a running score, the badge for the folder, and "Start over" clearing every station */
 export function room(def: Omit<LessonDef, "steps" | "reset">, steps: Station[]): LessonDef {
-  return { ...def, steps, reset: () => steps.forEach((s) => s.reset?.()) };
+  const score = (): [number, number] =>
+    steps.reduce<[number, number]>(
+      (acc, s) => {
+        const [g, m] = s.points?.() ?? [0, 0];
+        return [acc[0] + g, acc[1] + m];
+      },
+      [0, 0]
+    );
+  const b = steps.find((s) => s.badgeInfo);
+  b?.setScore?.(score);
+  return { ...def, steps, badge: b?.badgeInfo, score, reset: () => steps.forEach((s) => s.reset?.()) };
 }

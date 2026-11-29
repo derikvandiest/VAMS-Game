@@ -234,45 +234,11 @@ const STEPS: LessonStep[] = [
     need: "Match all four parts",
   },
   {
-    title: "Myth busters",
-    learn: `<p>A meta-analysis of <b>55 studies</b> (Carbonneau, Marley &amp; Selig, 2013) found that manipulatives help, especially when:</p>
-<ul><li><b>The tools are simple.</b> Plain models led to far better retention than realistic, decorative ones, because flashy details distract.</li>
-<li><b>The teacher guides the learning.</b> Modeling and guidance worked far better than free exploration. Always connect the model to words and symbols.</li>
-<li><b>Everyone uses them.</b> Hands-on models are good for all students (UDL), and advanced students use them to explain and predict.</li></ul>`,
-    say: "Let's check the research. True or false?",
-    body: () => `
-      <div class="mn-myths">
-        ${MYTHS.map((m, i) => {
-          const pick = state.myths.get(i);
-          const right = pick === false;
-          return `<div class="lo-card wide ${pick !== undefined ? (right ? "good" : "bad") : ""}">
-            <p>“${esc(m.t)}”</p>
-            ${
-              right
-                ? `<small>❌ Myth! ${esc(m.why)}</small>`
-                : `<div class="lo-btns"><button type="button" data-myth="${i}" data-v="1">True</button><button type="button" data-myth="${i}" data-v="0">False</button></div>
-                   ${pick !== undefined ? `<small class="lo-try">That's what many people think. Look again!</small>` : ""}`
-            }
-          </div>`;
-        }).join("")}
-      </div>`,
-    wire: (root) => {
-      root.querySelectorAll<HTMLElement>("[data-myth]").forEach((b) =>
-        b.addEventListener("click", () => {
-          state.myths.set(Number(b.dataset.myth), b.dataset.v === "1");
-          rerender();
-        })
-      );
-    },
-    ready: () => MYTHS.every((_, i) => state.myths.get(i) === false),
-    need: "Bust all three myths",
-  },
-  {
     title: "You're a Master Builder!",
     say:
       "Great work, scientist! A model a student built is real evidence of learning, even before they can explain it in English. Hands on the models, words in their mouths!",
     body: () => `
-      <div class="lo-badge"><span>🔬</span><div><b>Master Builder</b><small>Manipulatives for MLLs · ELD PD with Mr. Stauffer</small></div></div>
+      <div class="lo-badge"><span>🔬</span><div><b>Master Builder</b><small>Manipulatives for MLLs · ELD PD with Mr. Stauffer</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <div class="go-route mn-route"><span>🧱 Show it</span>→<span>🗣️ Say it</span>→<span>✏️ Draw it</span>→<span>✍️ Write it</span></div>
       <ul class="lo-takeaways">
         <li><b>Real objects and simple models:</b> rock kits, bead or molecule kits, cell models, a water cycle in a zip bag, magnets, balances and masses.</li>
@@ -284,6 +250,7 @@ const STEPS: LessonStep[] = [
 ];
 
 export const MANIPULATIVES_LESSON: LessonDef = {
+  badge: { icon: "🔬", name: "Master Builder" },
   roomId: "6th-lmu-science",
   title: "Using Manipulatives to Support MLLs",
   kicker: "ELD PD · facilitated by Mr. Stauffer",

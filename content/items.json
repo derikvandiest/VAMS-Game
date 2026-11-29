@@ -5,7 +5,7 @@
       "id": "assignment-folder",
       "name": "Assignment Folder",
       "icon": "📁",
-      "description": "Holds the 16 classroom assignments you need to turn in to Mr. Van Diest at the ELD classroom. Every assignment you complete goes in here.",
+      "description": "Holds your 16 classroom assignments and the badge you earn in each one. Click it to see your badge collection: the badges you still need are grayed out.",
       "stack": 1,
       "starter": true
     },

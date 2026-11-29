@@ -5,7 +5,7 @@
 import kurisuPortrait from "./assets/kurisu_portrait.png";
 import ramirezPortrait from "./assets/ramirez_portrait.png";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, game, match, multi, order, room, sort, write } from "./loKit";
 
 const WING = "🏆 8th Grade Wing · Mastery ⭐⭐⭐⭐";
 
@@ -22,25 +22,7 @@ export const ROOM_13 = room(
     device: "chromebook",
   },
   [
-    choose({
-      title: "Translator booth",
-      say: "Turn this teacher objective into a student-friendly one. Which version works best for students?",
-      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: making objectives visible to students.",
-      learn: `<p><b>Posting isn't enough.</b> Objectives help when students <b>understand, use and return to</b> them.</p>
-<table><tr><th>Teacher version</th><th>Student-friendly version</th></tr>
-<tr><td>Students will explain energy flow in a food web using <i>because</i> and <i>as a result</i> in a partner discussion and two written sentences.</td><td><b>I can</b> explain how energy moves in a food web using <b>because</b> and <b>as a result</b> when I talk and write. 🗣️✍️</td></tr>
-<tr><td>Students will compare two characters using <i>both, whereas</i> in a written paragraph.</td><td><b>I can</b> compare two characters using <b>both</b> and <b>whereas</b> in my writing. ✍️</td></tr></table>
-<p><b>Tips:</b> start with “I can” or “We are learning to” · keep the <b>target words</b> (bold or color them) · add <b>domain icons</b> 👂🗣️📖✍️ · offer L1 support · read it aloud together and have students paraphrase it.</p>`,
-      prompt: `<span class="kb-task"><b>Teacher version:</b> Students will justify a solution using “I know ___ because ___” to a partner.</span>`,
-      options: [
-        "I can do math today.",
-        "I can prove my answer is right by telling my partner, “I know ___ because ___.” 🗣️👂",
-        "SWBAT justify solutions (CCSS 8.EE.7).",
-      ],
-      answer: 1,
-      right: "<b>Yes!</b> Student-friendly words, the <b>target language kept</b>, and icons for the domains. (Standard codes guide <i>your</i> planning, not students.)",
-    }),
-    sort({
+    game({
       title: "Success criteria builder",
       say: "Success criteria show what success looks and sounds like. Is each one about the product, the process, or the language?",
       learn: `<p>The <b>learning intention</b> says what students will <b>learn</b>. The <b>success criteria</b> say how they'll <b>know</b> they learned it.</p>
@@ -51,7 +33,7 @@ export const ROOM_13 = room(
 <tr><td><b>Language</b>: the target language</td><td>“I used <i>whereas</i> to show a difference.”</td></tr></table>
 <div class="lo-key">In grades 6–8, <b>co-create</b> criteria: show an exemplar, ask “What makes this strong?”, and turn the answers into criteria. (Success criteria: reported effect ≈ 0.88 in Visible Learning syntheses.)</div>`,
       options: ["Product", "Process", "Language"],
-      cards: [
+      rounds: [
         { t: "“My paragraph has a claim, 2 pieces of evidence and a conclusion.”", a: 0 },
         { t: "“I read the text twice and talked with my partner before writing.”", a: 1 },
         { t: "“I used <i>although</i> to show a contrast.”", a: 2 },
@@ -141,9 +123,9 @@ export const ROOM_14 = room(
       show: [3, 1, 0, 2],
       cols: 4,
     }),
-    sort({
-      title: "Routine toolbox",
-      say: "Pick the talk routine that fits each objective. Many are Math Language Routines built into Illustrative Math!",
+    match({
+      title: "Routine match",
+      say: "Memory Match! Pair each talk routine with how it works.",
       learn: `<table><tr><th>Routine</th><th>How it works</th><th>Best for</th></tr>
 <tr><td><b>MLR1 Stronger &amp; Clearer</b></td><td>Write → share with 2–3 partners → revise</td><td>explain, justify</td></tr>
 <tr><td><b>MLR4 Information Gap</b></td><td>Partners hold different information and <b>must</b> ask and explain</td><td>ask/answer, describe</td></tr>
@@ -151,35 +133,17 @@ export const ROOM_14 = room(
 <tr><td><b>MLR7 Compare &amp; Connect</b></td><td>Compare strategies or representations</td><td>compare, analyze</td></tr>
 <tr><td><b>Structured debate</b></td><td>Pro/con roles with argument frames</td><td>argue, justify</td></tr></table>
 <p>Also great: Think-Pair-Share, Stand Up-Hand Up-Pair Up, Inside-Outside Circle.</p>`,
-      options: ["MLR1 Stronger & Clearer", "MLR4 Information Gap", "MLR6 Three Reads", "MLR7 Compare & Connect", "Structured debate"],
-      select: true,
-      cards: [
-        { t: "Justify a solution, then revise the explanation after feedback", a: 0 },
-        { t: "Ask questions to get the missing data from a partner", a: 1 },
-        { t: "Make sense of a long word problem before solving", a: 2 },
-        { t: "Compare two solution strategies", a: 3 },
-        { t: "Argue whether phones should be allowed in class", a: 4 },
+      pairs: [
+        ["MLR1 Stronger & Clearer", "Write, share with partners, revise"],
+        ["MLR4 Information Gap", "Partners must ask for the missing info"],
+        ["MLR6 Three Reads", "Read a problem three times"],
+        ["MLR7 Compare & Connect", "Compare two strategies"],
+        ["Structured debate", "Argue with pro/con roles"],
       ],
-      cols: 1,
+      cols: 4,
+      after: "Pick routines where students can't finish without the target language.",
     }),
-    choose({
-      title: "Make it essential",
-      say: "The best practice tasks make the target language ESSENTIAL. Which activity makes students use it?",
-      learn: `<p>Research on ELD (Saunders, Goldenberg &amp; Marcelletti, 2013): interactive tasks work best when the target language is <b>essential</b> to finish the task and students <b>must produce it</b>.</p>
-<table><tr><th>Objective</th><th>✅ Aligned</th><th>❌ Misaligned</th></tr>
-<tr><td>Compare two characters using <i>whereas</i> in writing</td><td>Venn → partner talk → comparison paragraph</td><td>Watching a clip with no discussion</td></tr>
-<tr><td>Justify a math solution orally using “I know ___ because ___”</td><td>MLR1 partner rounds</td><td>An independent practice set only</td></tr></table>
-<p><b>Scaffolds match the demand:</b> words → word wall with visuals and cognates; sentences → frames; organization → graphic organizers; concepts → manipulatives.</p>`,
-      prompt: `<span class="kb-task"><b>Objective:</b> Explain cause and effect using <i>as a result</i> in speaking and writing.</span>`,
-      options: [
-        "A silent worksheet: fill in the vocabulary blanks",
-        "An info gap: partners hold cause and effect cards and must say each match aloud using “as a result”",
-        "Watch a video about ecosystems",
-      ],
-      answer: 1,
-      right: "<b>Yes!</b> Students <b>can't finish without saying</b> the target language. Follow it with a talk → write step.",
-    }),
-    sort({
+    game({
       title: "Teacher moves",
       say: "Your words build students' language too. A student says something, and the teacher responds. Name each teacher move.",
       learn: `<table><tr><th>Move</th><th>Example</th></tr>
@@ -189,13 +153,12 @@ export const ROOM_14 = room(
 <tr><td><b>Press for details</b></td><td>“Can you say more? Why do you think that?”</td></tr></table>
 <p>Also: <b>model</b> with a think-aloud, give <b>wait time</b> (5–10 seconds; MLLs may be translating), and <b>collect and display</b> student language on a chart.</p>`,
       options: ["Recast", "Prompt", "Revoice", "Press for details"],
-      cards: [
+      rounds: [
         { t: "Student: “The plants more less.” → “Yes, the plants <b>decreased</b>.”", a: 0 },
         { t: "“Try that again using <i>as a result</i>.”", a: 1 },
         { t: "“So you're saying the fox wouldn't have food. As a result, what would happen?”", a: 2 },
         { t: "“Can you say more? Why do you think that?”", a: 3 },
       ],
-      cols: 1,
     }),
     badge({
       title: "You're a Practice Designer!",
@@ -219,10 +182,9 @@ export const ROOM_14 = room(
 export const ROOM_15 = room(
   { roomId: "8th-lmu-humanities", title: "Assess the Objective", kicker: `${WING} · with Mr. Ramirez`, teacher: "Mr. Ramirez", portrait: ramirezPortrait },
   [
-    sort({
-      title: "Evidence planner",
-      say: "If you don't check it, you don't know. Choose the best evidence for each objective.",
-      learnSay: "Welcome! I teach 8th grade history. Plan the evidence BEFORE the lesson: what will students say or write that shows they met the objective?",
+    match({
+      title: "Evidence match",
+      say: "Memory Match! Pair each objective with the best evidence to collect.",
       learn: `<p>Match the evidence to the <b>domain</b> and the <b>timing</b>:</p>
 <table><tr><th>Check</th><th>Good for</th></tr>
 <tr><td><b>Listening checklist</b> (teacher or co-teacher)</td><td>Speaking, during partner talk</td></tr>
@@ -230,15 +192,14 @@ export const ROOM_15 = room(
 <tr><td><b>Recording or observation notes</b> of a group</td><td>Discussions</td></tr>
 <tr><td><b>Gist statements + summary</b></td><td>Reading and summarizing</td></tr>
 <tr><td><b>Partner “say it back”</b>, thumbs or 1–4 self-rating</td><td>Quick checks for everyone</td></tr></table>`,
-      options: ["2-sentence exit ticket", "Listening checklist during partner talk", "Recording or notes from the group discussion", "Gist statements + a summary"],
-      select: true,
-      cards: [
-        { t: "Explain energy flow using <i>as a result</i> <b>in writing</b>", a: 0 },
-        { t: "Justify a math answer <b>orally</b> using “I know ___ because ___”", a: 1 },
-        { t: "Compare two characters using <i>whereas</i> <b>in a group discussion</b>", a: 2 },
-        { t: "Summarize a text <b>in writing</b> while reading", a: 3 },
+      pairs: [
+        ["Explain using <i>as a result</i>, in writing", "2-sentence exit ticket"],
+        ["Justify orally: “I know ___ because ___”", "Listening checklist during partner talk"],
+        ["Compare in a group discussion", "Recording or observation notes"],
+        ["Summarize while reading", "Gist statements + summary"],
       ],
-      cols: 1,
+      cols: 4,
+      after: "Plan the evidence before the lesson, matched to the domain.",
     }),
     build({
       title: "Two-row rubric lab",
@@ -256,21 +217,7 @@ export const ROOM_15 = room(
       ],
       after: "Correct history, developing English: a strong content score, plus specific language feedback.",
     }),
-    choose({
-      title: "Feedback booth",
-      say: "Now give feedback on a student's sentence. Which feedback helps most?",
-      learn: `<table><tr><th>Effective feedback is…</th><th>Example</th></tr>
-<tr><td><b>Specific to the objective</b></td><td>“You used <i>as a result</i> to connect your evidence: exactly our goal.”</td></tr>
-<tr><td><b>A next step</b></td><td>“Next, try <i>consequently</i> in your second sentence.”</td></tr>
-<tr><td><b>Positive</b></td><td>Language growth is learning, not a mistake to punish</td></tr>
-<tr><td><b>Timely and actionable</b></td><td>During the lesson, with time to revise</td></tr></table>
-<p><b>Fair grading:</b> don't lower content grades for grammar or spelling; allow oral, visual or L1 ways to show content; allow retakes.</p>`,
-      prompt: `<span class="kb-task"><b>Objective:</b> justify a claim using <i>because</i>. <b>Student:</b> “The colonists protested because the tax was unfair.”</span>`,
-      options: ["“Good job!”", "“−2 for a short answer.”", "“You used because to connect your reason: that's our goal! Next, add a piece of evidence with according to.”"],
-      answer: 2,
-      right: "<b>Yes:</b> specific to the objective, positive, and it gives a <b>next step</b>.",
-    }),
-    sort({
+    game({
       title: "Close the loop",
       say: "Use the evidence to plan tomorrow. What's the next step for each result?",
       learn: `<table><tr><th>If the evidence shows…</th><th>Then…</th></tr>
@@ -280,14 +227,12 @@ export const ROOM_15 = room(
 <tr><td>Content not understood</td><td><b>Reteach the content</b> with visuals and manipulatives</td></tr></table>
 <div class="lo-key">Daily language evidence connects to the <b>ELPAC</b> domains, and to students' goal of reclassifying.</div>`,
       options: ["Raise the demand, fade frames", "Small-group reteach", "Keep moving; add language practice", "Reteach the content"],
-      select: true,
-      cards: [
+      rounds: [
         { t: "Almost everyone used <i>as a result</i> accurately.", a: 0 },
         { t: "Five students couldn't use it yet, even with the frame.", a: 1 },
         { t: "Students understood the history, but their English is still developing.", a: 2 },
         { t: "Most students misunderstood why the colonists protested.", a: 3 },
       ],
-      cols: 1,
     }),
     badge({
       title: "You're an Evidence Expert!",
@@ -355,57 +300,34 @@ export const ROOM_16 = room(
       answer: 1,
       right: "<b>Yes!</b> Designated ELD targets <b>how English works</b> using our Lift curriculum, and that same cause-and-effect language helps students in science. It's not reteaching another subject's content.",
     }),
-    order({
-      title: "The reclassification pathway",
-      say: "Daily objectives add up! Trace how they lead to reclassification.",
+    game({
+      title: "Reclassification quick-fire",
+      say: "Quick-fire round! True or false: how daily objectives connect to reclassification.",
       learn: `<p>Under <b>AB 2555</b> (signed September 27, 2026), the Summative ELPAC <b>Overall Level 4</b> is the only reclassification criterion. Daily, intentional language instruction is how students get there.</p>
 <ul><li>Middle school LTELs often reach <b>oral</b> Level 4, but need <b>written</b> growth: plan writing-focused objectives regularly.</li>
 <li>This year our ELPAC testing runs from <b>February through the end of March</b>, first thing in the morning (with snacks!).</li></ul>
 <p><b>Long-term focus by group:</b> newcomers grow fast with visuals, L1 and frames · LTELs need academic writing and goal-setting · dually identified students' objectives align with their IEP language goals · RFEP students get light support and 4 years of monitoring.</p>`,
-      prompt: "Tap the steps from daily lessons to reclassification.",
-      items: [
-        { t: "Daily language objectives in every class", s: "practice + feedback" },
-        { t: "Growth in listening, speaking, reading and writing" },
-        { t: "ELPAC Oral and Written scores rise" },
-        { t: "Overall Level 4: reclassified!", s: "AB 2555" },
+      options: ["True", "False"],
+      rounds: [
+        { t: "Overall Level 4 on the Summative ELPAC is the only reclassification criterion.", a: 0, why: "That's AB 2555." },
+        { t: "Grades still decide whether a student reclassifies.", a: 1, why: "Grades were removed as a criterion under AB 2555." },
+        { t: "Once reclassified, a student can be moved back to EL status.", a: 1, why: "Once RFEP, always RFEP." },
+        { t: "Reclassified students are monitored for 4 years.", a: 0, why: "And the supports keep coming." },
+        { t: "This year our ELPAC testing runs February through the end of March.", a: 0, why: "First thing in the morning, with snacks!" },
       ],
-      show: [2, 0, 3, 1],
-      cols: 4,
-    }),
-    write({
-      title: "Capstone & commitment",
-      say: "The Capstone: plan with language development in mind! Write one commitment you'll make with language objectives.",
-      learn: `<p><b>🏆 Capstone: “Design the Lesson.”</b> For one real lesson you'll teach, plan:</p>
-<table><tr><td>1. Content objective</td><td>6. E/X/B supports, plus one LTEL and one IEP adjustment</td></tr>
-<tr><td>2. Your MLL Heart Student</td><td>7. A student-friendly “I can” + success criteria</td></tr>
-<tr><td>3. An exemplar, with demands highlighted</td><td>8. Activities: modeling, essential talk, talk → write</td></tr>
-<tr><td>4. DO + USE + HOW, anchored to an ELD standard</td><td>9. Exit ticket + two-row rubric + feedback</td></tr>
-<tr><td>5. A check against the 3 criteria</td><td>10. Where it fits in the unit (and dELD)</td></tr></table>
-<div class="lo-key">“Language objectives make language development <b>intentional</b> by identifying the language MLLs need alongside grade-level content. <b>Plan with language development in mind!</b>”</div>`,
-      prompt: "Your <b>public commitment</b>: what's one thing you'll do with language objectives?",
-      placeholder: "I will…",
-      model: "Some commitments from colleagues:",
-      check: [
-        "“I'll write and post one language objective every day in my 2nd period.”",
-        "“I'll write an exemplar before every major task.”",
-        "“I'll add one structured talk routine where students must use the target language.”",
-        "“I'll use a two-row rubric on my next assignment.”",
-        "“I'll co-plan language objectives with our ELD teacher monthly.”",
-      ],
-      need: "Write your commitment, then compare",
     }),
     badge({
-      title: "You're an Objective Architect!",
+      title: "You're a Capstone Champion!",
       say: "Congratulations! I'll let Mr. Drori know. You've reached the top of the Learning Objectives campus. Plan with language development in mind!",
       icon: "🏆",
-      name: "Objective Architect",
+      name: "Capstone Champion",
       sub: "Objectives Over Time & the Capstone",
       html: `<ul class="lo-takeaways">
 <li><b>Build language across units</b>: describe → explain → argue, oral → written.</li>
 <li><b>Integrated + designated ELD</b> reinforce each other.</li>
 <li>Daily objectives → <b>ELPAC growth</b> → <b>reclassification</b> (Overall Level 4).</li>
 <li><b>Collaborate:</b> content, ELD and SPED teachers co-plan objectives.</li></ul>
-<p class="lo-tip">🏆 Visit any rooms you missed. Every wing has its own lessons, and together they make the whole Capstone.</p>`,
+<p class="lo-tip">🏆 <b>Capstone:</b> for one real lesson, plan the content objective, an exemplar, DO + USE + HOW anchored to an ELD standard, E/X/B supports, an “I can” with success criteria, talk → write, and a two-row rubric.</p>`,
     }),
   ]
 );
