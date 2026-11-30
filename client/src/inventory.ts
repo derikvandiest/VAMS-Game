@@ -9,7 +9,7 @@
  * something up); window.__giveItem(id, qty) does the same from the console.
  */
 import itemsData from "../../content/items.json";
-import { getActiveSlotId, loadSlot } from "./saveManager";
+import { getActiveSlotId, inventoryStorageKey, loadSlot } from "./saveManager";
 import { ROOMS } from "./rooms";
 import { openChromebook, isChromebookOpen, closeChromebook } from "./chromebook";
 import { openAgenda, isAgendaOpen, closeAgenda } from "./agenda";
@@ -164,7 +164,7 @@ let bar: HTMLElement | null = null;
 // ---------------------------------------------------------------------------------------------------------------
 // Saving
 // ---------------------------------------------------------------------------------------------------------------
-const storageKey = (): string => `eld_inventory_slot_${getActiveSlotId()}`;
+const storageKey = (): string => inventoryStorageKey(getActiveSlotId());
 
 function sanitize(list: unknown, size: number): Slot[] {
   const out: Slot[] = new Array(size).fill(null);
@@ -647,7 +647,7 @@ export function startInventory(): void {
     started = true;
     document.getElementById("backpack-btn")?.addEventListener("click", () => (panel ? closeBackpack() : openBackpack()));
     window.addEventListener("keydown", onGlobalKey, true); // before the Esc = leave-game handler
-    (window as unknown as { __giveItem: typeof addItem }).__giveItem = addItem;
+    if (import.meta.env.DEV) (window as unknown as { __giveItem: typeof addItem }).__giveItem = addItem;
     // a completed classroom assignment goes into the folder
     window.addEventListener("eld-objective-complete", (e) => {
       const id = (e as CustomEvent<{ id?: string }>).detail?.id;

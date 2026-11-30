@@ -112,6 +112,9 @@ class LookThumbs {
   }
 }
 
+/** Opens the Character Studio (set by initSettingsModal) */
+let openCharacterStudio: ((cb?: SaveCb) => void) | null = null;
+
 export function initSettingsModal(onSave?: SaveCb): void {
   let current = loadCharacterProfile();
   let draft: CharacterProfile = { ...current };
@@ -666,10 +669,10 @@ export function initSettingsModal(onSave?: SaveCb): void {
   });
 
   if (hudBtn) hudBtn.onclick = () => openModal();
-  (window as unknown as { __openCharacterStudio?: (cb?: SaveCb) => void }).__openCharacterStudio = openModal;
+  openCharacterStudio = openModal;
+  if (import.meta.env.DEV) (window as unknown as { __openCharacterStudio?: (cb?: SaveCb) => void }).__openCharacterStudio = openModal;
 }
 
 export function openSettingsModal(onSave?: SaveCb): void {
-  const fn = (window as unknown as { __openCharacterStudio?: (cb?: SaveCb) => void }).__openCharacterStudio;
-  if (fn) fn(onSave);
+  if (openCharacterStudio) openCharacterStudio(onSave);
 }

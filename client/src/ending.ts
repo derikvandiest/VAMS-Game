@@ -61,6 +61,9 @@ export function showGameComplete(playerName: string, onFreePlay?: () => void): v
   window.setTimeout(() => banner.classList.remove("show"), 6200); // fades out by 7 seconds
   window.setTimeout(() => {
     banner.remove();
+    // the player went back to the start menu in the meantime: no stats window over the menu
+    const menu = document.getElementById("start-menu");
+    if (menu && menu.style.display !== "none" && !menu.classList.contains("fade-out")) return;
     showStats(onFreePlay);
   }, 7000);
 }

@@ -67,6 +67,25 @@ const learnedIn = (id: string): Set<number> => {
   return s;
 };
 
+/** Lessons opened in this tab (their stations remember what the player did) */
+const touched = new Set<LessonDef>();
+
+/** A new game is starting (maybe another save slot): every lesson starts fresh */
+export function resetAllLessons(): void {
+  closeLesson();
+  for (const def of touched) {
+    try {
+      def.reset();
+    } catch (err) {
+      console.warn(`[lessons] Couldn't reset ${def.roomId}:`, err);
+    }
+  }
+  touched.clear();
+  stepOf.clear();
+  learned.clear();
+  onDone = null;
+}
+
 export function isLessonOpen(): boolean {
   return !!overlay;
 }
@@ -147,6 +166,7 @@ export function rerender(): void {
  */
 export function openLessonDef(def: LessonDef, alreadyDone: boolean, complete: () => void): void {
   if (overlay) return;
+  touched.add(def);
   lesson = def;
   onDone = alreadyDone ? null : () => {
     onDone = null;
