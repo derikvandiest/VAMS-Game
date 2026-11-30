@@ -4,7 +4,7 @@
  * autosaves on objective completion, and HUD save notifications.
  */
 
-import { CharacterProfile, loadCharacterProfile } from "./profile";
+import { CharacterProfile, loadCharacterProfile, sanitizeProfile } from "./profile";
 
 export interface ObjectiveDef {
   id: string;
@@ -77,28 +77,79 @@ const TOTAL_STAMPS = 16;
 let activeSlotId: number = 1;
 let lastAutosaveTime = Date.now();
 
+/** The localStorage key of a save slot's backpack/inventory (used by inventory.ts) */
+export function inventoryStorageKey(slotId: number): string {
+  return `eld_inventory_slot_${slotId}`;
+}
+
+/** Start counting playtime from now (a game is launching: time spent on the menu doesn't count) */
+export function resetPlaytimeBaseline(): void {
+  lastAutosaveTime = Date.now();
+}
+
 export function getActiveSlotId(): number {
-  const stored = localStorage.getItem(ACTIVE_SLOT_KEY);
-  if (stored) {
-    const num = parseInt(stored, 10);
-    if (num >= 1 && num <= 3) return num;
+  try {
+    const stored = localStorage.getItem(ACTIVE_SLOT_KEY);
+    if (stored) {
+      const num = parseInt(stored, 10);
+      if (num >= 1 && num <= 3) return num;
+    }
+  } catch {
+    /* storage blocked: fall back to the slot chosen in this tab */
   }
-  return 1;
+  return activeSlotId >= 1 && activeSlotId <= 3 ? activeSlotId : 1;
 }
 
 export function setActiveSlotId(slotId: number): void {
   activeSlotId = slotId;
-  localStorage.setItem(ACTIVE_SLOT_KEY, String(slotId));
+  try {
+    localStorage.setItem(ACTIVE_SLOT_KEY, String(slotId));
+  } catch (err) {
+    console.warn("[saveManager] Couldn't remember the active save slot:", err);
+  }
+}
+
+const isFiniteNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+/** Checks and repairs a stored save; null when it can't be used */
+function normalizeSlot(raw: unknown, slotId: number): SaveSlotData | null {
+  if (!raw || typeof raw !== "object") return null;
+  const p = raw as Record<string, unknown>;
+  const obj = p.objectives as Record<string, unknown> | undefined;
+  if (!obj || typeof obj !== "object" || !Array.isArray(obj.completedIds)) return null;
+  const completedIds = (obj.completedIds as unknown[]).filter((x): x is string => typeof x === "string");
+  const stampsCount = isFiniteNum(obj.stampsCount)
+    ? Math.max(0, Math.min(TOTAL_STAMPS, Math.floor(obj.stampsCount)))
+    : completedIds.filter((id) => GAME_OBJECTIVES.some((o) => o.id === id && o.isStamp)).length;
+  const t = p.playerTransform as Record<string, unknown> | undefined;
+  const transformOk = !!t && typeof t === "object" && isFiniteNum(t.x) && isFiniteNum(t.y) && isFiniteNum(t.z);
+  const profile = sanitizeProfile(p.profile);
+  const name = typeof p.name === "string" && p.name.trim() ? p.name.slice(0, 40) : profile.name || "Teacher";
+  return {
+    id: slotId,
+    name,
+    mode: p.mode === "multiplayer" ? "multiplayer" : "singleplayer",
+    lastSaved: typeof p.lastSaved === "string" && !isNaN(new Date(p.lastSaved).getTime()) ? p.lastSaved : new Date(0).toISOString(),
+    playtimeSeconds: isFiniteNum(p.playtimeSeconds) && p.playtimeSeconds >= 0 ? p.playtimeSeconds : 0,
+    profile,
+    objectives: {
+      completedIds,
+      currentObjectiveId: typeof obj.currentObjectiveId === "string" ? obj.currentObjectiveId : GAME_OBJECTIVES[0].id,
+      stampsCount,
+    },
+    playerTransform: transformOk
+      ? { x: t!.x as number, y: t!.y as number, z: t!.z as number, rotY: isFiniteNum(t!.rotY) ? t!.rotY : 0 }
+      : { x: -36.8, y: 0, z: 22.0, rotY: 0 },
+  };
 }
 
 export function loadSlot(slotId: number): SaveSlotData | null {
   try {
     const raw = localStorage.getItem(STORAGE_PREFIX + slotId);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as SaveSlotData;
-    if (parsed && typeof parsed.id === "number") {
-      return parsed;
-    }
+    const slot = normalizeSlot(JSON.parse(raw), slotId);
+    if (!slot) console.warn(`[saveManager] Slot ${slotId} is damaged and can't be loaded.`);
+    return slot;
   } catch (err) {
     console.error(`[saveManager] Error loading slot ${slotId}:`, err);
   }
@@ -186,8 +237,17 @@ function clearPrivateChats(slotId: number): void {
   }
 }
 
+function clearInventory(slotId: number): void {
+  try {
+    localStorage.removeItem(inventoryStorageKey(slotId));
+  } catch {
+    /* nothing saved */
+  }
+}
+
 export function deleteSlot(slotId: number): void {
   clearPrivateChats(slotId); // a deleted save takes its private chats with it
+  clearInventory(slotId); // ...and its backpack (and optional objectives)
   try {
     localStorage.removeItem(STORAGE_PREFIX + slotId);
   } catch (err) {
@@ -222,6 +282,7 @@ export function createNewSave(
   };
 
   clearPrivateChats(slotId); // a new save in this slot starts with no private chats
+  clearInventory(slotId); // ...and an empty backpack
   try {
     localStorage.setItem(STORAGE_PREFIX + slotId, JSON.stringify(newSave));
     localStorage.setItem(ACTIVE_SLOT_KEY, String(slotId));
@@ -260,7 +321,7 @@ export function completeObjective(
   }
 
   const def = GAME_OBJECTIVES.find((o) => o.id === objectiveId);
-  const isStamp = def ? def.isStamp : true;
+  const isStamp = def ? def.isStamp : false; // an unknown id never counts as an assignment
   const newCompleted = [...slot.objectives.completedIds, objectiveId];
   const newStampsCount = isStamp
     ? Math.min(TOTAL_STAMPS, slot.objectives.stampsCount + 1)
@@ -288,6 +349,19 @@ export function completeObjective(
   const objTitle = def ? def.title : "Objective";
   showSaveToast(`Objective Completed: ${objTitle}! Progress Saved.`);
   return { completed: true, stampsCount: newStampsCount, alreadyDone: false };
+}
+
+type ObjectiveResult = { completed: boolean; stampsCount: number; alreadyDone: boolean };
+let objectiveHandler: ((objectiveId: string) => ObjectiveResult) | null = null;
+
+/** main.ts installs the game's objective handler (saves, updates the HUD, announces the next step) */
+export function setObjectiveHandler(fn: ((objectiveId: string) => ObjectiveResult) | null): void {
+  objectiveHandler = fn;
+}
+
+/** Complete an objective from game code (dialogues, assignments, seats, the car): goes through main.ts's handler */
+export function completeGameObjective(objectiveId: string): ObjectiveResult | undefined {
+  return objectiveHandler?.(objectiveId);
 }
 
 let toastTimeout: number | undefined;

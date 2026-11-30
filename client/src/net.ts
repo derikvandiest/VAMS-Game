@@ -16,6 +16,11 @@ export function isMultiplayerActive(): boolean {
   return multiplayerActive;
 }
 
+/** The current socket, or null — never creates one (safe to call in single player / on the menu) */
+export function peekSocket(): Socket | null {
+  return currentSocket;
+}
+
 export function getSocket(): Socket {
   if (!currentSocket) {
     // the access password goes along, so the server only lets in people who know it
@@ -37,10 +42,14 @@ export function connectToServer(): Socket {
   multiplayerActive = true;
   const socket = getSocket();
 
-  socket.on("connect", () => {
+  // "connect" fires again after every reconnect; if the socket is already connected, show that right away
+  const onConnect = (): void => {
     setBadge(`Server: connected`, "badge-ok");
     console.log(`[client] connected to server (${socket.id})`);
-  });
+  };
+  socket.on("connect", onConnect);
+  if (socket.connected) onConnect();
+  else setBadge("Server: connecting…", "badge-wait");
 
   socket.on("connect_error", (err) => {
     if (err?.message === "access denied") setBadge("Server: access password not accepted, reload and enter it again", "badge-bad");

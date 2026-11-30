@@ -159,14 +159,37 @@ function printHandout(id: string): void {
   const css = Array.from(document.querySelectorAll("style"))
     .map((s) => s.textContent ?? "")
     .join("\n");
+  // the production build puts the CSS in <link rel="stylesheet"> files (development uses <style> tags): copy both
+  const links = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))
+    .map((l) => l.href) // .href is already absolute
+    .filter(Boolean);
+  const attr = (s: string): string => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const w = window.open("", "_blank");
   if (!w) return;
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${h.title}</title>
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${attr(document.baseURI)}"><title>${attr(h.title)}</title>
+    ${links.map((href) => `<link rel="stylesheet" href="${attr(href)}">`).join("\n")}
     <style>${css}\nbody{background:#fff;margin:0}.ho-paper{box-shadow:none;margin:0 auto;max-height:none;overflow:visible}</style></head>
     <body><article class="ho-paper ${h.theme}">${h.html}</article></body></html>`);
   w.document.close();
   w.focus();
-  w.setTimeout(() => w.print(), 300);
+  // print once the stylesheets have loaded (or failed), with a time limit so the dialog always comes up
+  const sheets = Array.from(w.document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+  const loaded = sheets.map(
+    (l) =>
+      new Promise<void>((resolve) => {
+        if (l.sheet) return resolve();
+        l.addEventListener("load", () => resolve(), { once: true });
+        l.addEventListener("error", () => resolve(), { once: true });
+      })
+  );
+  let printed = false;
+  const doPrint = (): void => {
+    if (printed || w.closed) return;
+    printed = true;
+    w.setTimeout(() => w.print(), 300);
+  };
+  void Promise.all(loaded).then(doPrint);
+  window.setTimeout(doPrint, 4000);
 }
 
 export function openHandout(id = "community-handout"): void {

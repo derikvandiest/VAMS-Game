@@ -1,5 +1,6 @@
-import { getSocket } from "./net";
+import { getSocket, isMultiplayerActive, peekSocket } from "./net";
 import { getActiveSlotId, loadPrivateChats, savePrivateChats } from "./saveManager";
+import { loadCharacterProfile } from "./profile";
 
 export interface ChatReactions {
   likes: string[];
@@ -28,25 +29,52 @@ export interface OnlineUser {
   name: string;
 }
 
-let updateNameCallback: ((name: string) => void) | null = null;
+/** The same cleaning the server applies to chat names */
+const cleanChatName = (name: string): string => name.trim().replace(/[^a-zA-Z0-9_\-\s]/g, "").slice(0, 16);
 
+/** Set while a chat widget exists: tells it the character's name changed (it asks the server for it) */
+let updateNameCallback: ((name: string) => void) | null = null;
+/** Tears down the chat widget that exists now (there's at most one) */
+let disposeCurrentChat: (() => void) | null = null;
+
+/** The character's name changed (Character Studio): use it in chat too, if there's a multiplayer chat right now */
 export function setLocalPlayerName(name: string): void {
-  const clean = name.trim().replace(/[^a-zA-Z0-9_\-\s]/g, "").slice(0, 16);
+  const clean = cleanChatName(name);
   if (!clean) return;
-  localStorage.setItem("eld_player_name", clean);
-  const socket = getSocket();
-  if (socket && socket.connected) {
-    socket.emit("player:rename", { name: clean });
-  }
   if (updateNameCallback) {
     updateNameCallback(clean);
+    return;
   }
+  // no chat widget: only talk to the server if multiplayer is on (never create a socket from here)
+  const socket = peekSocket();
+  if (isMultiplayerActive() && socket && socket.connected) socket.emit("player:rename", { name: clean });
 }
 
-export function initChat(): void {
-  const socket = getSocket();
+/** Removes the chat widget (leaving the game) */
+export function disposeChat(): void {
+  disposeCurrentChat?.();
+}
 
-  let myName = localStorage.getItem("eld_player_name") || "";
+/**
+ * Builds the multiplayer chat widget (replacing any earlier one) and returns a function that removes it again,
+ * along with its key listener and socket handlers. Private chats are read from the CURRENT save slot.
+ */
+export function initChat(): () => void {
+  disposeChat();
+  const socket = getSocket();
+  const aborter = new AbortController();
+  const signal = aborter.signal;
+  const socketHandlers: Array<[string, (...args: any[]) => void]> = [];
+  const onSocket = <T extends any[]>(event: string, fn: (...args: T) => void): void => {
+    socket.on(event, fn as (...args: any[]) => void);
+    socketHandlers.push([event, fn as (...args: any[]) => void]);
+  };
+  const timers = new Set<number>();
+  let disposed = false;
+
+  // chat name = the character's name (the server may add a number if someone else already uses it)
+  let requestedName = cleanChatName(loadCharacterProfile().name || "");
+  let myName = requestedName;
   let myId = socket.id || "";
   let onlineUsers: OnlineUser[] = [];
   const messages: ChatMessage[] = [];
@@ -162,55 +190,55 @@ export function initChat(): void {
   document.body.appendChild(chatContainer);
 
   // Cache elements
-  const chatWindow = document.getElementById("chat-window") as HTMLElement;
-  const collapsedPill = document.getElementById("chat-collapsed-pill") as HTMLElement;
-  const pillBadge = document.getElementById("chat-pill-badge") as HTMLElement;
-  const collapseBtn = document.getElementById("chat-collapse-btn") as HTMLElement;
-  const tabAll = document.getElementById("chat-tab-all") as HTMLElement;
-  const tabPrivate = document.getElementById("chat-tab-private") as HTMLElement;
-  const dmBar = document.getElementById("chat-dm-bar") as HTMLElement;
-  const recipientSelect = document.getElementById("chat-recipient-select") as HTMLSelectElement;
-  const clearRecipientBtn = document.getElementById("chat-clear-recipient-btn") as HTMLElement;
-  const noticeBanner = document.getElementById("chat-notice-banner") as HTMLElement;
-  const messagesEl = document.getElementById("chat-messages") as HTMLElement;
-  const chatInput = document.getElementById("chat-input") as HTMLInputElement;
-  const sendBtn = document.getElementById("chat-send-btn") as HTMLElement;
-  const dmIndicator = document.getElementById("chat-dm-indicator") as HTMLElement;
-  const dmTargetName = document.getElementById("chat-dm-target-name") as HTMLElement;
-  const cancelDmBtn = document.getElementById("chat-cancel-dm-btn") as HTMLElement;
-  const profileBtn = document.getElementById("chat-profile-btn") as HTMLElement;
-  const myNameDisplay = document.getElementById("chat-my-name-display") as HTMLElement;
-  const onlineCountDisplay = document.getElementById("chat-online-count") as HTMLElement;
+  const chatWindow = chatContainer.querySelector("#chat-window") as HTMLElement;
+  const collapsedPill = chatContainer.querySelector("#chat-collapsed-pill") as HTMLElement;
+  const pillBadge = chatContainer.querySelector("#chat-pill-badge") as HTMLElement;
+  const collapseBtn = chatContainer.querySelector("#chat-collapse-btn") as HTMLElement;
+  const tabAll = chatContainer.querySelector("#chat-tab-all") as HTMLElement;
+  const tabPrivate = chatContainer.querySelector("#chat-tab-private") as HTMLElement;
+  const dmBar = chatContainer.querySelector("#chat-dm-bar") as HTMLElement;
+  const recipientSelect = chatContainer.querySelector("#chat-recipient-select") as HTMLSelectElement;
+  const clearRecipientBtn = chatContainer.querySelector("#chat-clear-recipient-btn") as HTMLElement;
+  const noticeBanner = chatContainer.querySelector("#chat-notice-banner") as HTMLElement;
+  const messagesEl = chatContainer.querySelector("#chat-messages") as HTMLElement;
+  const chatInput = chatContainer.querySelector("#chat-input") as HTMLInputElement;
+  const sendBtn = chatContainer.querySelector("#chat-send-btn") as HTMLElement;
+  const dmIndicator = chatContainer.querySelector("#chat-dm-indicator") as HTMLElement;
+  const dmTargetName = chatContainer.querySelector("#chat-dm-target-name") as HTMLElement;
+  const cancelDmBtn = chatContainer.querySelector("#chat-cancel-dm-btn") as HTMLElement;
+  const profileBtn = chatContainer.querySelector("#chat-profile-btn") as HTMLElement;
+  const myNameDisplay = chatContainer.querySelector("#chat-my-name-display") as HTMLElement;
+  const onlineCountDisplay = chatContainer.querySelector("#chat-online-count") as HTMLElement;
 
   updateNameCallback = (n: string) => {
+    requestedName = n;
     myName = n;
     if (myNameDisplay) myNameDisplay.textContent = n;
+    if (socket.connected) socket.emit("player:rename", { name: n });
   };
 
-  // Auto-register with server
+  // Register with the server on every (re)connect: after a reconnect the server has forgotten us, and drops our chat
   function registerWithServer() {
-    socket.emit("player:join", { name: myName });
+    myId = socket.id || "";
+    socket.emit("player:join", { name: requestedName });
   }
+  onSocket("connect", registerWithServer);
+  if (socket.connected) registerWithServer();
 
-  if (socket.connected) {
-    registerWithServer();
-  } else {
-    socket.on("connect", () => {
-      myId = socket.id || "";
-      registerWithServer();
-    });
-  }
-
-  // Socket: Player assignment
-  socket.on("player:assigned", (data: { name: string; socketId: string }) => {
+  // Socket: Player assignment (the server's name for us: it adds a number when someone already has our name)
+  onSocket("player:assigned", (data: { name: string; socketId: string }) => {
+    if (!data || typeof data.name !== "string") return;
+    const prevName = myName;
     myName = data.name;
     myId = data.socketId || socket.id || "";
-    localStorage.setItem("eld_player_name", myName);
     if (myNameDisplay) myNameDisplay.textContent = myName;
+    if (requestedName && myName.toLowerCase() !== requestedName.toLowerCase() && myName !== prevName) {
+      showNotice(`Another player is already using “${requestedName}”, so you'll appear as “${myName}” in multiplayer.`, "info", 9000);
+    }
   });
 
   // Socket: Online Users
-  socket.on("chat:users", (users: OnlineUser[]) => {
+  onSocket("chat:users", (users: OnlineUser[]) => {
     onlineUsers = users;
     const count = users.length;
     onlineCountDisplay.textContent = `${count} online`;
@@ -229,7 +257,7 @@ export function initChat(): void {
   });
 
   // Socket: Message History
-  socket.on("chat:history", (history: ChatMessage[]) => {
+  onSocket("chat:history", (history: ChatMessage[]) => {
     // the server's public chat replaces ours; our private chats stay
     const privates = messages.filter((m) => m.isPrivate);
     messages.length = 0;
@@ -239,7 +267,7 @@ export function initChat(): void {
   });
 
   // Socket: public messages an hour old leave the chat
-  socket.on("chat:expire", (ids: string[]) => {
+  onSocket("chat:expire", (ids: string[]) => {
     if (!Array.isArray(ids)) return;
     const gone = new Set(ids);
     let changed = false;
@@ -253,7 +281,7 @@ export function initChat(): void {
   });
 
   // Socket: New Message
-  socket.on("chat:message", (msg: ChatMessage) => {
+  onSocket("chat:message", (msg: ChatMessage) => {
     // Avoid duplicate
     if (!messages.some((m) => m.id === msg.id)) {
       if (msg.isPrivate) msg.fromMe = msg.senderId === myId || msg.senderName.toLowerCase() === myName.toLowerCase();
@@ -269,7 +297,7 @@ export function initChat(): void {
   });
 
   // Socket: Reaction Updated
-  socket.on("chat:reaction_updated", (data: { messageId: string; reactions: ChatReactions }) => {
+  onSocket("chat:reaction_updated", (data: { messageId: string; reactions: ChatReactions }) => {
     const existing = messages.find((m) => m.id === data.messageId);
     if (existing) {
       existing.reactions = data.reactions;
@@ -279,17 +307,24 @@ export function initChat(): void {
   });
 
   // Socket: Chat Error / System Notice
-  socket.on("chat:error", (data: { text: string }) => {
+  onSocket("chat:error", (data: { text: string }) => {
     showNotice(data.text, "error");
   });
 
-  function showNotice(text: string, type: "error" | "info" = "info") {
+  let noticeTimer: number | undefined;
+  function showNotice(text: string, type: "error" | "info" = "info", ms = 4500) {
+    if (disposed) return;
     noticeBanner.textContent = text;
     noticeBanner.className = `chat-notice-banner ${type}`;
     noticeBanner.style.display = "block";
-    setTimeout(() => {
+    if (noticeTimer !== undefined) {
+      clearTimeout(noticeTimer);
+      timers.delete(noticeTimer);
+    }
+    noticeTimer = window.setTimeout(() => {
       noticeBanner.style.display = "none";
-    }, 4500);
+    }, ms);
+    timers.add(noticeTimer);
   }
 
   // Collapse / Expand toggle
@@ -379,10 +414,14 @@ export function initChat(): void {
     const current = myName;
     const input = prompt("Choose your campus username (1-16 characters):", current);
     if (input !== null) {
-      const clean = input.trim().replace(/[^a-zA-Z0-9_\-\s]/g, "").slice(0, 16);
+      const clean = cleanChatName(input);
       if (clean && clean !== current) {
+        if (!socket.connected) {
+          showNotice("Not connected to the server right now: try again in a moment.", "error");
+          return;
+        }
+        requestedName = clean;
         myName = clean;
-        localStorage.setItem("eld_player_name", myName);
         if (myNameDisplay) myNameDisplay.textContent = myName;
         socket.emit("player:rename", { name: clean });
       }
@@ -409,6 +448,12 @@ export function initChat(): void {
       return;
     }
 
+    if (!socket.connected) {
+      // keep the text in the box so it isn't lost
+      showNotice("Not connected to the server right now (reconnecting…). Your message wasn't sent; try again in a moment.", "error");
+      return;
+    }
+
     socket.emit("chat:send", {
       text,
       isPrivate,
@@ -426,21 +471,45 @@ export function initChat(): void {
       e.preventDefault();
       sendMessage();
     } else if (e.key === "Escape") {
+      // only leaves the chat box (doesn't also open the leave-game window)
+      e.stopPropagation();
       chatInput.blur();
     }
   });
 
   // Global shortcut: press Enter when game canvas is active to quickly focus chat
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && document.activeElement !== chatInput) {
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Enter" || document.activeElement === chatInput) return;
+      if (!isMultiplayerActive() || chatContainer.style.display === "none" || !chatContainer.isConnected) return;
       const target = e.target as HTMLElement | null;
-      if (!target || (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA")) {
-        e.preventDefault();
-        if (isCollapsed) setCollapsed(false);
-        chatInput.focus();
-      }
-    }
-  });
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
+      // a dialog / window on screen keeps Enter
+      if (document.querySelector(".dialog-overlay, #leave-modal-overlay[style*='flex'], #settings-modal-overlay[style*='flex']")) return;
+      e.preventDefault();
+      if (isCollapsed) setCollapsed(false);
+      chatInput.focus();
+    },
+    { signal }
+  );
+
+  // Leaving the game: remove the widget, the key listener and the socket handlers
+  function dispose(): void {
+    if (disposed) return;
+    disposed = true;
+    aborter.abort();
+    for (const [event, fn] of socketHandlers) socket.off(event, fn);
+    socketHandlers.length = 0;
+    for (const t of timers) clearTimeout(t);
+    timers.clear();
+    chatContainer.remove();
+    if (disposeCurrentChat === dispose) disposeCurrentChat = null;
+    if (updateNameCallback === nameCallback) updateNameCallback = null;
+  }
+  const nameCallback = updateNameCallback;
+  disposeCurrentChat = dispose;
+  return dispose;
 
   // Render messages
   function renderMessages() {
@@ -468,7 +537,7 @@ export function initChat(): void {
       messagesEl.innerHTML = `
         <div class="chat-empty-hint">
           ${activeTab === "private"
-            ? (selectedRecipient ? `No private messages with @${selectedRecipient} yet.` : "No direct messages yet. Select someone or type @name to start!")
+            ? (selectedRecipient ? `No private messages with @${escapeHtml(selectedRecipient)} yet.` : "No direct messages yet. Select someone or type @name to start!")
             : "No messages yet. Be the first to say something!"}
         </div>
       `;
@@ -485,7 +554,7 @@ export function initChat(): void {
   function createMessageElement(msg: ChatMessage): HTMLElement {
     const el = document.createElement("div");
     el.className = `chat-msg-item ${msg.isPrivate ? "private-msg" : ""} ${msg.isSystem ? "system-msg" : ""}`;
-    el.id = `chat-msg-${msg.id}`;
+    el.id = `chat-msg-${String(msg.id)}`;
 
     if (msg.isSystem) {
       el.innerHTML = `
@@ -530,7 +599,7 @@ export function initChat(): void {
         <span class="chat-msg-time">${timeStr}</span>
       </div>
       <div class="chat-msg-body">${formattedText}</div>
-      <div class="chat-msg-reactions" id="rx-${msg.id}">
+      <div class="chat-msg-reactions" id="rx-${escapeHtml(String(msg.id))}">
         <button class="chat-rx-btn ${hasLiked ? "reacted" : ""}" data-rx="like"${rxLocked || ' title="Like this message"'}>
           <span class="rx-emoji">👍</span>
           <span class="rx-count">${likeCount > 0 ? likeCount : ""}</span>

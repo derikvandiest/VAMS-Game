@@ -3775,3 +3775,31 @@ button.al-read:hover { background: #ede9fe; }
 .bf-badge.locked { background: #f1f5f9; border-color: #cbd5e1; box-shadow: 0 3px 0 #cbd5e1; filter: grayscale(1); opacity: 0.55; }
 .bf-badge.locked b, .bf-badge.locked small { color: #64748b; }
 .bf-foot { padding: 9px 18px; border-top: 1px solid #e5e7eb; background: #fff; font-size: 13px; color: #475569; }
+/* Start menu: phones / tablets get a heads-up that the game needs a keyboard and mouse */
+.sm-device-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+}
+.sm-device-notice span {
+  flex: 1;
+}
+.sm-device-notice-ok {
+  flex: none;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #b45309;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -18,6 +18,13 @@ import {
 import { loadCharacterProfile, HOMEROOM_INFO } from "./profile";
 import { openSettingsModal } from "./settings";
 
+/** Escape text for innerHTML */
+const esc = (s: string): string =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+/** The keyboard-and-mouse notice was closed (shown once per visit) */
+let deviceNoticeDismissed = false;
+
 export interface StartMenuOptions {
   onStartGame: (mode: "singleplayer" | "multiplayer", slotData: SaveSlotData) => void;
 }
@@ -59,7 +66,7 @@ export class StartMenu {
     let continueDetails = "No saved game found";
     if (latestSlot) {
       const modeLabel = latestSlot.mode === "singleplayer" ? "Single Player" : "Multiplayer";
-      continueDetails = `Slot ${latestSlot.id} · ${latestSlot.name} · ${latestSlot.objectives.stampsCount}/16 Stamps · ${modeLabel}`;
+      continueDetails = `Slot ${latestSlot.id} · ${esc(latestSlot.name)} · ${latestSlot.objectives.stampsCount}/16 Stamps · ${modeLabel}`;
     }
 
     this.container.innerHTML = `
@@ -137,6 +144,28 @@ export class StartMenu {
     `;
 
     this.attachEventListeners(latestSlot);
+    this.maybeShowDeviceNotice();
+  }
+
+  /** Phones / tablets: a friendly heads-up (once) that the game needs a keyboard and mouse. It doesn't block play. */
+  private maybeShowDeviceNotice(): void {
+    if (deviceNoticeDismissed) return;
+    let touchOnly = false;
+    try {
+      touchOnly = window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
+    } catch {
+      touchOnly = false;
+    }
+    if (!touchOnly) return;
+    const note = document.createElement("div");
+    note.className = "sm-device-notice";
+    note.setAttribute("role", "status");
+    note.innerHTML = `<span>⌨️🖱️ This game needs a computer with a keyboard and mouse (or trackpad).</span><button type="button" class="sm-device-notice-ok">OK</button>`;
+    note.querySelector("button")!.addEventListener("click", () => {
+      deviceNoticeDismissed = true;
+      note.remove();
+    });
+    this.container.querySelector(".sm-card")?.prepend(note);
   }
 
   private attachEventListeners(latestSlot: SaveSlotData | null): void {
@@ -178,14 +207,14 @@ export class StartMenu {
   /**
    * Modal: Choose Game Mode & Save Slot for New Game
    */
-  private showNewGameModal(): void {
+  private showNewGameModal(preferredSlot?: number): void {
     const modalHost = this.container.querySelector("#sm-modal-container");
     if (!modalHost) return;
 
     const slots = getSaveSlots();
-    // Default to first empty slot, or slot 1
-    let defaultSlot = 1;
-    for (let i = 0; i < slots.length; i++) {
+    // The slot the player picked (Load Game → "Start Game Here"), otherwise the first empty slot, or slot 1
+    let defaultSlot = preferredSlot && preferredSlot >= 1 && preferredSlot <= 3 ? preferredSlot : 1;
+    for (let i = 0; i < slots.length && !preferredSlot; i++) {
       if (!slots[i]) {
         defaultSlot = i + 1;
         break;
@@ -239,7 +268,7 @@ export class StartMenu {
                       <div class="sm-slot-picker-info">
                         ${
                           isOccupied
-                            ? `<span class="sm-slot-occupied-warn">⚠️ Has save: ${s?.name} (${s?.objectives.stampsCount}/16)</span>`
+                            ? `<span class="sm-slot-occupied-warn">⚠️ Has save: ${esc(s?.name ?? "")} (${s?.objectives.stampsCount}/16)</span>`
                             : `<span class="sm-slot-empty-label">✨ Empty Slot</span>`
                         }
                       </div>
@@ -355,10 +384,10 @@ export class StartMenu {
                           <span class="sm-slot-mode-tag">${slot.mode === "singleplayer" ? "Single Player" : "Multiplayer"}</span>
                         </div>
                         <div class="sm-slot-char-row">
-                          <span class="sm-slot-avatar-badge" style="background: ${homeroomInfo.shirtColor}">${slot.profile.name.charAt(0).toUpperCase()}</span>
+                          <span class="sm-slot-avatar-badge" style="background: ${homeroomInfo.shirtColor}">${esc((slot.profile.name || slot.name || "?").charAt(0).toUpperCase())}</span>
                           <div class="sm-slot-char-meta">
-                            <div class="sm-slot-char-name">${slot.name}</div>
-                            <div class="sm-slot-homeroom" style="color: ${homeroomInfo.shirtColor}">Homeroom: ${slot.profile.homeroom}</div>
+                            <div class="sm-slot-char-name">${esc(slot.name)}</div>
+                            <div class="sm-slot-homeroom" style="color: ${homeroomInfo.shirtColor}">Homeroom: ${esc(String(slot.profile.homeroom))}</div>
                           </div>
                         </div>
 
@@ -420,7 +449,7 @@ export class StartMenu {
           const slotNum = parseInt(btn.dataset.slot || "1", 10);
           modalHost.innerHTML = "";
           this.selectedSlotForNewGame = slotNum;
-          this.showNewGameModal();
+          this.showNewGameModal(slotNum);
         });
       });
 

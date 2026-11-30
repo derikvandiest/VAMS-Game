@@ -20,7 +20,7 @@ import { buildCarModel, styleFor } from "./cars";
 import { roomById } from "./rooms";
 import { startPresence } from "./presence";
 import { getSocket, isMultiplayerActive } from "./net";
-import { loadSlot, getActiveSlotId } from "./saveManager";
+import { loadSlot, getActiveSlotId, completeGameObjective } from "./saveManager";
 import {
   buildMprRoom,
   MPR_ROOM_X,
@@ -157,6 +157,25 @@ export interface SceneController {
   getPlayerTransform: () => { x: number; y: number; z: number; rotY: number };
 }
 
+/** A rounded rectangle on a path; older browsers (e.g. managed Chromebooks) without Path2D.roundRect get one drawn by hand */
+function pathRoundRect(p: Path2D, x: number, y: number, w: number, h: number, r: number): void {
+  if (typeof (p as { roundRect?: unknown }).roundRect === "function") {
+    p.roundRect(x, y, w, h, r);
+    return;
+  }
+  try {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    p.moveTo(x + rr, y);
+    p.arcTo(x + w, y, x + w, y + h, rr);
+    p.arcTo(x + w, y + h, x, y + h, rr);
+    p.arcTo(x, y + h, x, y, rr);
+    p.arcTo(x, y, x + w, y, rr);
+    p.closePath();
+  } catch {
+    p.rect(x, y, w, h);
+  }
+}
+
 export function startPlaceholderScene(
   container: HTMLElement,
   initialSpawn?: { x: number; y: number; z: number; rotY?: number }
@@ -200,13 +219,16 @@ export function startPlaceholderScene(
     yTop: roofY,
   }));
 
+  // Every window/document (and persistent HUD button) listener of this scene goes with it when it stops (Leave Game)
+  const sceneEvents = new AbortController();
+  const sceneListen: AddEventListenerOptions = { signal: sceneEvents.signal };
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x9ec7e8); // soft sky
   scene.fog = new THREE.Fog(0x9ec7e8, 90, 240);
 
-  // --- Renderer (pixel ratio capped at 2 for Retina displays - spec section 3)
+  // --- Renderer (pixel ratio capped at 1.5: sharp enough on Retina, much lighter on Chromebooks)
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // 1.5 keeps Chromebooks smooth
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
@@ -6509,7 +6531,7 @@ export function startPlaceholderScene(
     if (drivingCar || seatedChair || bballHeld) return; // hands are busy: the cup is drunk without the animation
     sipTimer = SIP_TIME;
   };
-  window.addEventListener("eld-drink", onDrinkEvent);
+  window.addEventListener("eld-drink", onDrinkEvent, sceneListen);
   /** The sip: the right hand brings the cup from the hip to the mouth and tips it, then lowers it */
   function updateSip(dt: number): void {
     if (sipTimer <= 0) {
@@ -7059,7 +7081,7 @@ export function startPlaceholderScene(
     if (!driveStart) driveStart = { x: p.x, z: p.z };
     if (Math.hypot(p.x - driveStart.x, p.z - driveStart.z) > 8) { // pulled out and driving away
       endingShown = true;
-      (window as any).__completeObjective?.("obj_exit_campus");
+      completeGameObjective("obj_exit_campus");
       showGameComplete(loadCharacterProfile().name);
     }
   }
@@ -8172,7 +8194,7 @@ export function startPlaceholderScene(
     c.width = c.height = 128;
     const g = c.getContext("2d")!;
     const stem = new Path2D();
-    stem.roundRect(47, 10, 34, 72, 14);
+    pathRoundRect(stem, 47, 10, 34, 72, 14);
     const dot = new Path2D();
     dot.arc(64, 106, 17, 0, Math.PI * 2);
     g.lineJoin = "round";
@@ -8258,7 +8280,7 @@ export function startPlaceholderScene(
       },
       (event) => {
         // Reaching the feedback survey step completes the survey objective (removes the NPC's "!")
-        if (event === "survey" && n.def.talkObjective) (window as any).__completeObjective?.(n.def.talkObjective);
+        if (event === "survey" && n.def.talkObjective) completeGameObjective(n.def.talkObjective);
         // Mr. Ashi resets the soccer ball and the basketball (for everyone)
         if (event === "reset-balls") doBallReset();
         // Mr. Ipina opens the campus map for you
@@ -8395,7 +8417,7 @@ export function startPlaceholderScene(
     const turnedIn = !!slot?.objectives.completedIds.includes("obj_turn_in");
     const { speaker, tree } = eldDoorDialog(done, turnedIn);
     showDialog(speaker, tree, undefined, (event) => {
-      if (event === "turn-in") (window as any).__completeObjective?.("obj_turn_in");
+      if (event === "turn-in") completeGameObjective("obj_turn_in");
     });
   }
 
@@ -8520,12 +8542,12 @@ export function startPlaceholderScene(
       // no lesson in this room yet (Mr. Drori's): the substitute's placeholder assignment
       const { speaker, tree } = assignmentDialog(currentClassroom.id, done);
       showDialog(speaker, tree, undefined, (event) => {
-        if (event === "assignment-complete" && objectiveId) (window as any).__completeObjective?.(objectiveId);
+        if (event === "assignment-complete" && objectiveId) completeGameObjective(objectiveId);
       });
       return;
     }
     openLesson(currentClassroom.id, done, () => {
-      if (objectiveId) (window as any).__completeObjective?.(objectiveId);
+      if (objectiveId) completeGameObjective(objectiveId);
     });
   }
 
@@ -8539,13 +8561,13 @@ export function startPlaceholderScene(
     if (hasLesson(currentClassroom.id)) {
       // an interactive lesson (e.g. Mrs. Weber's "Learning Objectives"): its exit ticket completes the assignment
       openLesson(currentClassroom.id, done, () => {
-        if (objectiveId) (window as any).__completeObjective?.(objectiveId);
+        if (objectiveId) completeGameObjective(objectiveId);
       });
       return;
     }
     const { speaker, tree } = assignmentDialog(currentClassroom.id, done);
     showDialog(speaker, tree, undefined, (event) => {
-      if (event === "assignment-complete" && objectiveId) (window as any).__completeObjective?.(objectiveId);
+      if (event === "assignment-complete" && objectiveId) completeGameObjective(objectiveId);
     });
   }
 
@@ -8864,7 +8886,7 @@ export function startPlaceholderScene(
 
     // Objective 1: sitting at a table in the MPR completes it and shows the welcome pop-up (first time only)
     if (inMprRoom && mprChairs.includes(chair)) {
-      const result = (window as any).__completeObjective?.("obj_mpr_seat") as { alreadyDone: boolean } | undefined;
+      const result = completeGameObjective("obj_mpr_seat") as { alreadyDone: boolean } | undefined;
       if (result && !result.alreadyDone) showWelcomePopup();
     }
   }
@@ -9070,7 +9092,7 @@ export function startPlaceholderScene(
     camera.aspect = width / heightPx;
     camera.updateProjectionMatrix();
   }
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", resize, sceneListen);
   resize();
 
   // --- Compass: clicking it snaps the camera back to north-up -------------
@@ -9095,7 +9117,7 @@ export function startPlaceholderScene(
         camElevation = CAM_HEIGHT;
         camDistance = CAM_DISTANCE;
       }
-    });
+    }, sceneListen);
   }
 
   // --- Unstuck button: teleports player to spawn point if stuck
@@ -9115,7 +9137,7 @@ export function startPlaceholderScene(
       camAngle = NORTH_UP_ANGLE;
       camElevation = CAM_HEIGHT;
       camDistance = CAM_DISTANCE;
-    });
+    }, sceneListen);
   }
 
   // --- Camera orbit: right-click + drag to rotate around the character -----
@@ -9163,11 +9185,11 @@ export function startPlaceholderScene(
     lastMouseY = e.clientY;
     camAngle -= dx * 0.005; // horizontal drag orbits around the player
     pitchBias = Math.min(0.45, Math.max(-0.45, pitchBias + dy * 0.004)); // drag down = steeper view
-  });
+  }, sceneListen);
 
   window.addEventListener("mouseup", () => {
     orbiting = false;
-  });
+  }, sceneListen);
 
   // --- Input: WASD + arrow keys (spec section 5.4) ------------------------
   const keys = new Set<string>();
@@ -9379,7 +9401,7 @@ export function startPlaceholderScene(
       keys.add(key);
       e.preventDefault(); // stop the page from scrolling
     }
-  });
+  }, sceneListen);
   window.addEventListener("keyup", (e) => {
     const target = e.target as HTMLElement | null;
     if (
@@ -9396,8 +9418,8 @@ export function startPlaceholderScene(
     if (!e.shiftKey && (key === "shift" || e.code === "ShiftLeft" || e.code === "ShiftRight")) {
       keys.delete("shift");
     }
-  });
-  window.addEventListener("blur", () => keys.clear());
+  }, sceneListen);
+  window.addEventListener("blur", () => keys.clear(), sceneListen);
 
   // =========================================================================
   // COLLISION - height-aware. Two kinds of solid boxes:
@@ -9832,7 +9854,7 @@ export function startPlaceholderScene(
     // a bold green "!" (stem and dot) with a white outline, no circle; drawn as shapes so it is crisp and
     // sits well inside the canvas (nothing is clipped)
     const stem = new Path2D();
-    stem.roundRect(47, 10, 34, 72, 14);
+    pathRoundRect(stem, 47, 10, 34, 72, 14);
     const dot = new Path2D();
     dot.arc(64, 106, 17, 0, Math.PI * 2);
     g.lineJoin = "round";
@@ -9889,7 +9911,7 @@ export function startPlaceholderScene(
     updateBoardMarkers();
     if (room) setDoorMarker(room, false);
   };
-  window.addEventListener("eld-objective-complete", onObjectiveComplete);
+  window.addEventListener("eld-objective-complete", onObjectiveComplete, sceneListen);
   applyDoorMarkers();
 
   renderer.setAnimationLoop(() => {
@@ -11074,7 +11096,8 @@ export function startPlaceholderScene(
     }
   }
 
-  (window as any).__debug = {
+  // testing aids (development builds only)
+  const debugApi = {
     enterRoom: (id: string) => enterClassroom(id),
     /** Testing aid: other players' basketballs I can see, my ball held, the chair I sit on */
     ballsInfo: () => ({ remote: remoteBalls.size, held: bballHeld }),
@@ -11111,6 +11134,7 @@ export function startPlaceholderScene(
     /** Fixed camera at (x, y, z) looking at (tx, ty, tz); call with no arguments to go back to the normal camera */
     lookFrom: (...v: number[]) => { debugCam = v.length === 6 ? v : null; },
   };
+  if (import.meta.env.DEV) (window as any).__debug = debugApi;
 
   function stop(): void {
     renderer.setAnimationLoop(null);
@@ -11120,9 +11144,14 @@ export function startPlaceholderScene(
     window.removeEventListener("eld-drink", onDrinkEvent);
     presence?.dispose();
     if (mp) for (const [ev, fn] of mpHandlers) mp.off(ev, fn);
+    sceneEvents.abort(); // keyboard / mouse / HUD-button listeners: the old scene no longer reacts (E, C, ...)
+    if (import.meta.env.DEV && (window as any).__debug === debugApi) delete (window as any).__debug;
     if (renderer.domElement.parentElement) {
       renderer.domElement.parentElement.removeChild(renderer.domElement);
     }
+    // free the GPU: browsers only allow a few WebGL contexts, and each launch makes a new one
+    renderer.dispose();
+    renderer.forceContextLoss();
   }
 
   function getPlayerTransform(): { x: number; y: number; z: number; rotY: number } {

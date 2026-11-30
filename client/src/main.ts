@@ -2,7 +2,7 @@ import { initMap, setMapSource } from "./map";
 import { startInventory, stopInventory } from "./inventory";
 import { startPlaceholderScene, SceneController } from "./scene";
 import { connectToServer, disconnectFromServer, setOfflineBadge } from "./net";
-import { initChat } from "./chat";
+import { disposeChat, initChat } from "./chat";
 import { initSettingsModal } from "./settings";
 import {
   SaveSlotData,
@@ -11,7 +11,10 @@ import {
   loadSlot,
   completeObjective,
   showSaveToast,
+  setObjectiveHandler,
+  resetPlaytimeBaseline,
 } from "./saveManager";
+import { resetAllLessons } from "./lessonEngine";
 import { saveCharacterProfile } from "./profile";
 import { StartMenu } from "./startMenu";
 import { requireAccess } from "./accessGate";
@@ -110,8 +113,12 @@ function launchGame(mode: "singleplayer" | "multiplayer", slotData: SaveSlotData
 
   // Sync profile into active character memory
   saveCharacterProfile(slotData.profile);
+  // playtime counts from now (not the time spent on the menu); lessons start fresh (they may be another slot's)
+  resetPlaytimeBaseline();
+  resetAllLessons();
 
-  // Network & chat mode configuration
+  // Network & chat mode configuration (the chat widget is built fresh, for the current save slot)
+  disposeChat();
   if (mode === "multiplayer") {
     connectToServer();
     initChat();
@@ -182,6 +189,7 @@ function returnToMainMenu(): void {
   }
   setMapSource(null);
   stopInventory();
+  disposeChat();
 
   if (currentMode === "multiplayer") {
     disconnectFromServer();
@@ -195,6 +203,9 @@ function returnToMainMenu(): void {
 // Listen for Escape key to trigger leave modal while playing
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && activeScene) {
+    // Escape in a text box (e.g. the chat) just leaves the box
+    const t = e.target as HTMLElement | null;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable || t.closest?.("#chat-widget"))) return;
     const settingsModal = document.getElementById("settings-modal-overlay");
     if (settingsModal && settingsModal.style.display === "flex") {
       return; // Handled by settings modal
@@ -214,8 +225,8 @@ window.addEventListener("beforeunload", () => {
   }
 });
 
-// Global API for completing objectives (callable from quizzes, dialogues, or interactions)
-(window as any).__completeObjective = (objectiveId: string) => {
+// Completing objectives (from quizzes, dialogues, or interactions: game code calls saveManager.completeGameObjective)
+function completeObjectiveInGame(objectiveId: string): ReturnType<typeof completeObjective> {
   const transform = activeScene ? activeScene.getPlayerTransform() : undefined;
   const before = loadSlot(getActiveSlotId())?.objectives.stampsCount ?? 0;
   const result = completeObjective(objectiveId, transform);
@@ -231,6 +242,11 @@ window.addEventListener("beforeunload", () => {
     }
   }
   return result;
-};
+}
+setObjectiveHandler(completeObjectiveInGame);
 
-(window as any).__leaveGame = returnToMainMenu;
+// testing aids (development only)
+if (import.meta.env.DEV) {
+  (window as any).__completeObjective = completeObjectiveInGame;
+  (window as any).__leaveGame = returnToMainMenu;
+}
