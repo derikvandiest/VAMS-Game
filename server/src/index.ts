@@ -121,8 +121,19 @@ interface ChatMessage {
 }
 
 const players = new Map<string, Player>();
-const messageHistory: ChatMessage[] = []; // stores recent public messages (last 60)
-const allMessages = new Map<string, ChatMessage>(); // all active messages for reaction lookup
+const messageHistory: ChatMessage[] = []; // recent public messages (the last hour, at most 60)
+const allMessages = new Map<string, ChatMessage>(); // messages of the last hour, for reaction lookup
+/** Chat messages are kept for an hour after they're sent: public ones then leave everyone's chat */
+const CHAT_TTL_MS = Number(process.env.CHAT_TTL_MS) || 60 * 60 * 1000; // (CHAT_TTL_MS shortens it for testing)
+/** Forget messages older than an hour, and tell everyone which public ones to take off their screens */
+function pruneChat(): void {
+  const cutoff = Date.now() - CHAT_TTL_MS;
+  const expired: string[] = [];
+  while (messageHistory.length > 0 && messageHistory[0].timestamp < cutoff) expired.push(messageHistory.shift()!.id);
+  for (const [id, m] of allMessages) if (m.timestamp < cutoff) allMessages.delete(id);
+  if (expired.length > 0) io.emit("chat:expire", expired);
+}
+setInterval(pruneChat, 30 * 1000);
 let peakPlayers = 0;
 
 function sanitizeName(raw: any): string {
@@ -306,7 +317,8 @@ io.on("connection", (socket) => {
     socket.emit("player:assigned", { name: clean, socketId: socket.id });
     broadcastOnlineUsers();
 
-    // Send recent public messages history to the joining player
+    // Send recent public messages history to the joining player (the last hour)
+    pruneChat();
     socket.emit("chat:history", messageHistory);
   });
 

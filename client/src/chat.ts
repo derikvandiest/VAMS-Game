@@ -1,4 +1,5 @@
 import { getSocket } from "./net";
+import { getActiveSlotId, loadPrivateChats, savePrivateChats } from "./saveManager";
 
 export interface ChatReactions {
   likes: string[];
@@ -16,6 +17,10 @@ export interface ChatMessage {
   recipientId?: string;
   isSystem?: boolean;
   reactions: ChatReactions;
+  /** A private message this player sent (saved with it, so it still shows as theirs after a rename or a reload) */
+  fromMe?: boolean;
+  /** Loaded from the save file: from an earlier visit, so the server no longer has it (no new reactions) */
+  archived?: boolean;
 }
 
 export interface OnlineUser {
@@ -45,6 +50,22 @@ export function initChat(): void {
   let myId = socket.id || "";
   let onlineUsers: OnlineUser[] = [];
   const messages: ChatMessage[] = [];
+  // Public chat: the server's last hour (messages leave an hour after they're sent). Private chats: kept in this
+  // player's save slot (this browser), the most recent few hundred, so they're still here next time.
+  const slotId = getActiveSlotId();
+  const isValidSaved = (m: unknown): m is ChatMessage =>
+    !!m && typeof (m as ChatMessage).id === "string" && typeof (m as ChatMessage).text === "string" && typeof (m as ChatMessage).senderName === "string" && typeof (m as ChatMessage).timestamp === "number";
+  for (const m of loadPrivateChats<unknown>(slotId)) {
+    if (!isValidSaved(m)) continue;
+    messages.push({ ...m, isPrivate: true, archived: true, reactions: m.reactions ?? { likes: [], hearts: [] } });
+  }
+  function savePrivates(): void {
+    savePrivateChats(
+      slotId,
+      messages.filter((m) => m.isPrivate && !m.isSystem).map(({ archived: _a, ...m }) => m)
+    );
+  }
+  const isMine = (m: ChatMessage): boolean => m.fromMe ?? (m.senderId === myId || m.senderName.toLowerCase() === myName.toLowerCase());
   let activeTab: "all" | "private" = "all";
   let selectedRecipient = "";
   let isCollapsed = false;
@@ -209,18 +230,35 @@ export function initChat(): void {
 
   // Socket: Message History
   socket.on("chat:history", (history: ChatMessage[]) => {
+    // the server's public chat replaces ours; our private chats stay
+    const privates = messages.filter((m) => m.isPrivate);
     messages.length = 0;
-    for (const msg of history) {
-      messages.push(msg);
-    }
+    messages.push(...history, ...privates);
+    messages.sort((a, b) => a.timestamp - b.timestamp);
     renderMessages();
+  });
+
+  // Socket: public messages an hour old leave the chat
+  socket.on("chat:expire", (ids: string[]) => {
+    if (!Array.isArray(ids)) return;
+    const gone = new Set(ids);
+    let changed = false;
+    for (let i = messages.length - 1; i >= 0; i--) {
+      if (!messages[i].isPrivate && gone.has(messages[i].id)) {
+        messages.splice(i, 1);
+        changed = true;
+      }
+    }
+    if (changed) renderMessages();
   });
 
   // Socket: New Message
   socket.on("chat:message", (msg: ChatMessage) => {
     // Avoid duplicate
     if (!messages.some((m) => m.id === msg.id)) {
+      if (msg.isPrivate) msg.fromMe = msg.senderId === myId || msg.senderName.toLowerCase() === myName.toLowerCase();
       messages.push(msg);
+      if (msg.isPrivate) savePrivates();
     }
     if (isCollapsed) {
       unreadCount++;
@@ -236,6 +274,7 @@ export function initChat(): void {
     if (existing) {
       existing.reactions = data.reactions;
       updateMessageReactionsInDom(data.messageId, data.reactions);
+      if (existing.isPrivate) savePrivates();
     }
   });
 
@@ -410,27 +449,16 @@ export function initChat(): void {
       if (m.isSystem) return true;
       if (activeTab === "all") {
         // Show public messages and private messages involving this player
-        if (!m.isPrivate) return true;
-        return (
-          m.senderId === myId ||
-          m.senderName.toLowerCase() === myName.toLowerCase() ||
-          m.recipientName?.toLowerCase() === myName.toLowerCase()
-        );
+        // (the server only ever sends a private message to the two people in it, and only those are saved)
+        return true;
       } else {
         // "private" tab: only show private messages
         if (!m.isPrivate) return false;
-        const involvesMe =
-          m.senderId === myId ||
-          m.senderName.toLowerCase() === myName.toLowerCase() ||
-          m.recipientName?.toLowerCase() === myName.toLowerCase();
-        if (!involvesMe) return false;
 
         // If a specific recipient is selected, filter to conversation with them
         if (selectedRecipient) {
-          const target = selectedRecipient.toLowerCase();
-          const matchSender = m.senderName.toLowerCase() === target;
-          const matchRecipient = m.recipientName?.toLowerCase() === target;
-          return matchSender || matchRecipient;
+          const other = (isMine(m) ? m.recipientName : m.senderName) ?? "";
+          return other.toLowerCase() === selectedRecipient.toLowerCase();
         }
         return true;
       }
@@ -469,7 +497,7 @@ export function initChat(): void {
       return el;
     }
 
-    const isMe = msg.senderId === myId || msg.senderName.toLowerCase() === myName.toLowerCase();
+    const isMe = isMine(msg);
     const timeStr = formatTime(msg.timestamp);
     const colorHex = getUserColor(msg.senderName);
 
@@ -492,6 +520,7 @@ export function initChat(): void {
     const hasLiked = msg.reactions?.likes?.includes(socket.id || myId);
     const hasHearted = msg.reactions?.hearts?.includes(socket.id || myId);
 
+    const rxLocked = msg.archived ? ` disabled title="Saved from an earlier visit"` : "";
     el.innerHTML = `
       <div class="chat-msg-header">
         <span class="chat-msg-sender" style="color: ${colorHex};" data-username="${escapeHtml(msg.senderName)}">
@@ -502,11 +531,11 @@ export function initChat(): void {
       </div>
       <div class="chat-msg-body">${formattedText}</div>
       <div class="chat-msg-reactions" id="rx-${msg.id}">
-        <button class="chat-rx-btn ${hasLiked ? "reacted" : ""}" data-rx="like" title="Like this message">
+        <button class="chat-rx-btn ${hasLiked ? "reacted" : ""}" data-rx="like"${rxLocked || ' title="Like this message"'}>
           <span class="rx-emoji">👍</span>
           <span class="rx-count">${likeCount > 0 ? likeCount : ""}</span>
         </button>
-        <button class="chat-rx-btn ${hasHearted ? "reacted heart" : "heart"}" data-rx="heart" title="Heart this message">
+        <button class="chat-rx-btn ${hasHearted ? "reacted heart" : "heart"}" data-rx="heart"${rxLocked || ' title="Heart this message"'}>
           <span class="rx-emoji">❤️</span>
           <span class="rx-count">${heartCount > 0 ? heartCount : ""}</span>
         </button>
@@ -527,7 +556,7 @@ export function initChat(): void {
     });
 
     // Reaction buttons click handlers
-    const rxButtons = el.querySelectorAll(".chat-rx-btn");
+    const rxButtons = msg.archived ? [] : el.querySelectorAll(".chat-rx-btn");
     rxButtons.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();

@@ -151,7 +151,43 @@ export function saveSlot(slotId: number, data: Partial<SaveSlotData>): SaveSlotD
   return updated;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Private chats: kept with the save slot (this browser only), the most recent PRIVATE_CHAT_LIMIT messages
+// ---------------------------------------------------------------------------------------------------------------
+const PRIVATE_CHAT_SUFFIX = "_dms";
+/** Enough for a whole PD day and more, and well clear of the browser's storage limit */
+export const PRIVATE_CHAT_LIMIT = 300;
+
+/** This slot's saved private messages, oldest first (any shape: chat.ts checks them) */
+export function loadPrivateChats<T>(slotId: number): T[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + slotId + PRIVATE_CHAT_SUFFIX);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? (list as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Save this slot's private messages (only the most recent PRIVATE_CHAT_LIMIT are kept) */
+export function savePrivateChats<T>(slotId: number, list: T[]): void {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + slotId + PRIVATE_CHAT_SUFFIX, JSON.stringify(list.slice(-PRIVATE_CHAT_LIMIT)));
+  } catch (err) {
+    console.error(`[saveManager] Couldn't save private chats for slot ${slotId}:`, err);
+  }
+}
+
+function clearPrivateChats(slotId: number): void {
+  try {
+    localStorage.removeItem(STORAGE_PREFIX + slotId + PRIVATE_CHAT_SUFFIX);
+  } catch {
+    /* nothing saved */
+  }
+}
+
 export function deleteSlot(slotId: number): void {
+  clearPrivateChats(slotId); // a deleted save takes its private chats with it
   try {
     localStorage.removeItem(STORAGE_PREFIX + slotId);
   } catch (err) {
@@ -185,6 +221,7 @@ export function createNewSave(
     },
   };
 
+  clearPrivateChats(slotId); // a new save in this slot starts with no private chats
   try {
     localStorage.setItem(STORAGE_PREFIX + slotId, JSON.stringify(newSave));
     localStorage.setItem(ACTIVE_SLOT_KEY, String(slotId));
