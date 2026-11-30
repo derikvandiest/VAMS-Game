@@ -70,7 +70,7 @@ export const CHAVEZ: Talk = {
       types: {
         paragraphs: [
           "Not at all! Newcomers with strong schooling need acceleration, not waiting. Students with interrupted schooling need intensive literacy and math support. Long-term English learners, often born here and socially fluent, need goal-setting and academic language. Some also have an IEP, and reclassified students are monitored for four years.",
-          "Their lives matter too: culture shock, trauma, family separation, working or interpreting for their parents. About 1 in 5 California kids lives in a mixed-status household.",
+          "Their lives matter too: culture shock, trauma, family separation, working or interpreting for their parents. About 1 in 8 California children has an undocumented parent.",
         ],
         options: more("Ms. Chavez"),
       },
@@ -113,7 +113,7 @@ export const SOSA: Talk = {
       },
       ltel: {
         paragraphs: [
-          "In California, a long-term English learner has been in U.S. schools for six or more years without reclassifying. Many were born here, sound fluent in conversation, and get overlooked, but they're still building the academic reading and writing that school demands.",
+          "In California, a long-term English learner is in grades 6 to 12, has been in U.S. schools six or more years, and has stalled or slipped on the ELPAC for two years in a row. In grades 6 to 9, they also scored below standard on the state ELA test. Many were born here, sound fluent in conversation, and get overlooked, but they're still building the academic reading and writing that school demands.",
           "What helps: goal-setting conferences where students look at their own ELPAC results by domain, lots of academic writing and discussion, and language that sees them as on the path to biliteracy, not as a label.",
         ],
         options: more("Ms. Sosa"),

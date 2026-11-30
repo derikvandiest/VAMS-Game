@@ -3,10 +3,9 @@
  * in her classroom (5th grade CSUN humanities).
  *
  * Built from assets/Graphic-Organizers-for-MLLs-Room-Blueprint.md (IES/WWC 2014 Rec. 2; Dexter & Hughes 2011; the CA
- * ELD Standards' strand 10b, planned scaffolding and Proficiency Level Descriptors), boiled down to five quick
- * stations: the messy desk (paragraph vs. organizer), function first (match the organizer), signal words, upgrading a
- * plain organizer to a language-rich one, and the takeaways (organizer → talk → write). Finishing the last station
- * completes the assignment.
+ * ELD Standards' strand 10b, planned scaffolding and Proficiency Level Descriptors), boiled down to four quick
+ * stations: the messy desk (paragraph vs. organizer), function first (match the organizer), signal words, and the
+ * takeaways (organizer → talk → write). Finishing the last station completes the assignment.
  */
 import blessingPortrait from "./assets/blessing_portrait.png";
 import { assignmentKicker, esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
@@ -16,11 +15,10 @@ const fresh = () => ({
   both: -1,
   match: new Map<number, number>(),
   signals: new Map<number, number>(),
-  upgrades: new Set<number>(),
 });
 let state = fresh();
 
-const BOTH_OPTS = ["Chinampas (floating farms)", "Pyramids and calendars", "A writing system with glyphs"];
+const BOTH_OPTS = ["Chinampas (floating farms)", "Pyramids and calendars", "A full writing system (Maya script)"];
 
 const ORGANIZERS = ["Venn / Double Bubble", "Flow Chart", "Cause & Effect", "Claim-Evidence-Reasoning"];
 const TASKS: Array<{ t: string; a: number; frame: string }> = [
@@ -40,13 +38,6 @@ const SIGNALS: Array<{ w: string; a: number }> = [
   { w: "because", a: 2 },
 ];
 
-const UPGRADES = [
-  { icon: "🏷️", name: "Signal words", show: "both · also · however · whereas · unlike" },
-  { icon: "🖼️", name: "Word bank + cognates", show: "pyramid (pirámide) · calendar (calendario) · empire (imperio)" },
-  { icon: "💬", name: "Sentence frames by level", show: "E: “Both ___ had ___.” · X: “Both ___, but the Aztec ___, while the Maya ___.”" },
-  { icon: "✏️", name: "Room for drawings + L1", show: "Students can sketch or jot in their home language first" },
-];
-
 const STEPS: LessonStep[] = [
   {
     title: "The messy desk",
@@ -63,9 +54,9 @@ const STEPS: LessonStep[] = [
           ? `<div class="go-venn">
               <div class="go-circle l"><b>Aztec only</b><span>capital: Tenochtitlan</span><span>one empire</span><span>chinampas (floating farms)</span></div>
               <div class="go-mid"><b>Both</b><span>Mesoamerica</span><span>pyramids</span><span>calendars</span><span>farmed maize</span></div>
-              <div class="go-circle r"><b>Maya only</b><span>city-states</span><span>writing with glyphs</span><span>advanced astronomy</span></div>
+              <div class="go-circle r"><b>Maya only</b><span>city-states</span><span>a full writing system (Maya script)</span></div>
             </div>`
-          : `<div class="go-dense">The Aztec, whose empire was centered in its capital of Tenochtitlan, developed chinampas, or floating farms, while the Maya, who never unified under a single capital but instead lived in independent city-states, created a writing system using glyphs and advanced the study of astronomy, although both civilizations, located in Mesoamerica, built pyramids, kept calendars, farmed maize and worshipped many gods.</div>
+          : `<div class="go-dense">The Aztec, whose empire was centered in its capital of Tenochtitlan, developed chinampas, or floating farms, while the Maya, who never unified under a single capital but instead lived in independent city-states, created a full writing system, the Maya script, although both civilizations, located in Mesoamerica, built pyramids, kept calendars, farmed maize and worshipped many gods.</div>
              <button type="button" class="go-organize" data-organize>🗺️ Show it as a graphic organizer</button>`
       }
       <div class="al-q"><b>What did the Aztec and Maya BOTH have?</b>
@@ -179,10 +170,9 @@ const STEPS: LessonStep[] = [
       <div class="go-route"><span>📖 Read</span>→<span>🗺️ Organize</span>→<span>🗣️ Talk it through with frames</span>→<span>✍️ Write</span></div>
       <ul class="lo-takeaways">
         <li><b>Function first:</b> pick the organizer that matches what students do with language.</li>
-        <li><b>Build the language in:</b> signal words, a word bank with cognates, and frames on every organizer.</li>
-        <li><b>Model, then fade</b> by proficiency level until students create their own.</li>
-        <li><b>A small, consistent set</b> across classes, so students recognize the shapes.</li>
-        <li><b>Welcome drawings, cognates and L1.</b> At the Emerging level, the CA ELD Standards expect students to express ideas with visuals like graphic organizers.</li>
+        <li><b>Build the language in:</b> put the signal words and a sentence frame right on the organizer.</li>
+        <li><b>Lighter language load:</b> the organizer shows how ideas relate, so MLLs can show their thinking with words, drawings or their home language first.</li>
+        <li><b>Organizer → talk → write.</b> At the Emerging level, the CA ELD Standards have students write summaries from notes and graphic organizers.</li>
       </ul>
       <p class="lo-tip">Research: the What Works Clearinghouse recommends organizers to anchor instruction for English learners, and a meta-analysis found moderate to large gains for students with learning disabilities (Dexter &amp; Hughes, 2011).</p>`,
   },

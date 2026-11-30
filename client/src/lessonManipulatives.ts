@@ -5,8 +5,8 @@
  * Built from assets/Manipulatives-for-MLLs-Room-Blueprint.md (realia and models in science, D10; CRA, C1; the research
  * in Part B: Carbonneau, Marley & Selig 2013; the language routines in Part E; CA Math/ELD connections), as five quick
  * stations: rock samples under a hand lens (show before tell), building a water molecule with bead atoms (concrete,
- * drawn and written side by side: CRA), a cell model with analogy frames, myth busters from the research, and the
- * takeaways (show it → say it → draw it → write it). Finishing the last station completes the assignment.
+ * drawn and written side by side: CRA), a cell model with analogy frames, and the takeaways (show it → say it →
+ * draw it → write it). Finishing the last station completes the assignment.
  */
 import staufferPortrait from "./assets/stauffer_portrait.png";
 import { assignmentKicker, esc, rerender, type LessonDef, type LessonStep } from "./lessonEngine";
@@ -19,7 +19,6 @@ const fresh = () => ({
   pickPart: -1,
   linked: new Set<number>(),
   wrongJob: -1,
-  myths: new Map<number, boolean>(),
 });
 let state = fresh();
 
@@ -46,12 +45,6 @@ const PARTS = [
   { name: "Chloroplast", es: "cloroplasto", like: "a solar panel", job: "uses sunlight to make food (plants)" },
 ];
 const JOB_ORDER = [2, 0, 3, 1];
-
-const MYTHS = [
-  { t: "Fancier, more realistic models work better.", why: "In a meta-analysis of 55 studies, plain, simple tools did far better on retention (≈ 0.80) than realistic, decorative ones (≈ 0.27). Flashy details distract." },
-  { t: "Students learn just by exploring with the models.", why: "High teacher guidance (≈ 1.06) far outperformed free exploration (≈ 0.04). Model it, guide it, then release it, and always connect it to words and symbols." },
-  { t: "Hands-on models are for the “low” kids.", why: "Offer them to everyone (that's UDL) and make them grown-up: “scientists and engineers build models too.” Advanced students use them to explain and predict." },
-];
 
 const count = (id: string) => state.atoms.filter((a) => a === id).length;
 const isWater = () => count("H") === 2 && count("O") === 1;
@@ -241,10 +234,10 @@ const STEPS: LessonStep[] = [
       <div class="lo-badge"><span>🔬</span><div><b>Master Builder</b><small>Using Manipulatives to Support MLLs</small></div></div><p class="kb-folder">📁 Your badge is in your <b>Assignment Folder</b>: click it in your backpack to see your whole collection!</p>
       <div class="go-route mn-route"><span>🧱 Show it</span>→<span>🗣️ Say it</span>→<span>✏️ Draw it</span>→<span>✍️ Write it</span></div>
       <ul class="lo-takeaways">
-        <li><b>Real objects and simple models:</b> rock kits, bead or molecule kits, cell models, a water cycle in a zip bag, magnets, balances and masses.</li>
-        <li><b>Concrete → drawing → symbols.</b> Don't skip the drawing, and connect it to the scientific words.</li>
-        <li><b>High guidance, plain tools.</b> Model it, guide it, release it.</li>
-        <li><b>Pair every move with language:</b> partners narrate (Builder / Recorder) with frames, or describe a hidden model for a partner to rebuild.</li>
+        <li><b>Show before tell:</b> students handle the real thing and describe it, then you attach the academic word (and point out the cognate).</li>
+        <li><b>Concrete → drawing → symbols (CRA).</b> Don't skip the drawing: it's the bridge to the formula.</li>
+        <li><b>Models give students something to talk about:</b> pair each part with an analogy frame, “The ___ is like a ___ because it ___.”</li>
+        <li><b>Frames by level</b> turn every build into speaking practice.</li>
       </ul>`,
   },
 ];
