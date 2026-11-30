@@ -270,6 +270,31 @@ function broadcastOccupancy(): void {
 }
 
 const zoneRoom = (zone: string): string => `zone:${zone}`;
+/**
+ * Movement is sent in bundles: each place's players who moved since the last bundle, with their latest position,
+ * 20 times a second. One message per player per bundle instead of one per player per update from every other player
+ * (with 60 players moving in one room that's ~1,200 messages a second instead of ~70,000). Each entry keeps its own
+ * send time, so other players' smoothing is unchanged.
+ */
+const PRESENCE_TICK_MS = 50;
+const movedByZone = new Map<string, Set<string>>();
+function markMoved(zone: string, id: string): void {
+  let set = movedByZone.get(zone);
+  if (!set) movedByZone.set(zone, (set = new Set()));
+  set.add(id);
+}
+setInterval(() => {
+  for (const [zone, ids] of movedByZone) {
+    const list: unknown[] = [];
+    for (const id of ids) {
+      const p = presence.get(id);
+      if (p && p.zone === zone) list.push(publicState(id, p));
+    }
+    // volatile: a bundle that can't be sent right away is skipped, the next one carries the newer positions
+    if (list.length > 0) io.to(zoneRoom(zone)).volatile.emit("presence:batch", list);
+  }
+  movedByZone.clear();
+}, PRESENCE_TICK_MS);
 function cleanZone(raw: unknown): string {
   return typeof raw === "string" && /^[a-z0-9-]{1,40}$/.test(raw) ? raw : "campus";
 }
@@ -703,7 +728,7 @@ io.on("connection", (socket) => {
       if (zone !== p.zone && limits.zone.take()) {
         enterZone(socket, p, zone);
       } else {
-        socket.to(zoneRoom(p.zone)).volatile.emit("presence:update", publicState(socket.id, p));
+        markMoved(p.zone, socket.id); // goes out in the next movement bundle
       }
     }
   );

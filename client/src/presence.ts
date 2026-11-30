@@ -219,6 +219,12 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     for (const w of list) upsert(w);
   };
   const onUpdate = (w: WireState): void => upsert(w);
+  // movement arrives bundled: the latest position of everyone in this place who moved, about 20 times a second
+  // (each entry keeps its own send time, so the smoothing works exactly as with single updates)
+  const onBatch = (list: WireState[]): void => {
+    if (!Array.isArray(list)) return;
+    for (const w of list) if (w && w.id !== socket.id) upsert(w);
+  };
   const onLeft = (id: string): void => {
     const r = remotes.get(id);
     if (r) {
@@ -228,6 +234,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
   };
   socket.on("presence:snapshot", onSnapshot);
   socket.on("presence:update", onUpdate);
+  socket.on("presence:batch", onBatch);
   socket.on("presence:left", onLeft);
 
   const sendJoin = (l: LocalPresence): void => {
@@ -407,6 +414,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     dispose(): void {
       socket.off("presence:snapshot", onSnapshot);
       socket.off("presence:update", onUpdate);
+      socket.off("presence:batch", onBatch);
       socket.off("presence:left", onLeft);
       socket.off("connect", onConnect);
       offProfile?.();
