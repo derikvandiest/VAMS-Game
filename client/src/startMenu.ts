@@ -66,7 +66,7 @@ export class StartMenu {
     let continueDetails = "No saved game found";
     if (latestSlot) {
       const modeLabel = latestSlot.mode === "singleplayer" ? "Single Player" : "Multiplayer";
-      continueDetails = `Slot ${latestSlot.id} · ${esc(latestSlot.name)} · ${latestSlot.objectives.stampsCount}/16 Stamps · ${modeLabel}`;
+      continueDetails = `Slot ${latestSlot.id} · ${esc(latestSlot.name)} · ${latestSlot.objectives.stampsCount}/16 Assignments · ${modeLabel}`;
     }
 
     this.container.innerHTML = `
@@ -240,7 +240,7 @@ export class StartMenu {
                 <div class="sm-mode-info">
                   <div class="sm-mode-title">Single Player</div>
                   <div class="sm-mode-badge">Recommended for self-paced PD</div>
-                  <div class="sm-mode-desc">Explore the campus and complete stamp classrooms at your own pace. Automatically autosaves after every objective.</div>
+                  <div class="sm-mode-desc">Explore the campus and complete the classroom assignments at your own pace. Automatically autosaves after every objective.</div>
                 </div>
               </div>
 
@@ -393,8 +393,8 @@ export class StartMenu {
 
                         <div class="sm-slot-progress-block">
                           <div class="sm-slot-progress-labels">
-                            <span>Objectives / Stamps</span>
-                            <span class="sm-slot-stamp-count">${slot.objectives.stampsCount} / 16 Stamps</span>
+                            <span>Assignments</span>
+                            <span class="sm-slot-stamp-count">${slot.objectives.stampsCount} / 16 Assignments</span>
                           </div>
                           <div class="sm-progress-track">
                             <div class="sm-progress-fill" style="width: ${stampPct}%"></div>
