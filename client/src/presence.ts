@@ -45,6 +45,14 @@ interface Remote {
   buffer: Sample[];
   /** This computer's clock minus theirs (plus the fastest delivery seen): turns their send times into ours */
   clockOffset: number | null;
+  /** Recent [arrival time, offset] pairs: the fastest delivery in the last few seconds is the offset to aim for */
+  offsets: Array<[number, number]>;
+  /** Their send time of the previous update (seconds, their clock) */
+  lastSent: number | null;
+  /** How late updates have been arriving lately (seconds past the fastest delivery; decays slowly) */
+  lateness: number;
+  /** How far in the past this player is drawn (seconds): enough to always have the next update in hand */
+  delay: number;
 }
 
 interface Sample {
@@ -75,11 +83,16 @@ const STALE_AFTER = 8; // drop a remote player we have not heard from for this l
 /** A player standing still (or reading a lesson) only sends this often, so the others still know they're here */
 const KEEPALIVE = 3; // seconds (well under STALE_AFTER)
 /**
- * Other players are drawn this far in the past, gliding between two updates they really sent. Their updates are placed
- * by SEND time (not arrival time), so bunched-up deliveries on a busy network no longer make them speed up, freeze or
- * jump. 0.2 s covers three updates plus normal network wobble.
+ * Other players are drawn a little in the past, gliding between two updates they really sent. Updates are placed by
+ * SEND time (not arrival time), so bunched-up deliveries don't make them speed up, freeze or jump. How far in the past
+ * adapts to each player's connection: one send interval plus how late their updates have been arriving, within these
+ * limits. It (and the clock estimate) only ever changes gradually, at most this fraction of the time that passes, so
+ * the others' speed never visibly surges or stalls while it adjusts.
  */
-const BUFFER_DELAY = 0.2;
+const MIN_DELAY = 0.12;
+const MAX_DELAY = 0.6;
+const START_DELAY = 0.2;
+const RETIME = 0.05;
 /** Moving farther than this between two updates is a teleport (Unstuck, a door, the elevator): no walking across */
 const TELEPORT = 4;
 
@@ -130,7 +143,10 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
       rig.player.position.copy(pos);
       rig.player.rotation.y = w.rotY;
       scene.add(rig.player);
-      r = { id: w.id, rig, pos, rotY: w.rotY, seatY: w.seatY, driving: w.driving ?? null, inCar: null, lastSeen: 0, clock: Math.random() * 10, speed: 0, buffer: [], clockOffset: null };
+      r = {
+        id: w.id, rig, pos, rotY: w.rotY, seatY: w.seatY, driving: w.driving ?? null, inCar: null, lastSeen: 0, clock: Math.random() * 10, speed: 0,
+        buffer: [], clockOffset: null, offsets: [], lastSent: null, lateness: 0, delay: START_DELAY,
+      };
       remotes.set(w.id, r);
     } else if (w.profile) {
       r.rig.apply(sanitizeProfile(w.profile)); // they changed their look
@@ -148,8 +164,22 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     if (typeof w.t === "number" && Number.isFinite(w.t)) {
       const sent = w.t * 0.001;
       const o = now - sent; // their clock to ours, plus this update's travel time
-      // keep the fastest delivery seen (the least delayed), creeping up slowly in case the clocks drift apart
-      r.clockOffset = r.clockOffset === null || o < r.clockOffset ? o : r.clockOffset + (o - r.clockOffset) * 0.02;
+      // aim for the fastest delivery of the last few seconds (it follows slow clock drift) ...
+      r.offsets.push([now, o]);
+      while (r.offsets.length > 1 && r.offsets[0][0] < now - 4) r.offsets.shift();
+      let aim = Infinity;
+      for (const [, v] of r.offsets) if (v < aim) aim = v;
+      if (r.clockOffset === null || r.lastSent === null || sent - r.lastSent > 2) {
+        r.clockOffset = aim; // first update, or after a long quiet stretch: nothing is moving, take it as is
+      } else {
+        // ... but move toward it only gradually: a sudden change would squeeze or stretch the recent updates in
+        // time, and the player would rush or stall (the "vibrating" walk on a bumpy connection)
+        const step = Math.max(0.001, (sent - r.lastSent) * RETIME);
+        r.clockOffset += Math.max(-step, Math.min(step, aim - r.clockOffset));
+      }
+      r.lastSent = sent;
+      // how late this one is compared with the fastest delivery: the drawing delay keeps ahead of that
+      r.lateness = Math.max(o - r.clockOffset, r.lateness * 0.985);
       t = sent + r.clockOffset;
     }
     const buf = r.buffer;
@@ -162,7 +192,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     }
     buf.push({ t, x: w.x, y: w.y, z: w.z, rotY: w.rotY, seatY: w.seatY });
     // keep about a second of history (and at least two updates)
-    while (buf.length > 2 && buf[1].t < now - BUFFER_DELAY - 1) buf.shift();
+    while (buf.length > 2 && buf[1].t < now - r.delay - 1) buf.shift();
     while (buf.length > 40) buf.shift();
   }
 
@@ -275,10 +305,19 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
           }
           r.rig.bodyGroup.position.y = 0;
         }
-        // --- where they were BUFFER_DELAY ago: between the two updates around that moment ---
+        // --- where they were `delay` ago: between the two updates around that moment ---
         const buf = r.buffer;
         if (buf.length === 0) continue;
-        const target = performance.now() * 0.001 - BUFFER_DELAY;
+        // the delay follows their connection (one send interval + lateness + a margin), changing only gradually
+        // (growing 3x faster than shrinking: running out of updates looks worse than a slightly later picture)
+        const want = Math.min(MAX_DELAY, Math.max(MIN_DELAY, SEND_INTERVAL + r.lateness + 0.04));
+        r.delay += Math.max(-dt * RETIME, Math.min(dt * RETIME * 3, want - r.delay));
+        const nowS = performance.now() * 0.001;
+        const newest = buf[buf.length - 1].t;
+        // Ran out of updates (one is late): pause them where they are by drawing further in the past, so they carry on
+        // from here when it arrives instead of jumping ahead to catch up
+        if (nowS - r.delay > newest && r.delay < MAX_DELAY) r.delay = Math.min(MAX_DELAY, nowS - newest);
+        const target = nowS - r.delay;
         let p0 = buf[0];
         let p1 = buf[0];
         let f = 0;
@@ -307,7 +346,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
         let drot = p1.rotY - p0.rotY;
         drot = Math.atan2(Math.sin(drot), Math.cos(drot));
         r.rotY = p0.rotY + drot * f;
-        // sitting down / standing up happens in step with the position (not BUFFER_DELAY early)
+        // sitting down / standing up happens in step with the position (not `delay` early)
         r.seatY = (f < 1 ? p0 : p1).seatY;
         r.rig.player.position.copy(r.pos);
         r.rig.player.rotation.y = r.rotY;

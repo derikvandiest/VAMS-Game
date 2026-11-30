@@ -490,7 +490,7 @@ io.on("connection", (socket) => {
       const p = presence.get(socket.id);
       if (!p) return;
       const now = Date.now();
-      if (now - p.lastTs < 30) return; // at most ~30 updates a second per player
+      if (now - p.lastTs < 10) return; // flood guard only: clients send ~15 a second, and two can arrive close together
       p.lastTs = now;
       p.x = num(d?.x, -2000, 2000);
       p.y = num(d?.y, -20, 50);
