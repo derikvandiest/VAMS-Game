@@ -40,10 +40,12 @@ import williamsPortrait from "./assets/williams_portrait.png";
 import mariaPortrait from "./assets/maria_portrait.png";
 import quintanaPortrait from "./assets/quintana_portrait.png";
 import nellyPortrait from "./assets/nelly_portrait.png";
+import surveyQr from "./assets/survey_qr.svg";
 import hogendornPortrait from "./assets/hogendorn_portrait.png";
 
-/** Feedback survey QR code image. TODO: put the real QR code image URL here (e.g. "/survey-qr.png"). Empty = placeholder. */
-export const SURVEY_QR_IMAGE = "";
+/** The feedback survey (Google Forms), and its QR code (assets/survey_qr.svg encodes SURVEY_URL) */
+export const SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSctvlXLhrNzpek_3cG5pvduS7FjJiRmtrVptmPZHDHWmEKFng/viewform";
+export const SURVEY_QR_IMAGE = surveyQr;
 
 export interface NpcDef {
   id: string;
@@ -157,7 +159,7 @@ export const NPC_VAN_DIEST: NpcDef = {
           "If you enjoy this presentation, let me know, so we can potentially introduce this to our students!",
           "Please take a moment to complete our feedback survey by scanning the QR code below.",
         ],
-        qr: { caption: "Scan to complete the feedback survey", qrImage: SURVEY_QR_IMAGE || undefined },
+        qr: { caption: "Scan with your phone to complete the feedback survey (or click it to open it here)", qrImage: SURVEY_QR_IMAGE, link: SURVEY_URL },
         event: "survey",
         options: [
           { label: "Thanks! I have another question", next: "root" },
@@ -357,7 +359,7 @@ export const NPC_HOGENDORN: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi there! I'm Mrs. Hogendorn, our math specialist. I co-teach math with Mr. Kurisu, and I support math teachers across campus.",
+          "Hi there! I'm Mrs. Hogendorn, our math specialist. I work closely with Mr. Kurisu here in 8th grade UCLA: we plan and teach math together.",
           "I'm just finishing up our co-planning for next week. Pull up a chair! Ask me anything about math and our multilingual learners.",
         ],
         options: [

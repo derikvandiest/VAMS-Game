@@ -19,7 +19,7 @@ export interface DialogOption {
 export interface DialogNode {
   paragraphs: string[];
   /** Show a QR code. `qrImage` is a URL; without it a clearly marked placeholder is shown. */
-  qr?: { caption: string; qrImage?: string };
+  qr?: { caption: string; qrImage?: string; link?: string };
   options: DialogOption[];
   /** Reported to the caller (onEvent) when this node is shown, e.g. "survey" */
   event?: string;
@@ -127,9 +127,11 @@ export function showDialog(speaker: DialogSpeaker, tree: DialogTree, onClose?: (
     if (node.event) onEvent?.(node.event);
     let html = node.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
     if (node.qr) {
-      const img = node.qr.qrImage
+      let img = node.qr.qrImage
         ? `<img class="dialog-qr-img" src="${esc(node.qr.qrImage)}" alt="Feedback survey QR code" />`
         : `<div class="dialog-qr-ph">${qrPlaceholderSvg()}<span class="dialog-qr-badge">PLACEHOLDER</span></div>`;
+      // clickable too, for anyone playing on a phone or who'd rather fill it in on this computer
+      if (node.qr.link) img = `<a href="${esc(node.qr.link)}" target="_blank" rel="noopener noreferrer" title="Open the survey in a new tab">${img}</a>`;
       html += `<div class="dialog-qr">${img}<div class="dialog-qr-cap">${esc(node.qr.caption)}</div></div>`;
     }
     bodyEl.innerHTML = html;
