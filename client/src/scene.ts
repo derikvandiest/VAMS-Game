@@ -7118,6 +7118,7 @@ export function startPlaceholderScene(
       ["coteach-handout", "Ms. Roldan's handout"],
       ["eld-standards-handout", "Mr. Guerrero's handout"],
       ["eld5-standards-handout", "Mrs. Nayfeld's handout"],
+      ["threereads-handout", "Mrs. Hogendorn's handout"],
     ];
     const have = throwable.filter(([id]) => countItem(id) > 0);
     showDialog(
@@ -8048,11 +8049,21 @@ export function startPlaceholderScene(
   const npcRigs: AvatarRig[] = [];
   const npcList: Array<{ def: NpcDef; rig: AvatarRig }> = [];
   const npcCups = new Map<string, THREE.Group>(); // coffee cups NPCs hold
+  /** Classroom chairs an NPC is sitting in (players can't sit there) */
+  const npcTakenChairs = new Set<ChairSlot>();
   for (const def of NPCS) {
     const npcRig = createAvatarRig({ nameTag: !def.noNameTag, scale: GAME_AVATAR_SCALE });
     npcRig.apply(def.profile);
     const inst = def.room === "classroom" && def.classroomId ? getClassroom(def.classroomId) : null;
-    if (inst) {
+    if (inst && def.atTeacherDesk) {
+      // in the teacher's chair at the desk (the room's first chair), seated like a player would be
+      const c = inst.chairs[0];
+      def.x = c.chairX - Math.sin(c.facingAngle) * 0.08;
+      def.z = c.chairZ - Math.cos(c.facingAngle) * 0.08;
+      def.rotY = c.facingAngle;
+      def.seatY = c.seatY;
+      npcTakenChairs.add(c);
+    } else if (inst) {
       // in front of the whiteboard, facing the class
       def.x = inst.whiteboard.x;
       def.z = inst.whiteboard.z + 1.3 + (def.offsetZ ?? 0);
@@ -8298,7 +8309,7 @@ export function startPlaceholderScene(
           setTimeout(() => showDialog({ name: n.def.profile.name, title: n.def.profile.title, portrait: n.def.portrait }, { start: "r", nodes: { r: { paragraphs: [msg[r]], options: [{ label: es ? "¡Gracias!" : "Thanks!" }] } } }), 0);
         }
         // Mr. Martinez hands out his Community Schools handout (it goes in the backpack)
-        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout" || event === "give-eld-handout" || event === "give-eld5-handout") {
+        if (event === "give-handout" || event === "give-iep-handout" || event === "give-coteach-handout" || event === "give-eld-handout" || event === "give-eld5-handout" || event === "give-threereads-handout") {
           const r =
             event === "give-iep-handout"
               ? takeHandout("iep-handout", "Ms. Williams's")
@@ -8308,6 +8319,8 @@ export function startPlaceholderScene(
                   ? takeHandout("eld-standards-handout", "Mr. Guerrero's")
                   : event === "give-eld5-handout"
                     ? takeHandout("eld5-standards-handout", "Mrs. Nayfeld's")
+                  : event === "give-threereads-handout"
+                    ? takeHandout("threereads-handout", "Mrs. Hogendorn's")
                   : takeHandout();
           const why =
             r === "no-backpack"
@@ -8538,7 +8551,7 @@ export function startPlaceholderScene(
 
   /** The teacher NPC standing in a classroom, if it has one */
   function classroomTeacher(roomId: string): NpcDef | undefined {
-    return npcList.find((n) => n.def.room === "classroom" && n.def.classroomId === roomId)?.def;
+    return npcList.find((n) => n.def.room === "classroom" && n.def.classroomId === roomId && !n.def.atTeacherDesk)?.def;
   }
 
   // --- Gold "!" on the whiteboard (or above the teacher) of every classroom whose assignment is still to do ---
@@ -8646,7 +8659,7 @@ export function startPlaceholderScene(
       }
       // Register chairs for this classroom
       for (const c of inst.chairs) {
-        if (!chairSlots.includes(c)) chairSlots.push(c);
+        if (!chairSlots.includes(c) && !npcTakenChairs.has(c)) chairSlots.push(c); // not a chair an NPC sits in
       }
       if (isChromebookRoom(roomId)) addDeskChromebooks(inst);
       player.position.set(inst.spawnX, 0, inst.spawnZ);
@@ -8715,7 +8728,7 @@ export function startPlaceholderScene(
         obj.visible = false;
       }
       for (const c of inst.chairs) {
-        if (!chairSlots.includes(c)) chairSlots.push(c);
+        if (!chairSlots.includes(c) && !npcTakenChairs.has(c)) chairSlots.push(c); // not a chair an NPC sits in
       }
       player.position.set(inst.spawnX, 0, inst.spawnZ);
       player.rotation.y = 0;
@@ -10879,7 +10892,7 @@ export function startPlaceholderScene(
       const hintElev = !inMprRoom && !currentClassroom ? elevator.hint(player.position.x, player.position.y, player.position.z) : "";
       if (hintNpc) {
         hintText =
-          hintNpc.def.room === "classroom" && roomById(hintNpc.def.classroomId ?? "")?.type === "stamp"
+          hintNpc.def.room === "classroom" && !hintNpc.def.atTeacherDesk && roomById(hintNpc.def.classroomId ?? "")?.type === "stamp"
             ? `Press E to talk to ${hintNpc.def.profile.name} about the assignment 📋`
             : `Press E to talk to ${hintNpc.def.noNameTag ? "the " + hintNpc.def.profile.name.toLowerCase() : hintNpc.def.profile.name} 💬`;
       } else if (hintElev) {

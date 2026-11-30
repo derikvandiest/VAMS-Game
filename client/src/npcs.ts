@@ -40,6 +40,7 @@ import williamsPortrait from "./assets/williams_portrait.png";
 import mariaPortrait from "./assets/maria_portrait.png";
 import quintanaPortrait from "./assets/quintana_portrait.png";
 import nellyPortrait from "./assets/nelly_portrait.png";
+import hogendornPortrait from "./assets/hogendorn_portrait.png";
 
 /** Feedback survey QR code image. TODO: put the real QR code image URL here (e.g. "/survey-qr.png"). Empty = placeholder. */
 export const SURVEY_QR_IMAGE = "";
@@ -82,6 +83,11 @@ export interface NpcDef {
   offsetZ?: number;
   /** A special standing pose (applied after the animation every frame): "keyboard" = playing a keyboard in front */
   pose?: "keyboard";
+  /**
+   * Classroom NPC sitting in the teacher's chair at the teacher's desk (x/z/rotY/seatY are filled in from the chair).
+   * Not the room's teacher: no assignment, just their conversation.
+   */
+  atTeacherDesk?: boolean;
   /** Something held in the right hand */
   holding?: "coffee"; // drawn as a 40 oz Stanley tumbler
 }
@@ -307,6 +313,111 @@ export const NPC_KURISU: NpcDef = {
       bye: {
         paragraphs: ["Thanks for stopping by! Good luck with the rest of your classrooms."],
         options: [{ label: "See you, Mr. Kurisu!" }],
+      },
+    },
+  },
+};
+
+/**
+ * Mrs. Hogendorn, the math specialist, sitting at Mr. Kurisu's desk in 8th grade UCLA (she co-teaches math with him).
+ * She hands out her Three Reads handout (handoutThreeReads.ts). Matches her portrait: wavy, shoulder-length dark
+ * blonde hair with lighter ends, fair skin, a blue V-neck sweater.
+ */
+export const NPC_HOGENDORN: NpcDef = {
+  id: "npc-hogendorn",
+  room: "classroom",
+  classroomId: "8th-ucla-math",
+  atTeacherDesk: true,
+  x: 0, // set from the teacher's chair
+  z: 0,
+  rotY: 0,
+  talkRange: 2.2,
+  chatFirst: true,
+  profile: {
+    ...getDefaultProfile(),
+    name: "Mrs. Hogendorn",
+    title: "Math Specialist",
+    noHomeroom: true,
+    gender: "feminine",
+    look: "fem-casual",
+    outfitColor: "#3f6db3", // blue V-neck sweater
+    hairStyle: "f-wavy",
+    hairLength: 1.6,
+    hairColor: "#8a6a3e", // dark blonde
+    hairTips: "#c4a46c", // lighter toward the ends
+    skinTone: "#F2C4A4",
+    glasses: "none",
+    shoes: "dress",
+    shoeColor: BLACK,
+    partColors: { "Legs:Orange": "#2f3546" },
+  },
+  portrait: hogendornPortrait,
+  dialog: {
+    start: "root",
+    nodes: {
+      root: {
+        paragraphs: [
+          "Hi there! I'm Mrs. Hogendorn, our math specialist. I co-teach math with Mr. Kurisu, and I support math teachers across campus.",
+          "I'm just finishing up our co-planning for next week. Pull up a chair! Ask me anything about math and our multilingual learners.",
+        ],
+        options: [
+          { label: "What does a math specialist do?", next: "role" },
+          { label: "How do you and Mr. Kurisu co-teach?", next: "coteach" },
+          { label: "Why do word problems trip up MLLs?", next: "words" },
+          { label: "What's Three Reads?", next: "reads" },
+          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
+        ],
+      },
+      role: {
+        paragraphs: [
+          "I work alongside teachers, not over them: co-planning units, co-teaching, looking at student work together, and coaching on routines that build math reasoning and math language at the same time.",
+          "I also help us look at our data, like which students are stuck on a skill and which ones need more of a challenge, so we can plan small groups and reteaching on purpose.",
+        ],
+        options: [
+          { label: "How do you and Mr. Kurisu co-teach?", next: "coteach" },
+          { label: "I have another question", next: "root" },
+          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
+        ],
+      },
+      coteach: {
+        paragraphs: [
+          "Every week we plan together. Mr. Kurisu brings the math goals for the unit, and I look at the language students need to reach them: the words, the sentence frames, and the routines.",
+          "In class we switch roles. Sometimes he leads and I pull a small group for a pre-teach. Sometimes I run a Three Reads launch while he listens in and gathers evidence. Our students see two math teachers, not a teacher and a helper.",
+        ],
+        options: [
+          { label: "What's Three Reads?", next: "reads" },
+          { label: "I have another question", next: "root" },
+          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
+        ],
+      },
+      words: {
+        paragraphs: [
+          "Most of the time it's not the math. It's the reading: unfamiliar contexts, long sentences, and small words that carry big math meaning, like \"per,\" \"each,\" \"at least\" and \"more than.\"",
+          "The quick fix is to hunt for key words, like \"total means add.\" Please don't! It breaks the moment a problem says \"the total cost was split.\" Students need to understand the situation first, and that's exactly what Three Reads is for.",
+        ],
+        options: [
+          { label: "What's Three Reads?", next: "reads" },
+          { label: "I have another question", next: "root" },
+          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
+        ],
+      },
+      reads: {
+        paragraphs: [
+          "It's one of the Mathematical Language Routines, MLR 6. Students read the same problem three times, each time for a different purpose: first the situation, then the quantities, then the question and how they might start.",
+          "We hold the question back until the third read, so students make sense of the story before they rush to calculate. It works from 6th grade ratios all the way to Algebra 1. My handout walks you through it with examples.",
+        ],
+        options: [
+          { label: "Can I have your handout?", action: "give-threereads-handout" },
+          { label: "I have another question", next: "root" },
+          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
+        ],
+      },
+      bye: {
+        paragraphs: ["Thanks for stopping by! Try Three Reads with your next word problem, and tell me how it goes."],
+        options: [
+          { label: "Can I have your handout?", action: "give-threereads-handout" },
+          { label: "See you, Mrs. Hogendorn!" },
+        ],
       },
     },
   },
@@ -2731,7 +2842,7 @@ export const NPC_JENKINS: NpcDef = {
   },
 };
 
-export const NPCS: NpcDef[] = [NPC_VAN_DIEST, NPC_PRINCIPAL, NPC_KURISU, NPC_BLESSING, NPC_MORRIS, NPC_ASHI, NPC_NAVARRO, NPC_DANI, NPC_IPENA, NPC_CASTANEDA, NPC_TUNSON, NPC_STAUFFER, NPC_ROLDAN, NPC_GUERRERO, NPC_NAYFELD, NPC_SOMOZA, NPC_WEBER, NPC_DOMINGUEZ, NPC_LARK, NPC_GILLETT, NPC_NORORI, NPC_RAMIREZ, NPC_MARTINEZ, NPC_TRAE, NPC_BAKOO, NPC_GETIS, NPC_MARTINEZ_CS, NPC_DELMA, NPC_RAQUEL, NPC_APARICIO, NPC_CARRERA, NPC_WILLIAMS, NPC_MARIA, NPC_QUINTANA, NPC_NELLY, NPC_CARMONA, NPC_JENKINS];
+export const NPCS: NpcDef[] = [NPC_VAN_DIEST, NPC_PRINCIPAL, NPC_KURISU, NPC_HOGENDORN, NPC_BLESSING, NPC_MORRIS, NPC_ASHI, NPC_NAVARRO, NPC_DANI, NPC_IPENA, NPC_CASTANEDA, NPC_TUNSON, NPC_STAUFFER, NPC_ROLDAN, NPC_GUERRERO, NPC_NAYFELD, NPC_SOMOZA, NPC_WEBER, NPC_DOMINGUEZ, NPC_LARK, NPC_GILLETT, NPC_NORORI, NPC_RAMIREZ, NPC_MARTINEZ, NPC_TRAE, NPC_BAKOO, NPC_GETIS, NPC_MARTINEZ_CS, NPC_DELMA, NPC_RAQUEL, NPC_APARICIO, NPC_CARRERA, NPC_WILLIAMS, NPC_MARIA, NPC_QUINTANA, NPC_NELLY, NPC_CARMONA, NPC_JENKINS];
 
 // ---------------------------------------------------------------------------------------------------------------
 // Generic PD attendees: teachers seated at the MPR tables (wearing their homeroom colors), with a short chat.

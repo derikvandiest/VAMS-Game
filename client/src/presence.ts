@@ -49,8 +49,10 @@ interface Remote {
   offsets: Array<[number, number]>;
   /** Their send time of the previous update (seconds, their clock) */
   lastSent: number | null;
-  /** How late updates have been arriving lately (seconds past the fastest delivery; decays slowly) */
+  /** How late updates have been arriving lately: nearly the latest of the last few seconds, ignoring rare spikes */
   lateness: number;
+  /** Recent [arrival time, lateness] pairs, for that */
+  lates: Array<[number, number]>;
   /** How far in the past this player is drawn (seconds): enough to always have the next update in hand */
   delay: number;
 }
@@ -78,7 +80,7 @@ interface WireState {
   t?: number;
 }
 
-const SEND_INTERVAL = 0.066; // seconds between position updates
+const SEND_INTERVAL = 0.05; // seconds between position updates (20 a second while moving)
 const STALE_AFTER = 8; // drop a remote player we have not heard from for this long (seconds)
 /** A player standing still (or reading a lesson) only sends this often, so the others still know they're here */
 const KEEPALIVE = 3; // seconds (well under STALE_AFTER)
@@ -89,10 +91,17 @@ const KEEPALIVE = 3; // seconds (well under STALE_AFTER)
  * limits. It (and the clock estimate) only ever changes gradually, at most this fraction of the time that passes, so
  * the others' speed never visibly surges or stalls while it adjusts.
  */
-const MIN_DELAY = 0.12;
-const MAX_DELAY = 0.6;
-const START_DELAY = 0.2;
+const MIN_DELAY = 0.075;
+const MAX_DELAY = 0.5;
+const START_DELAY = 0.15;
 const RETIME = 0.05;
+/** The drawing delay shrinks back this fast (a fraction of the time that passes) once the connection is steady again */
+const DELAY_SHRINK = 0.08;
+/** How long lateness is remembered (seconds), and the share of the latest updates in it that may run late anyway */
+const LATE_WINDOW = 3;
+const LATE_IGNORE = 0.1;
+/** An update this much later than expected (seconds) means they've stopped, not that the network is slow */
+const LATE_GRACE = 0.25;
 /** Moving farther than this between two updates is a teleport (Unstuck, a door, the elevator): no walking across */
 const TELEPORT = 4;
 
@@ -145,24 +154,27 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
       scene.add(rig.player);
       r = {
         id: w.id, rig, pos, rotY: w.rotY, seatY: w.seatY, driving: w.driving ?? null, inCar: null, lastSeen: 0, clock: Math.random() * 10, speed: 0,
-        buffer: [], clockOffset: null, offsets: [], lastSent: null, lateness: 0, delay: START_DELAY,
+        buffer: [], clockOffset: null, offsets: [], lastSent: null, lateness: 0, lates: [], delay: START_DELAY,
       };
       remotes.set(w.id, r);
     } else if (w.profile) {
       r.rig.apply(sanitizeProfile(w.profile)); // they changed their look
     }
-    addSample(r, w);
+    r.lastSeen = 0;
+    if (!addSample(r, w)) return; // out of date
     r.seatY = w.seatY;
     r.driving = w.driving ?? null;
-    r.lastSeen = 0;
   }
 
   /** File an update under the time it was sent (converted to this computer's clock) */
-  function addSample(r: Remote, w: WireState): void {
+  function addSample(r: Remote, w: WireState): boolean {
     const now = performance.now() * 0.001;
     let t = now;
     if (typeof w.t === "number" && Number.isFinite(w.t)) {
       const sent = w.t * 0.001;
+      // an update older than one already here (overtaken on the way): its news is out of date, so skip it rather than
+      // send them back a step
+      if (r.lastSent !== null && sent <= r.lastSent && sent > r.lastSent - 2) return false;
       const o = now - sent; // their clock to ours, plus this update's travel time
       // aim for the fastest delivery of the last few seconds (it follows slow clock drift) ...
       r.offsets.push([now, o]);
@@ -178,8 +190,13 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
         r.clockOffset += Math.max(-step, Math.min(step, aim - r.clockOffset));
       }
       r.lastSent = sent;
-      // how late this one is compared with the fastest delivery: the drawing delay keeps ahead of that
-      r.lateness = Math.max(o - r.clockOffset, r.lateness * 0.985);
+      // how late this one is compared with the fastest delivery. The drawing delay keeps ahead of nearly all of the
+      // recent ones, but not the rare spike: one hiccup on Wi-Fi used to hold everyone half a second behind for many
+      // seconds. A spike now means a brief pause in place instead (see update), and the picture stays close to live.
+      r.lates.push([now, Math.max(0, o - r.clockOffset)]);
+      while (r.lates.length > 1 && r.lates[0][0] < now - LATE_WINDOW) r.lates.shift();
+      const sorted = r.lates.map((x) => x[1]).sort((a, b) => a - b);
+      r.lateness = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * (1 - LATE_IGNORE)))];
       t = sent + r.clockOffset;
     }
     const buf = r.buffer;
@@ -194,6 +211,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     // keep about a second of history (and at least two updates)
     while (buf.length > 2 && buf[1].t < now - r.delay - 1) buf.shift();
     while (buf.length > 40) buf.shift();
+    return true;
   }
 
   const onSnapshot = (list: WireState[]): void => {
@@ -232,11 +250,14 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
   const sendState = (l: LocalPresence): void => {
     lastSent = stateKey(l);
     sinceSent = 0;
-    socket.emit("presence:state", { zone: l.zone, x: l.x, y: l.y, z: l.z, rotY: l.rotY, seatY: l.seatY, driving: l.driving, hidden: l.hidden, t: Math.round(performance.now()) });
+    // facing as one turn (-π..π): the character's angle keeps adding up as they turn, and the server only accepts
+    // -10..10, so after a few circles the others saw them facing the wrong way
+    const rotY = Math.atan2(Math.sin(l.rotY), Math.cos(l.rotY));
+    socket.emit("presence:state", { zone: l.zone, x: l.x, y: l.y, z: l.z, rotY, seatY: l.seatY, driving: l.driving, hidden: l.hidden, t: Math.round(performance.now()) });
   };
 
   // testing aid: where the other players are being drawn (read-only)
-  (window as any).__remotes = () => [...remotes.values()].map((r) => ({ id: r.id, x: r.pos.x, z: r.pos.z, speed: r.speed, seatY: r.seatY }));
+  (window as any).__remotes = () => [...remotes.values()].map((r) => ({ id: r.id, x: r.pos.x, z: r.pos.z, speed: r.speed, seatY: r.seatY, delay: r.delay, lateness: r.lateness, n: r.lates.length }));
   (window as any).__remoteRig = (i = 0) => [...remotes.values()][i]?.rig; // testing aid
 
   return {
@@ -258,7 +279,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
           // only while something changed (moving, turning, sitting, driving), plus a slow keepalive when idle:
           // 75 players mostly standing in lessons then cost the server almost nothing
           if (sendTimer >= SEND_INTERVAL) {
-            sendTimer = 0;
+            sendTimer = Math.min(sendTimer - SEND_INTERVAL, SEND_INTERVAL); // keep the remainder: a steady 20 a second
             if (stateKey(local) !== lastSent || sinceSent >= KEEPALIVE) sendState(local);
           }
         }
@@ -310,13 +331,16 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
         if (buf.length === 0) continue;
         // the delay follows their connection (one send interval + lateness + a margin), changing only gradually
         // (growing 3x faster than shrinking: running out of updates looks worse than a slightly later picture)
-        const want = Math.min(MAX_DELAY, Math.max(MIN_DELAY, SEND_INTERVAL + r.lateness + 0.04));
-        r.delay += Math.max(-dt * RETIME, Math.min(dt * RETIME * 3, want - r.delay));
+        const want = Math.min(MAX_DELAY, Math.max(MIN_DELAY, SEND_INTERVAL + r.lateness + 0.02));
+        r.delay += Math.max(-dt * DELAY_SHRINK, Math.min(dt * DELAY_SHRINK * 2, want - r.delay));
         const nowS = performance.now() * 0.001;
         const newest = buf[buf.length - 1].t;
-        // Ran out of updates (one is late): pause them where they are by drawing further in the past, so they carry on
-        // from here when it arrives instead of jumping ahead to catch up
-        if (nowS - r.delay > newest && r.delay < MAX_DELAY) r.delay = Math.min(MAX_DELAY, nowS - newest);
+        // Ran out of updates. Briefly, that's a late one: pause them where they are by drawing further in the past, so
+        // they carry on from here when it arrives instead of jumping ahead. For longer, they've simply stopped (a
+        // player standing still sends nothing new): they're already standing at their last update, so go straight back
+        // to the normal delay. (Waiting it out used to leave a stopped-then-moving player half a second behind.)
+        if (nowS - newest > want + LATE_GRACE) r.delay = want;
+        else if (nowS - r.delay > newest) r.delay = Math.min(MAX_DELAY, nowS - newest);
         const target = nowS - r.delay;
         let p0 = buf[0];
         let p1 = buf[0];

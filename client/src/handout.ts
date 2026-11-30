@@ -13,6 +13,7 @@ import { IEP_HANDOUT_HTML } from "./handoutIep";
 import { COTEACH_HANDOUT_HTML } from "./handoutCoteach";
 import { ELD_STANDARDS_HANDOUT_HTML } from "./handoutEld";
 import { ELD5_STANDARDS_HANDOUT_HTML } from "./handoutEld5";
+import { THREE_READS_HANDOUT_HTML } from "./handoutThreeReads";
 
 let overlay: HTMLElement | null = null;
 
@@ -149,6 +150,7 @@ const HANDOUTS: Record<string, { bar: string; title: string; theme: string; html
   "coteach-handout": { bar: "📗 Ms. Roldan's Handout", title: "Two Experts, One Classroom – Co-Teaching for MLLs", theme: "ho-onepage ho-cot", html: COTEACH_HANDOUT_HTML },
   "eld-standards-handout": { bar: "📕 Mr. Guerrero's Handout", title: "The CA ELD Standards at a Glance – Grades 6–8", theme: "ho-eld", html: ELD_STANDARDS_HANDOUT_HTML },
   "eld5-standards-handout": { bar: "📙 Mrs. Nayfeld's Handout", title: "The CA ELD Standards at a Glance – Grade 5", theme: "ho-eld ho-eld5", html: ELD5_STANDARDS_HANDOUT_HTML },
+  "threereads-handout": { bar: "📒 Mrs. Hogendorn's Handout", title: "Three Reads – Word Problems in Middle School Math and Algebra 1", theme: "ho-onepage ho-3r", html: THREE_READS_HANDOUT_HTML },
 };
 
 /** Open a print-friendly copy (the browser's print dialog can save it as a PDF) */

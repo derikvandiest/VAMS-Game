@@ -3327,6 +3327,20 @@ button.al-read:hover { background: #ede9fe; }
 .ho-cot .op-belief { background: #f5f3ff; border-color: #6d28d9; }
 .ho-cot .op-card h3 { color: #831843 !important; }
 .ho-cot .op-layers span { background: #6d28d9; }
+/* Mrs. Hogendorn's Three Reads one-pager (handoutThreeReads.ts): a teal / blue theme */
+.ho-3r .ho-head { background: linear-gradient(135deg, #0f766e, #1d4ed8); }
+.ho-3r .op-stat { background: #f0fdfa; border-color: #99f6e4; }
+.ho-3r .op-stat > b { color: #0f766e; }
+.ho-3r .op-belief { background: #eff6ff; border-color: #1d4ed8; }
+.ho-3r .op-card h3 { color: #134e4a !important; }
+.ho-3r .op-layers span { background: #1d4ed8; }
+.ho-3r .op-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ho-3r .op-top { margin-bottom: 6px; gap: 6px; }
+.ho-3r .op-card li { margin-bottom: 1px; }
+.ho-3r .op-card ol { margin: 0; padding-left: 18px; }
+.op-try { margin: 5px 0 0 !important; padding-top: 5px; border-top: 1px dashed #99f6e4; }
+@media (max-width: 900px) { .ho-3r .op-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .ho-3r .op-grid { grid-template-columns: 1fr; } }
 .op-sub { font-weight: 500; font-size: 11px; color: #64748b; font-style: normal; }
 .op-models li { margin-bottom: 1px; }
 .op-checks { list-style: none; padding-left: 0 !important; }

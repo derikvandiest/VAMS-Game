@@ -500,7 +500,7 @@ export function takeHandout(id = "community-handout", from = "Mr. Martinez's"): 
   state.bag[k] = { id, qty: 1 };
   save();
   render();
-  toast(`${id === "iep-handout" ? "📘" : id === "coteach-handout" ? "📗" : id === "eld-standards-handout" ? "📕" : id === "eld5-standards-handout" ? "📙" : "📄"} ${from} handout is in your backpack. Click it to read it!`);
+  toast(`${id === "iep-handout" ? "📘" : id === "coteach-handout" ? "📗" : id === "eld-standards-handout" ? "📕" : id === "eld5-standards-handout" ? "📙" : id === "threereads-handout" ? "📒" : "📄"} ${from} handout is in your backpack. Click it to read it!`);
   return "ok";
 }
 
@@ -891,7 +891,7 @@ function onPointerUp(e: PointerEvent): void {
     if (clicked === "chromebook") openChromebook(loadCharacterProfile().name); // open the laptop at its login screen
     if (clicked === "student-agenda") openAgenda(loadCharacterProfile().name); // every objective, in detail
     if (clicked === "assignment-folder") openBadgeFolder(); // the badge collection: earned in color, the rest grayed out
-    if (clicked === "community-handout" || clicked === "iep-handout" || clicked === "coteach-handout" || clicked === "eld-standards-handout" || clicked === "eld5-standards-handout") openHandout(clicked); // Mr. Martinez's / Ms. Williams's / Ms. Roldan's / Mr. Guerrero's / Mrs. Nayfeld's handout
+    if (clicked === "community-handout" || clicked === "iep-handout" || clicked === "coteach-handout" || clicked === "eld-standards-handout" || clicked === "eld5-standards-handout" || clicked === "threereads-handout") openHandout(clicked); // Mr. Martinez's / Ms. Williams's / Ms. Roldan's / Mr. Guerrero's / Mrs. Nayfeld's / Mrs. Hogendorn's handout
     if (isFood(clicked)) consumeFood(clicked); // burritos, sodas and nacho chips
     return;
   }

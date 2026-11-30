@@ -6,13 +6,16 @@ import kurisuPortrait from "./assets/kurisu_portrait.png";
 import ramirezPortrait from "./assets/ramirez_portrait.png";
 import { assignmentKicker } from "./lessonEngine";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, connect, game, order, room } from "./loKit";
+import { badge, build, choose, connect, game, order, room, write } from "./loKit";
 
 
 // ---------------------------------------------------------------------------------------------------------------
 // Room 13: Translanguaging & Biliteracy (substitute for Ms. Rae, 8th CSUN, on the Chromebooks)
-// Built from assets/Translanguaging-and-Biliteracy-Room-Blueprint.md (García / CUNY-NYSIEB; Steele et al., RAND 2017;
-// Umansky & Reardon 2014; Cummins; CDE biliteracy guidance).
+// Built from assets/Translanguaging-and-Biliteracy-Room-Blueprint.md, with California middle school evidence:
+// Aki & Theiss (2025), five 8th grade science classes at a Southern California Title I middle school (figures checked
+// against the paper); Martínez (2010), East Los Angeles 6th grade ELA; CDE Improving Education for Multilingual and
+// English Learner Students, Ch. 6 (2020). The room is built for teachers' own practice: every station ends in a
+// decision they'd make in their own class, and the last one is their plan.
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_13 = room(
   {
@@ -25,91 +28,116 @@ export const ROOM_13 = room(
   },
   [
     choose({
-      title: "Flip the sign",
-      say: "Let's start with an old sign some classrooms used to have. What should it say instead?",
-      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: translanguaging and biliteracy.",
-      learn: `<table><tr><th>Term</th><th>Meaning</th></tr>
-<tr><td><b>Translanguaging</b></td><td>Bilingual people use their <b>whole language repertoire</b> to think and learn; teachers use it on purpose as a resource</td></tr>
-<tr><td><b>Additive bilingualism</b></td><td>English is added while the home language is kept</td></tr>
-<tr><td><b>Subtractive bilingualism</b></td><td>English replaces the home language, and many students lose it by their teens</td></tr>
-<tr><td><b>Transfer</b></td><td>Skills learned in one language carry over to the other</td></tr></table>
-<div class="lo-key">The core shift: from “leave your language at the door” to an <b>assets-oriented</b> classroom (CA English Learner Roadmap, Principle 1).</div>`,
+      title: "Start with your stance",
+      say: "Translanguaging starts with what you believe about students' languages. An old sign some classrooms used to have: what should yours say instead?",
+      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: translanguaging and biliteracy, and how to plan for it in your own class.",
+      learn: `<p><b>Translanguaging:</b> students use <b>all of their languages</b> to learn: discussing a topic in the home language before writing in English, taking notes in any language, comparing how two languages say the same idea <small>(CDE, <i>Improving Education for Multilingual and English Learner Students</i>, Ch. 6)</small>.</p>
+<table><tr><th>Strand</th><th>What it means for you</th></tr>
+<tr><td><b>Stance</b></td><td>You believe students' languages are resources, and you say so</td></tr>
+<tr><td><b>Design</b></td><td>You plan home-language uses <b>on purpose</b>, in lessons and assessments</td></tr>
+<tr><td><b>Shifts</b></td><td>Quick moves in the moment: “Say it in your language first, then let's build the English together.”</td></tr></table>
+<div class="lo-key">You <b>don't need to speak</b> your students' languages. You need the stance, and a purpose for every use. California's EL Roadmap (Principle 1) makes it the expectation: students' languages are <b>assets</b>, and <b>biliteracy</b> is a goal.</div>`,
       prompt: `<div class="tl-sign">🚫 ENGLISH ONLY</div>`,
       options: [
         "“English only, please. Leave your other languages at the door.”",
-        "“Bring all of your languages. They help you learn.”",
+        "“All of your languages are welcome here. Use them to think, then show what you learned in English.”",
         "“Use your home language only when you're in trouble.”",
       ],
       answer: 1,
-      wrong: "That still treats students' languages as a problem.",
-      right: "<b>Translanguaging</b> means bilingual people use their <b>whole language repertoire</b> to think and learn, and teachers use it <b>on purpose</b> as a resource. Skills learned in one language <b>transfer</b> to the other, so students never start from zero.",
-      need: "Pick the new sign",
+      wrong: "That still treats students' languages as a problem instead of a resource.",
+      right: "That's the stance: <b>languages welcome, with a purpose</b>, and English output is still the goal. Post it, and say it on day one.",
+      need: "Pick your new sign",
     }),
     game({
-      title: "Weigh the research",
-      say: "Let's be honest about the evidence. Is each claim backed by strong evidence, or is the research still developing?",
-      learn: `<p><b>Strong evidence: bilingual programs and home-language development</b></p>
-<ul><li>A randomized (lottery) study of dual-language immersion in Portland (RAND): students were about <b>9 months ahead in English reading</b> by middle school.</li>
-<li>Umansky &amp; Reardon (2014): ELs in bilingual programs reclassified more slowly at first, but ended with <b>higher English proficiency and reclassification</b>.</li></ul>
-<p><b>Still developing: specific classroom translanguaging strategies</b></p>
-<ul><li>Studies are mostly small and qualitative. They show better participation and sense of belonging, but effects on overall English proficiency aren't proven yet.</li></ul>
-<div class="lo-key">Developing the home language <b>does not slow down English</b> in the long run; it supports it.</div>`,
-      options: ["Strong evidence", "Still developing"],
+      title: "A California 8th grade classroom",
+      say: "A teacher at a Southern California Title I middle school tried small, optional translanguaging moves in five 8th grade science classes. Guess what the student surveys showed.",
+      learn: `<p><b>The school:</b> a Southern California Title I middle school, about 1,295 students, 59% socioeconomically disadvantaged. Only <b>1.7%</b> were classified English learners, yet <b>49%</b> of the surveyed 8th graders had another language at home: Spanish, Korean, Tagalog, Japanese, Bengali, Yoruba and more (N = 50, fall 2023).</p>
+<p><b>What the teacher did</b> (in English, the main language of instruction, and always optional):</p>
+<ul><li>Key vocabulary on slides, with translations in students' languages</li>
+<li>Timed pair-share and team labs</li>
+<li>A family interview: “What does the word <i>work</i> mean to you?”</li>
+<li>Used students' own words for concepts like <i>collision</i></li>
+<li>Sketch notes in any language</li></ul>
+<p><small>Aki &amp; Theiss (2025), <i>The Effect of Translanguaging in a Middle School Science Classroom</i>, IJEMST 13(6). Teacher action research with pre/post surveys.</small></p>`,
       rounds: [
-        { t: "Dual-language immersion in Portland: students were about 9 months ahead in English reading by middle school.", a: 0, why: "A randomized (lottery) study by RAND." },
-        { t: "Latino ELs in bilingual programs ended with higher English proficiency and reclassification.", a: 0, why: "Umansky & Reardon, 2014." },
-        { t: "Classroom translanguaging strategies raise overall English proficiency.", a: 1, why: "Promising, but studies are mostly small and qualitative." },
-        { t: "Translanguaging helps students participate and feel their identities are valued.", a: 1, why: "Many classroom studies, few rigorous trials." },
+        { t: "BEFORE: how many students said they had ever experienced translanguaging in a class?", options: ["None (0%)", "About half", "Most of them"], a: 0, why: "88% said no, and the other 12% didn't know what it was." },
+        { t: "AFTER the semester: how many said they had experienced it?", options: ["18%", "50%", "82%"], a: 2, why: "82% (p < .001), from a handful of small, planned moves." },
+        { t: "Students who saw classmates use their home language to explain science went from 10% to…", options: ["15%", "60%", "100%"], a: 1, why: "10% → 60%. Students started teaching each other, not just listening to the teacher." },
+        { t: "Students rating the impact on their engagement, joy and identity as moderate went from 26% to…", options: ["30%", "66%", "95%"], a: 1, why: "26% → 66% (plus 10% who rated it high)." },
+        { t: "A few students raised a concern afterward. What was it?", options: ["It replaced English", "Some classmates might feel left out", "It made the tests harder"], a: 1, why: "3 students worried some classmates (likely English-only speakers) might feel left out. The fix: keep it optional, keep English as the main language, and plan groups on purpose." },
       ],
+      after: "None of these moves required the teacher to speak Korean, Tagalog or Yoruba. They were <b>planned, small and optional</b>.",
+    }),
+    connect({
+      title: "Every move needs a purpose",
+      say: "A translanguaging move works when you know WHY you're using it. Connect! Tap each move, then its purpose.",
+      learn: `<table><tr><th>Move</th><th>Purpose</th><th>From</th></tr>
+<tr><td><b>Home-language think time</b> (2 min), then share in English</td><td>Plan ideas before producing English</td><td>CDE Ch. 6</td></tr>
+<tr><td><b>Translated key terms</b> next to the English</td><td>Access to new academic vocabulary</td><td>Aki &amp; Theiss, 8th science</td></tr>
+<tr><td><b>Family interview</b> about a concept</td><td>Connect the concept to home knowledge and identity</td><td>Aki &amp; Theiss, 8th science</td></tr>
+<tr><td><b>Cognate word wall</b> (<i>energy / energía</i>)</td><td>Transfer what students know in one language to the other</td><td>CDE vignette, 6th math</td></tr>
+<tr><td><b>Name the skill</b> when students code-switch</td><td>Show students their bilingual talk is an academic literacy skill</td><td>Martínez, East LA 6th ELA</td></tr></table>
+<p>In East Los Angeles, 6th graders' Spanish-English code-switching showed the same skills as the 6th grade ELA standards: <b>shifting voice for an audience</b> and <b>shades of meaning</b> <small>(Martínez, 2010)</small>.</p>`,
+      pairs: [
+        ["Home-language think time, then share in English", "Plan ideas before producing English"],
+        ["Translated key terms on slides", "Access to new academic vocabulary"],
+        ["Family interview about a concept", "Connect it to home knowledge and identity"],
+        ["Cognate word wall", "Transfer from one language to the other"],
+        ["Naming the skill when students code-switch", "Show it's an academic literacy skill"],
+      ],
+      after: "If you can't name the purpose, skip the move. A purposeful home-language use always leads somewhere: usually to <b>English output</b>.",
     }),
     game({
       title: "The balance beam",
-      say: "Translanguaging doesn't mean less English. For each moment, does the home language help, or is it time to push for English output?",
-      learn: `<p>Use the home language with a <b>purpose</b>, and move toward English output:</p>
-<table><tr><th>The home language helps to…</th><th>Make sure students also…</th></tr>
+      say: "Translanguaging doesn't mean less English. For each moment in YOUR class, does the home language help, or is it time to push for English?",
+      learn: `<table><tr><th>The home language helps to…</th><th>Make sure students also…</th></tr>
 <tr><td>activate what they know, brainstorm, plan</td><td>speak and write in English every day</td></tr>
-<tr><td>understand a hard concept, clarify confusion</td><td>practice English forms in designated ELD</td></tr>
-<tr><td>build identity and belonging</td><td>present and publish in English, and get ready for English tests</td></tr></table>
-<div class="lo-key">Pitfalls: making bilingual students the class translators, having students interpret for their parents, translating everything for them. Ask about students' languages, including Indigenous languages like Mixteco or K'iche'.</div>`,
-      options: ["Home language helps", "Push for English"],
+<tr><td>understand a hard concept, clarify confusion</td><td>practice English forms tied to the language objective</td></tr>
+<tr><td>build identity and belonging</td><td>present and publish in English, and prepare for ELPAC and CAASPP</td></tr></table>
+<div class="lo-key"><b>The CDE caution:</b> with newcomers in designated ELD, making students comfortable can turn into <b>mostly home-language talk, which can slow English</b>. Be purposeful: sometimes ask students to <b>challenge themselves to use English for a long stretch</b>.</div>
+<p><b>Pitfalls:</b> making bilingual students the class translators · having students interpret at parent conferences · translating everything · forcing a student to use a language publicly · assuming everyone from Mexico or Guatemala speaks Spanish (ask: Mixteco, Zapoteco, K'iche', Mam…).</p>`,
+      options: ["Home language helps", "Push for English", "Pitfall: avoid it"],
       rounds: [
-        { t: "Brainstorming ideas before writing an essay", a: 0, why: "Thinking and planning in any language." },
-        { t: "Speaking practice in designated ELD", a: 1, why: "Designated ELD is time for English forms." },
-        { t: "A student is stuck understanding a hard concept", a: 0, why: "Clarify in the home language, then bring it back to English." },
-        { t: "The final presentation to the class", a: 1, why: "Present and publish in English." },
+        { t: "Students brainstorm ideas for an argument essay before drafting.", a: 0, why: "Planning in any language, then writing in English." },
+        { t: "A newcomer group in designated ELD has spoken only Spanish for the whole period.", a: 1, why: "The CDE caution: plan a stretch where they challenge themselves in English." },
+        { t: "A student is stuck explaining why the colonists protested.", a: 0, why: "“Say it in your language first, then let's build the English together.”" },
+        { t: "Asking your bilingual student to translate every direction for the newcomer next to her.", a: 2, why: "It costs her learning time. Use a glossary, visuals or a planned buddy routine instead." },
+        { t: "The final presentation to the class.", a: 1, why: "Present and publish in English, with the frames students practiced." },
+        { t: "Calling on a student to speak Tagalog in front of the class when she'd rather not.", a: 2, why: "Keep it optional, always (the 8th grade science teacher did)." },
       ],
     }),
-    order({
-      title: "The biliteracy pathway",
-      say: "Biliteracy is a goal, not a problem! Map the path for a 6th grader who speaks Spanish at home. Tap the steps in order.",
-      learn: `<p><b>Biliteracy</b> means reading and writing in two (or more) languages. California recognizes it at several points:</p>
-<ul><li><b>Spanish for Native Speakers:</b> a heritage-language course that builds reading and writing in Spanish (not beginning Spanish 1).</li>
-<li><b>Middle School Biliteracy Recognition:</b> an optional local award at the end of 8th grade. English learners can qualify by reaching ELPAC proficiency or growing one level.</li>
-<li><b>High school language courses</b>, up to AP.</li>
-<li><b>State Seal of Biliteracy:</b> on the high school diploma. California was the first state to offer it (2011).</li></ul>`,
-      prompt: "Tap the steps in order, starting in middle school.",
-      items: [
-        { t: "Spanish for Native Speakers in middle school", s: "Not beginning Spanish 1!" },
-        { t: "Middle School Biliteracy Recognition (end of 8th)", s: "ELs can qualify by reaching ELPAC proficiency or growing one level" },
-        { t: "High school Spanish courses (toward AP)", s: "Keep building literacy in both languages" },
-        { t: "State Seal of Biliteracy on the diploma", s: "California was the first state to offer it (2011)" },
+    write({
+      title: "Plan it for your class",
+      say: "Now make it yours. Pick one lesson you'll teach soon, and plan one purposeful home-language use, and the English it leads to.",
+      learn: `<p>A strong plan has three parts:</p>
+<ol><li><b>The move:</b> what students will do in any language (think time, notes, a family interview, a cognate hunt)</li>
+<li><b>The purpose:</b> why (access, planning, transfer, identity)</li>
+<li><b>The English output:</b> what they'll say or write in English afterward, tied to your language objective</li></ol>
+<div class="kb-ex"><b>Language objective with the “+1”:</b> Students will <b>compare</b> how cause and effect is signaled in English (<i>because, as a result</i>) and in their home language using a bilingual chart, then <b>explain</b> a cause-effect relationship in English in writing.</div>`,
+      prompt: "<b>In my lesson on ___, students will ___ in any language, so that ___. Then they will ___ in English.</b>",
+      placeholder: "In my lesson on…",
+      model: "In my 8th grade lesson on the causes of the Civil War, students will <b>talk with a partner in any language for 2 minutes</b> about the most important cause, <b>so that</b> they can organize their reasoning before writing. Then they will <b>write a claim with two pieces of evidence in English</b>, using <i>because</i> and <i>as a result</i>.",
+      check: [
+        "Is the home-language use <b>optional</b> and planned, not forced?",
+        "Can you name its <b>purpose</b> in one word: access, planning, transfer or identity?",
+        "Does it lead to <b>English output</b> tied to your language objective?",
+        "Would it work even if you don't speak the language? (Partners, glossaries, families and tools help.)",
       ],
-      show: [2, 0, 3, 1],
-      cols: 4,
-      after: "An English learner can be recognized as <b>on the path to biliteracy</b>. For many middle schoolers, that's a powerful motivator.",
+      need: "Write your plan, then compare",
     }),
     badge({
       title: "You're a Bridge Builder!",
-      say: "Great work! I'll let Ms. Rae know you stopped by. Remember: any teacher can do this, even if you only speak English.",
+      say: "Great work! I'll let Ms. Rae know you stopped by. Try one move this week, and ask your students how it went.",
       icon: "🌉",
       name: "Bridge Builder",
       sub: "Translanguaging & Biliteracy",
       html: `<ul class="lo-takeaways">
-<li><b>Before:</b> brainstorm in any language; preview the topic or a short text in the home language.</li>
-<li><b>During:</b> home-language partners, then share in English; multilingual word walls with cognates; bilingual glossaries.</li>
-<li><b>After:</b> plan in any language, write in English; bilingual posters, identity texts, family interviews.</li>
-<li>Home-language use has a <b>purpose</b>, and always moves toward <b>English output</b>.</li></ul>
-<p class="lo-tip"><b>Stance, design, shifts:</b> believe students' languages belong, plan for them on purpose, and make quick moves in the moment (“Say it in Spanish first, then let's find the English together”).</p>`,
+<li><b>Stance first:</b> all languages are welcome, and you say it out loud.</li>
+<li><b>Design with a purpose:</b> access, planning, transfer or identity, and always toward <b>English output</b>.</li>
+<li><b>Small moves work:</b> in a California 8th grade class, students who saw peers explain science in their home language went from <b>10% to 60%</b>.</li>
+<li><b>Optional, never forced:</b> no student translators, and plan groups so no one feels left out.</li>
+<li><b>Biliteracy is a long-term goal:</b> heritage-language courses in high school, and the <b>State Seal of Biliteracy</b> on the diploma.</li></ul>
+<p class="lo-tip"><b>Your 4-week starter plan:</b> Week 1: a language survey and a welcome sign · Week 2: translated key terms and think time · Week 3: home-language notes, and plan in any language → write in English · Week 4: ask students “Did using your languages help you learn?” and adjust.</p>`,
     }),
   ]
 );

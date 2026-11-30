@@ -91,6 +91,13 @@
       "stack": 1
     },
     {
+      "id": "threereads-handout",
+      "name": "Three Reads Handout",
+      "icon": "📒",
+      "description": "Mrs. Hogendorn's guide to the Three Reads routine (MLR 6) for word problems in middle school math and Algebra 1. Click it to read it (you can print it or save it as a PDF).",
+      "stack": 1
+    },
+    {
       "id": "burrito",
       "name": "Burrito",
       "icon": "🌯",
