@@ -131,50 +131,212 @@ function getCampusDoor(roomId: string) {
 }
 
 /**
- * Creates high-resolution whiteboard texture unique to each classroom.
+ * Each homeroom's whiteboard shows that room's PD assignment: a content and a language objective (written the way the
+ * game teaches them: function + language demand + domain), the room's stations as the agenda, and a "try it" step.
+ * The objectives complete "SWBAT…" for the teachers playing.
  */
-function makeWhiteboardTexture(room: ClassroomData): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 2048;
-  canvas.height = 1024;
-  const ctx = canvas.getContext("2d")!;
+interface PdBoard {
+  content: string;
+  language: string;
+  agenda: string[];
+  tryIt: string;
+}
+const PD_BOARDS: Record<string, PdBoard> = {
+  "5th-csun-humanities": {
+    content: "Choose a graphic organizer that fits a task's language function.",
+    language: "Explain the choice using “This task asks students to ___, so a ___ fits” to a partner.",
+    agenda: ["The messy desk: paragraph vs. organizer", "Function first: match the organizer", "Signal words by text structure", "Badge: Master Mapmaker"],
+    tryIt: "Put signal words and a frame on one organizer you use.",
+  },
+  "5th-lmu-math": {
+    content: "Tell content objectives from language objectives, and objectives from activities.",
+    language: "Explain the difference using “A content objective names ___, but a language objective names ___” to a partner.",
+    agenda: ["The two desks: content or language?", "Objective or activity?", "Make the match", "Badge: Objective Sorter"],
+    tryIt: "Write a content + language objective pair for a lesson this month.",
+  },
+  "5th-ucla-english": {
+    content: "Identify the language domain and mode that a task uses.",
+    language: "Justify a domain choice using “This task is ___ because students ___” in writing.",
+    agenda: ["The domain wall", "Domain & mode match", "Scaffold staircase: listen → write", "Badge: Domain Navigator"],
+    tryIt: "Name an upcoming task's domain and mode, and one step that scaffolds to it.",
+  },
+  "5th-usc-science": {
+    content: "Identify the language function that a task asks for.",
+    language: "Distinguish functions from demands using “The function is ___; the demand is ___” with a partner.",
+    agenda: ["Function or demand?", "Task & function match", "Is it observable?", "Badge: Function Finder"],
+    tryIt: "Underline the function in your next task before you plan.",
+  },
+  "6th-csun-math": {
+    content: "Identify language demands at the word, sentence and discourse levels.",
+    language: "Paraphrase a complex sentence using “Although ___, ___” in writing.",
+    agenda: ["Word sort: four types of words", "Sentence surgery", "Discourse puzzle: an argument", "Badge: Language Demand Expert"],
+    tryIt: "For one task, list the key words, 2 sentence demands and 1 discourse demand.",
+  },
+  "6th-lmu-science": {
+    content: "Use models to move from concrete to drawing to symbols (CRA).",
+    language: "Describe a model using “The ___ is like a ___ because it ___” orally with a partner.",
+    agenda: ["Show before tell: rock samples", "Build a molecule (CRA)", "The cell model: analogy frames", "Badge: Master Builder"],
+    tryIt: "Pair one model you use with an analogy frame.",
+  },
+  "6th-ucla-humanities": {
+    content: "Build a language objective from a function, a demand and a domain.",
+    language: "Explain each piece using “The DO is ___, the USE is ___, the HOW is ___” to a partner.",
+    agenda: ["Name that piece", "The formula machine", "Fix the formula", "Badge: Formula Builder"],
+    tryIt: "Write a DO + USE + HOW objective for a lesson you'll teach soon.",
+  },
+  "6th-usc-english": {
+    content: "Evaluate language objectives against three quality criteria.",
+    language: "Justify a revision using “It was missing ___, so I added ___” in writing.",
+    agenda: ["The inspector's desk", "Mistake match", "Curriculum check", "Badge: Quality Inspector"],
+    tryIt: "Revise one of your own objectives so it meets all 3 criteria.",
+  },
+  "7th-csun-math": {
+    content: "Plan a language objective backward from an exemplar response.",
+    language: "Analyze an exemplar using “It uses ___, so students need ___” with a partner.",
+    agenda: ["Let's try it: the 4 planning steps", "Exemplar highlighter", "From exemplar to objective", "Badge: Backward Planner"],
+    tryIt: "Write the exemplar for an upcoming task, then highlight its language.",
+  },
+  "7th-lmu-humanities": {
+    content: "Anchor objectives in the CA ELD Standards: Parts I and II, at three levels.",
+    language: "Classify tasks using “This is ___ because students ___” orally with a partner.",
+    agenda: ["Game 1: Mode Match", "Game 2: Standard Detective", "Game 3: Level Up!", "Badge: Standards Champion"],
+    tryIt: "Name the Part I and Part II standards behind one of your objectives.",
+  },
+  "7th-ucla-science": {
+    content: "Differentiate one objective for E, X and B levels without lowering rigor.",
+    language: "Compare versions using “Both ___, but the Emerging version ___” in writing.",
+    agenda: ["The proficiency ladder", "Rigor check", "Learner & support match", "Badge: Ladder Builder"],
+    tryIt: "Differentiate one objective for E, X and B without lowering the content.",
+  },
+  "7th-usc-english": {
+    content: "Write language objectives that fit each content area's language.",
+    language: "Explain a language trap using “In ___, students may ___ because ___” to a partner.",
+    agenda: ["Trap finder", "Subject doors: history", "Math corner", "Badge: Content Connector"],
+    tryIt: "Name one language trap in your subject, and plan for it.",
+  },
+  "8th-csun-english": {
+    content: "Plan a purposeful home-language use that leads to English output.",
+    language: "Explain a plan using “Students will ___ in any language, so that ___” in writing.",
+    agenda: ["Start with your stance", "A California 8th grade classroom", "Every move needs a purpose", "The balance beam", "Plan it for your class"],
+    tryIt: "Try one translanguaging move this week, and ask students how it went.",
+  },
+  "8th-ucla-math": {
+    content: "Plan practice that makes students use the target language.",
+    language: "Describe a teacher move using “When a student says ___, I can ___” to a partner.",
+    agenda: ["The language cycle: I do → you do", "Routine match", "Teacher moves", "Badge: Practice Designer"],
+    tryIt: "Plan one structured talk task, then a talk → write step.",
+  },
+  "8th-lmu-humanities": {
+    content: "Assess content and language separately with a two-row rubric.",
+    language: "Justify a score using “The content shows ___; the language shows ___” in writing.",
+    agenda: ["Evidence match", "Two-row rubric lab", "Close the loop", "Badge: Evidence Expert"],
+    tryIt: "Make a two-row rubric and an exit ticket for one objective.",
+  },
+  "8th-usc-science": {
+    content: "Sequence language objectives across a unit, from describe to argue.",
+    language: "Explain how language builds using “First ___, then ___, finally ___” in writing.",
+    agenda: ["Unit staircase", "The iELD / dELD bridge", "Reclassification quick-fire", "Badge: Capstone Champion"],
+    tryIt: "Plan the Capstone for one real lesson you'll teach.",
+  },
+};
 
-  // Smooth whiteboard enamel background with light gradient
-  const grad = ctx.createLinearGradient(0, 0, 0, 1024);
-  grad.addColorStop(0, "#f8fafc");
-  grad.addColorStop(1, "#f1f5f9");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 2048, 1024);
-
-  // Outer frame edge
-  ctx.strokeStyle = "#cbd5e1";
-  ctx.lineWidth = 14;
-  ctx.strokeRect(7, 7, 2034, 1010);
-
-  // Top header banner
-  let headerColor = "#1e293b";
-  let bannerText = room.label.toUpperCase();
-  if (room.homeroom && COLLEGE_COLORS[room.homeroom]) {
-    headerColor = COLLEGE_COLORS[room.homeroom].bannerBg;
-  } else if (SPECIAL_THEMES[room.id]) {
-    headerColor = SPECIAL_THEMES[room.id].bannerBg;
+/** Splits text into lines that fit `maxWidth` in the context's current font */
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(next).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else line = next;
   }
+  if (line) lines.push(line);
+  return lines;
+}
 
-  ctx.fillStyle = headerColor;
-  ctx.fillRect(20, 20, 2008, 140);
+/** Draws one line of text, shrinking the font until it fits `maxWidth` */
+function fitText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth: number, size: number, weight = ""): void {
+  let s = size;
+  do {
+    ctx.font = `${weight} ${s}px system-ui, -apple-system, sans-serif`.trim();
+    s -= 1;
+  } while (ctx.measureText(text).width > maxWidth && s > 18);
+  ctx.fillText(text, x, y);
+}
 
-  ctx.font = "bold 64px system-ui, -apple-system, sans-serif";
-  ctx.fillStyle = "#ffffff";
+/** The left and right halves of a homeroom's PD whiteboard (below the banner) */
+function drawPdBoard(ctx: CanvasRenderingContext2D, board: PdBoard): void {
+  const LEFT_W = 890;
   ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(bannerText, 60, 90);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 44px system-ui, -apple-system, sans-serif";
+  ctx.fillText("TODAY'S OBJECTIVES (SWBAT):", 60, 230);
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(60, 255);
+  ctx.lineTo(950, 255);
+  ctx.stroke();
 
-  // Date and Period on right side of banner
-  ctx.font = "bold 38px system-ui, -apple-system, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#facc15";
-  ctx.fillText("OCTOBER 2026 · PERIOD 3", 1980, 90);
+  let y = 305;
+  const section = (label: string, color: string, text: string) => {
+    ctx.fillStyle = color;
+    ctx.font = "bold 34px system-ui, -apple-system, sans-serif";
+    ctx.fillText(label, 60, y);
+    y += 48;
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "36px system-ui, -apple-system, sans-serif";
+    for (const l of wrapLines(ctx, text, LEFT_W)) {
+      ctx.fillText(l, 60, y);
+      y += 46;
+    }
+    y += 22;
+  };
+  section("CONTENT OBJECTIVE", "#1d4ed8", board.content);
+  section("LANGUAGE OBJECTIVE", "#047857", board.language);
 
+  // the formula, as a reminder (bottom left)
+  ctx.fillStyle = "#f0fdf4";
+  ctx.fillRect(60, 770, 890, 130);
+  ctx.strokeStyle = "#16a34a";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(60, 770, 890, 130);
+  ctx.fillStyle = "#166534";
+  fitText(ctx, "A LANGUAGE OBJECTIVE =", 90, 815, 830, 32, "bold");
+  ctx.fillStyle = "#1e293b";
+  fitText(ctx, "DO (function) + USE (demand) + HOW (domain)", 90, 865, 830, 34, "bold");
+
+  // Right: the room's stations as the agenda, then a "try it" box and the homeroom motto (drawn by the caller)
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 44px system-ui, -apple-system, sans-serif";
+  ctx.fillText("AGENDA: TODAY'S STATIONS", 1040, 230);
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(1040, 255);
+  ctx.lineTo(1980, 255);
+  ctx.stroke();
+  ctx.fillStyle = "#1e293b";
+  board.agenda.slice(0, 5).forEach((item, i) => fitText(ctx, `${i + 1}. ${item}`, 1040, 310 + i * 50, 940, 34));
+
+  ctx.fillStyle = "#fef3c7";
+  ctx.fillRect(1040, 560, 940, 160);
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(1040, 560, 940, 160);
+  ctx.fillStyle = "#b45309";
+  ctx.font = "bold 36px system-ui, -apple-system, sans-serif";
+  ctx.fillText("TRY IT IN YOUR CLASS:", 1070, 605);
+  ctx.fillStyle = "#1e293b";
+  ctx.font = "30px system-ui, -apple-system, sans-serif";
+  wrapLines(ctx, board.tryIt, 880)
+    .slice(0, 2)
+    .forEach((l, i) => ctx.fillText(l, 1070, 655 + i * 40));
+}
+
+/** The left and right halves of a non-homeroom whiteboard (the ELD room, music, theater, Learning Center…) */
+function drawSubjectBoard(ctx: CanvasRenderingContext2D, room: ClassroomData): void {
   // Left Section: Objectives & Standard (x: 60..1000)
   ctx.fillStyle = "#0f172a";
   ctx.font = "bold 44px system-ui, -apple-system, sans-serif";
@@ -284,9 +446,9 @@ function makeWhiteboardTexture(room: ClassroomData): THREE.CanvasTexture {
       ctx.fillText(d.text, dx - 55, 765);
     });
   } else if (room.id === "eld") {
-    ctx.fillText("• Welcome! Practice academic language discussion protocols", 60, 310);
+    ctx.fillText("• Welcome! Practice academic discussion protocols", 60, 310);
     ctx.fillText("• Sentence Frames: 'Based on my analysis, I argue that...'", 60, 370);
-    ctx.fillText("• PD Participant Goal: Complete all 16 classroom PD stamps!", 60, 430);
+    ctx.fillText("• PD Goal: Complete all 16 classroom assignments!", 60, 430);
 
     // Multi-lingual welcome banner
     ctx.fillStyle = "#fff7ed";
@@ -381,7 +543,7 @@ function makeWhiteboardTexture(room: ClassroomData): THREE.CanvasTexture {
   ctx.fillText("1. Do Now / Warm-up Reflection (5 min)", 1040, 310);
   ctx.fillText("2. Direct Instruction & Concept Modeling (15 min)", 1040, 370);
   ctx.fillText("3. Collaborative Small-Group Application (20 min)", 1040, 430);
-  ctx.fillText("4. Individual Exit Ticket & Stamp Check (10 min)", 1040, 490);
+  ctx.fillText("4. Individual Exit Ticket & Check-In (10 min)", 1040, 490);
 
   // Homework box
   ctx.fillStyle = "#fef3c7";
@@ -396,6 +558,56 @@ function makeWhiteboardTexture(room: ClassroomData): THREE.CanvasTexture {
   ctx.font = "30px system-ui";
   ctx.fillStyle = "#1e293b";
   ctx.fillText("• Complete Study Guide Section B (Due Tomorrow)", 1070, 665);
+}
+
+/**
+ * Creates high-resolution whiteboard texture unique to each classroom.
+ */
+function makeWhiteboardTexture(room: ClassroomData): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext("2d")!;
+
+  // Smooth whiteboard enamel background with light gradient
+  const grad = ctx.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, "#f8fafc");
+  grad.addColorStop(1, "#f1f5f9");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 2048, 1024);
+
+  // Outer frame edge
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(7, 7, 2034, 1010);
+
+  // Top header banner
+  let headerColor = "#1e293b";
+  let bannerText = room.label.toUpperCase();
+  if (room.homeroom && COLLEGE_COLORS[room.homeroom]) {
+    headerColor = COLLEGE_COLORS[room.homeroom].bannerBg;
+  } else if (SPECIAL_THEMES[room.id]) {
+    headerColor = SPECIAL_THEMES[room.id].bannerBg;
+  }
+
+  ctx.fillStyle = headerColor;
+  ctx.fillRect(20, 20, 2008, 140);
+
+  ctx.font = "bold 64px system-ui, -apple-system, sans-serif";
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(bannerText, 60, 90);
+
+  // Date and Period on right side of banner
+  ctx.font = "bold 38px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#facc15";
+  ctx.fillText("DECEMBER 9, 2026 · ELD PD DAY", 1980, 90);
+
+  const pd = PD_BOARDS[room.id];
+  if (pd) drawPdBoard(ctx, pd);
+  else drawSubjectBoard(ctx, room);
 
   // College / Motto Pride Footer
   let mottoText = "VALOR ACADEMY MIDDLE SCHOOL";

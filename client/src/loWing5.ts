@@ -26,7 +26,7 @@ export const ROOM_02 = room(
     sort({
       title: "The two desks",
       say: "One desk is for CONTENT objectives, the other for LANGUAGE objectives. Put each objective on the right desk.",
-      learnSay: "Hi, I'm the substitute today! Ms. Bautista is out, but she left this room's lesson on the Chromebooks: content vs. language objectives.",
+      learnSay: "Hi, I'm the substitute today! Ms. Bautista is out, but she left this room's lesson on the Chromebooks: you'll sort content and language objectives, tell objectives from activities, and match a language objective to a content objective.",
       learn: `<table><tr><th></th><th>Content objective</th><th>Language objective</th></tr>
 <tr><td><b>Answers</b></td><td><b>WHAT</b> will students learn?</td><td><b>HOW</b> will students use language to learn it or show it?</td></tr>
 <tr><td><b>Comes from</b></td><td>Content standards</td><td>The CA ELD Standards + the language of the task</td></tr>
@@ -89,7 +89,7 @@ export const ROOM_02 = room(
 <li><b>Content objective = WHAT</b> students learn. <b>Language objective = HOW</b> they use language to learn or show it.</li>
 <li>Objectives describe <b>learning</b>, not activities.</li>
 <li>Usually <b>1 content + 1 language</b> objective per lesson.</li>
-<li><b>Check your curriculum and Unit Map first:</b> the language pieces are often already there.</li></ul>
+<li>A strong language objective names what students <b>do</b>, the <b>language</b> they use, and <b>how</b> (speaking, writing…).</li></ul>
 <p class="lo-tip"><b>Try it:</b> write a content objective and a matching language objective for a lesson you teach this month.</p>`,
     }),
   ]
@@ -173,7 +173,7 @@ export const ROOM_03 = room(
 <li>Domains are the <b>HOW</b>: listening, speaking, reading, writing, plus translanguaging.</li>
 <li>They connect to California's <b>modes</b>: collaborative, interpretive, productive.</li>
 <li><b>Scaffold up:</b> listen → speak → read → write. Talk before writing!</li>
-<li>The ELPAC tests the same domains; many LTELs need <b>written</b> language growth.</li></ul>
+<li>Pick the domain(s) that fit the <b>task</b>: all four across the week, not in every objective.</li></ul>
 <p class="lo-tip"><b>Try it:</b> for an upcoming lesson, name the final task, its domain and mode, and one earlier step that scaffolds toward it.</p>`,
     }),
   ]

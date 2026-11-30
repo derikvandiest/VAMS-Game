@@ -42,7 +42,7 @@ export const ROOM_05 = room(
     build({
       title: "Sentence surgery",
       say: "Don't avoid complex sentences: unpack them! Operate on this juicy sentence from the CA ELA/ELD Framework.",
-      learn: `<p>Lily Wong Fillmore found that ELs' language progress <b>stalls</b> without complex text. So <b>unpack</b> one juicy sentence per text instead of simplifying it:</p>
+      learn: `<p>Lily Wong Fillmore argues that MLLs' language progress <b>stalls</b> without complex text. So <b>unpack</b> one juicy sentence per text instead of simplifying it:</p>
 <ol style="margin:6px 0;padding-left:20px"><li>What is it mostly about?</li><li>Find the <b>main clause</b> and the <b>connector</b> (what does it signal?).</li><li>Spot <b>dense noun phrases</b> that pack in a lot of meaning.</li><li><b>Paraphrase</b> it: same meaning, everyday words.</li><li>Reuse the structure in a new sentence.</li></ol>
 <div class="kb-ex"><b>Practice example:</b> “<b>When</b> the drought reduced the plants, <b>the deer population</b> declined.” → connector <i>when</i> = time/cause · noun phrase <i>the deer population</i> · paraphrase: “Fewer plants meant fewer deer.”</div>`,
       prompt: `<span class="kb-task">“Although many countries are addressing pollution, environmental degradation continues to create devastating human health problems each year.”</span>`,
@@ -79,9 +79,9 @@ export const ROOM_05 = room(
       sub: "Language Demands: Words, Sentences & Discourse",
       html: `<ul class="lo-takeaways">
 <li>The <b>language demand</b> is the language students need to <b>USE</b>, at three levels: <b>words, sentences, discourse</b>.</li>
-<li>Teach the essential <b>3–5 words</b> in depth, with cognates and word parts; watch for multiple meanings.</li>
-<li><b>Unpack</b> complex sentences instead of avoiding them (Part II of the CA ELD Standards).</li>
-<li>Frames are <b>flexible starters</b> at different levels, and they fade over time.</li></ul>
+<li><b>Words:</b> general academic words pay off in every subject; watch for multiple meanings and signal words.</li>
+<li><b>Sentences:</b> <b>unpack</b> complex sentences instead of avoiding them. Amplify, don't simplify.</li>
+<li><b>Discourse:</b> each genre has its own logic, like claim → evidence → reasoning.</li></ul>
 <p class="lo-tip">🧰 <b>Language Demand Toolkit</b> complete. Try it: for one task, list the essential words, 2 sentence-level demands and 1 discourse demand.</p>`,
     }),
   ]
@@ -128,7 +128,7 @@ export const ROOM_07 = room(
       slots: [
         { name: "DO", options: ["compare Mesopotamia and Egypt", "understand Mesopotamia and Egypt", "sequence Mesopotamia and Egypt"], ok: [0], hint: "“Alike and different” asks for which function? (And “understand” isn't observable.)" },
         { name: "USE", options: ["using first, next, finally", "using both, whereas and unlike", "using academic language"], ok: [1], hint: "Pick the language that fits comparing, and is specific." },
-        { name: "HOW", options: ["in a gallery walk", "in a Venn diagram and two written sentences", "by learning about Egypt"], ok: [1], hint: "HOW is a domain (writing, speaking…), not an activity." },
+        { name: "HOW", options: ["in a gallery walk", "in two written sentences and a partner discussion", "by learning about Egypt"], ok: [1], hint: "HOW is a domain (writing, speaking…), not an activity." },
       ],
       after: "That's a complete objective: a function that fits the task, specific language for it, and a real domain.",
     }),
@@ -159,8 +159,8 @@ export const ROOM_07 = room(
       html: `<div class="kb-ex" style="font-size:16px;text-align:center">Students will <span class="kb-f do">[DO]</span> + <span class="kb-f use">[USE]</span> + <span class="kb-f how">[HOW]</span></div>
 <ul class="lo-takeaways"><li><b>DO</b> = function · <b>USE</b> = demand · <b>HOW</b> = domain.</li>
 <li>The pieces must <b>fit the task and each other</b>.</li>
-<li>Name the <b>most important</b> language, not every word.</li>
-<li>Start from your <b>curriculum and Unit Map</b>, then add what's missing.</li></ul>
+<li>HOW is the <b>domain</b>, not the activity (“in a gallery walk” is an activity).</li>
+<li>Missing a piece? Check for the DO, the USE and the HOW, and add what's missing.</li></ul>
 <p class="lo-tip">🧮 <b>Formula Card</b> earned. Try it: write a DO + USE + HOW objective for a lesson you'll teach soon.</p>`,
     }),
   ]
@@ -234,7 +234,7 @@ export const ROOM_08 = room(
 <li><b>3 criteria:</b> connects to the task (function) · names the language (demand) · real chances to use it (domain).</li>
 <li>Watch for activities, content only, vague demands, unmeasurable verbs, too many objectives and misalignment.</li>
 <li><b>Check curriculum objectives</b> and add what's missing.</li>
-<li><b>Peer review</b> makes objectives stronger.</li></ul>
+<li>The <b>visitor test:</b> could a visitor tell what students do with language, which words they use, and how?</li></ul>
 <p class="lo-tip">✅ <b>3-Criteria Checklist</b> earned. Try it: revise one of your own objectives so it meets all 3.</p>`,
     }),
   ]

@@ -38,8 +38,8 @@ export const ROOM_09 = room(
       learn: `<p><b>The exemplar reveals the demand.</b> Write a strong grade-level answer, then highlight what it uses:</p>
 <div class="kb-ex"><b>Task (7th science):</b> “What would happen if the rabbits disappeared?”<br><i>“<b>If</b> the rabbits disappeared, the foxes <b>would</b> have less food, <b>so</b> their <b>population</b> would probably <b>decrease</b>. <b>As a result</b>, …”</i></div>
 <table><tr><th>Level</th><th>In the exemplar</th></tr>
-<tr><td><b>Words</b></td><td><i>population, decrease, herbivores</i>; <i>probably</i></td></tr>
-<tr><td><b>Sentences</b></td><td><i>if…would</i>; connectors <i>so, because, as a result</i></td></tr>
+<tr><td><b>Words</b></td><td><i>population, decrease</i>; <i>probably</i></td></tr>
+<tr><td><b>Sentences</b></td><td><i>if…would</i>; connectors <i>so, as a result</i></td></tr>
 <tr><td><b>Organization</b></td><td>change → effect → ripple effect</td></tr></table>`,
       prompt: `<span class="kb-task"><b>Task:</b> “Explain whether 3/4 or 5/8 is greater.” <b>Exemplar:</b> <i>“3/4 is greater than 5/8. First, I changed 3/4 to 6/8 so that both fractions have the same denominator. Since 6/8 is more than 5/8, 3/4 is greater.”</i></span>`,
       options: ["Word", "Sentence structure", "Organization"],
@@ -55,7 +55,7 @@ export const ROOM_09 = room(
       title: "From exemplar to objective",
       say: "Now turn what you highlighted into the language objective.",
       learn: `<p>From the rabbit exemplar, the objective writes itself:</p>
-<div class="kb-ex">Students will <b>explain and predict</b> the effects of a change in a food web <b>using <i>if…would</i> and <i>so, because, as a result</i></b> <b>in a partner discussion and a written paragraph</b>.</div>
+<div class="kb-ex">Students will <b>explain and predict</b> the effects of a change in a food web <b>using <i>if…would</i>, <i>so</i> and <i>as a result</i></b> <b>in a partner discussion and a written paragraph</b>.</div>
 <p><b>Bonus:</b> write the exemplar at <b>three levels</b> to plan your differentiation:</p>
 <table><tr><td><b>Emerging</b></td><td>“If rabbits go away, foxes have less food.”</td></tr>
 <tr><td><b>Expanding</b></td><td>“If the rabbits disappeared, the foxes would have less food, so they would decrease.”</td></tr>
@@ -79,14 +79,14 @@ export const ROOM_09 = room(
 <li><b>Write the exemplar first</b>: it shows you the language students need.</li>
 <li>Plan for your <b>MLL Heart Student</b>, a real student, not an average.</li>
 <li>Exemplars at <b>three levels</b> (E/X/B) set up your differentiation.</li>
-<li>Use <b>curriculum supports</b>: Illustrative Math's “Access for English Learners” notes and the Unit Map.</li></ul>
+<li>Use <b>curriculum supports</b>: Illustrative Mathematics' supports for multilingual learners and the Unit Map.</li></ul>
 <p class="lo-tip"><b>Try it:</b> for an upcoming task, write the exemplar, highlight it, and write the language objective it reveals.</p>`,
     }),
   ]
 );
 
 // ---------------------------------------------------------------------------------------------------------------
-// Room 10: Anchoring Objectives in the CA ELD Standards (Mr. Somoza, 7th LMU), played as four quick-fire games
+// Room 10: Anchoring Objectives in the CA ELD Standards (Mr. Somoza, 7th LMU), played as three quick-fire games
 // ---------------------------------------------------------------------------------------------------------------
 const MODES = `<div class="ls-modes">
 <div class="ls-c"><b>🤝 A. Collaborative</b>talking and writing <i>with</i> others<ol><li>Exchanging ideas</li><li>Writing together</li><li>Supporting opinions &amp; persuading</li><li>Adapting language</li></ol></div>
@@ -130,7 +130,7 @@ ${MODES}
         { t: "Students talk differently to the principal than to a friend", options: ["I.4 Adapting language choices", "I.6 Reading closely", "II.3 Verbs"], a: 0, why: "Adjusting to the audience is Part I.4." },
         { t: "Students link two ideas with <i>as a result</i>", options: ["II.4 Noun phrases", "I.5 Listening actively", "II.2 Cohesion: linking ideas"], a: 2, why: "Connecting words that link ideas across a text are Part II.2." },
         { t: "“the dog” becomes “the scruffy dog with a red collar”", options: ["II.4 Noun phrases", "II.6 Combining clauses", "I.10 Writing"], a: 0, why: "Expanding a noun phrase is Part II.4." },
-        { t: "Two sentences become one with <i>although</i>", options: ["II.7 Condensing ideas", "II.6 Connecting ideas", "I.8 Analyzing language"], a: 1, why: "Combining clauses to connect ideas is Part II.6." },
+        { t: "Two ideas are joined with <i>although</i> to show contrast", options: ["II.7 Condensing ideas", "II.6 Combining clauses", "I.8 Analyzing language"], a: 1, why: "Combining clauses to connect ideas is Part II.6." },
       ],
       after: "When you write an objective, find its <b>Part I</b> standard (what students do) and its <b>Part II</b> standard (the language they use).",
     }),
@@ -157,7 +157,7 @@ ${MODES}
     }),
     badge({
       title: "You're a Standards Champion!",
-      say: "WOW! Three games, and you crushed them! Same rigor, different support: that's what the ELD Standards are all about. Here we go!",
+      say: "WOW! Three games, and you crushed them! Same rigor, different support: that's what the ELD Standards are all about. Go use them!",
       icon: "🏅",
       name: "Standards Champion",
       sub: "Anchoring Objectives in the CA ELD Standards",
@@ -210,7 +210,7 @@ export const ROOM_11 = room(
         { t: "Students will copy the definition of photosynthesis.", a: 1 },
         { t: "Students will explain photosynthesis using a labeled diagram, a word bank and “Plants use ___ to make ___.”", a: 0 },
         { t: "Students will color the parts of a plant.", a: 1 },
-        { t: "Students will sequence the steps of photosynthesis using picture cards and <i>first, then, finally</i>, orally with a partner.", a: 0 },
+        { t: "Students will explain the steps of photosynthesis using picture cards and <i>first, then, as a result</i>, orally with a partner.", a: 0 },
       ],
     }),
     connect({
@@ -229,7 +229,7 @@ export const ROOM_11 = room(
         ["EL with an IEP", "ELD supports + IEP accommodations"],
         ["Recently reclassified", "Light support, 4-year monitoring"],
       ],
-      after: "“EL” isn't one group: match the support to the learner.",
+      after: "MLLs aren't one group: match the support to the learner.",
     }),
     badge({
       title: "You're a Ladder Builder!",
@@ -240,8 +240,8 @@ export const ROOM_11 = room(
       html: `<ul class="lo-takeaways">
 <li><b>One rigorous goal, many supports.</b> Amplify, don't simplify.</li>
 <li>Differentiate with <b>tiered objectives</b> or <b>one objective + tiered supports</b>.</li>
-<li>Different profiles need <b>different</b> supports; LTELs need academic writing.</li>
-<li>Use <b>accommodations</b>, not modifications; <b>fade</b> supports and avoid labels.</li></ul>
+<li><b>Rigor check:</b> keep the content goal, the thinking and the task; change the support.</li>
+<li>Different profiles need <b>different</b> supports; LTELs need academic writing.</li></ul>
 <p class="lo-tip">📏 <b>Proficiency Ladder</b> earned. Try it: differentiate one objective for E, X and B without lowering the content.</p>`,
     }),
   ]
@@ -268,7 +268,7 @@ export const ROOM_12 = room(
         { t: "“5 <b>less than</b> x” means x − 5", a: 0, why: "Word order flips in math." },
         { t: "Passive voice: “The solution <b>was heated</b>.”", a: 1, why: "Lab reports love the passive voice." },
         { t: "<i>state, party, bill</i> mean something new here", a: 2, why: "Everyday words, civic meanings." },
-        { t: "Idioms: “It's raining cats and dogs.”", a: 3, why: "Figurative language is literal-language-proof!" },
+        { t: "Idioms: “It's raining cats and dogs.”", a: 3, why: "Figurative language doesn't mean what the words literally say." },
         { t: "<i>mean, table, product</i> are not what they seem", a: 0, why: "Multiple-meaning words." },
       ],
     }),
@@ -314,7 +314,7 @@ export const ROOM_12 = room(
 <li><b>Every subject has its own language</b>: functions, demands and traps.</li>
 <li>Use the <b>formula</b> (DO + USE + HOW) with your subject's functions and demands.</li>
 <li><b>Anticipate traps:</b> multiple meanings, word order, passive voice, sourcing.</li>
-<li><b>Collaborate across subjects</b> on shared academic language.</li></ul>
+<li><b>Math:</b> plan for multiple-meaning words, and have students explain, not just compute.</li></ul>
 <p class="lo-tip"><b>Try it:</b> write two objectives for your subject, and name one language trap you'll address.</p>`,
     }),
   ]

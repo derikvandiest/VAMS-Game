@@ -136,7 +136,7 @@ export const ROOM_13 = room(
 <li><b>Design with a purpose:</b> access, planning, transfer or identity, and always toward <b>English output</b>.</li>
 <li><b>Small moves work:</b> in a California 8th grade class, students who saw peers explain science in their home language went from <b>10% to 60%</b>.</li>
 <li><b>Optional, never forced:</b> no student translators, and plan groups so no one feels left out.</li>
-<li><b>Biliteracy is a long-term goal:</b> heritage-language courses in high school, and the <b>State Seal of Biliteracy</b> on the diploma.</li></ul>
+<li><b>Biliteracy is a goal:</b> California's EL Roadmap treats students' languages as <b>assets</b>.</li></ul>
 <p class="lo-tip"><b>Your 4-week starter plan:</b> Week 1: a language survey and a welcome sign · Week 2: translated key terms and think time · Week 3: home-language notes, and plan in any language → write in English · Week 4: ask students “Did using your languages help you learn?” and adjust.</p>`,
     }),
   ]
@@ -199,7 +199,7 @@ export const ROOM_14 = room(
 <p>Also: <b>model</b> with a think-aloud, give <b>wait time</b> (5–10 seconds; MLLs may be translating), and <b>collect and display</b> student language on a chart.</p>`,
       options: ["Recast", "Prompt", "Revoice", "Press for details"],
       rounds: [
-        { t: "Student: “The plants more less.” → “Yes, the plants <b>decreased</b>.”", a: 0 },
+        { t: "Student: “The plants decrease yesterday.” → “Right, the plants <b>decreased</b> yesterday.”", a: 0 },
         { t: "“Try that again using <i>as a result</i>.”", a: 1 },
         { t: "“So you're saying the fox wouldn't have food. As a result, what would happen?”", a: 2 },
         { t: "“Can you say more? Why do you think that?”", a: 3 },
@@ -214,8 +214,7 @@ export const ROOM_14 = room(
       html: `<ul class="lo-takeaways">
 <li><b>Model → guide → partners → independent</b>, with talk before writing.</li>
 <li>Choose routines (Math Language Routines, debates, Think-Pair-Share) where the language is <b>essential</b>.</li>
-<li>Match <b>scaffolds to the demand</b>: words, sentences, organization, concepts.</li>
-<li>Use <b>recasts, prompts, revoicing</b> and wait time.</li></ul>
+<li>Use <b>recasts, prompts, revoicing</b> and <b>pressing for details</b>, plus wait time.</li></ul>
 <p class="lo-tip"><b>Try it:</b> plan one objective's activities with modeling, one structured talk task, and a talk → write step.</p>`,
     }),
   ]
@@ -256,10 +255,10 @@ export const ROOM_15 = room(
       prompt: `<span class="kb-task"><b>Q:</b> Why did the colonists protest the Stamp Act? <b>Student:</b> <i>“The tax maked the colonists angry becaus they had no vote in parlament. They said no taxation without representation.”</i></span>`,
       lead: "Scores:",
       slots: [
-        { name: "Content row", options: ["1 · Inaccurate", "2 · Partly accurate", "3 · Accurate"], ok: [2], hint: "Look only at the history. Is the reason correct?" },
+        { name: "Content row", options: ["2 · Partly accurate", "3 · Accurate, mostly complete", "4 · Accurate, complete"], ok: [1, 2], hint: "Look only at the history. Is the reason correct?" },
         { name: "Language row", options: ["Lower the history grade for spelling", "Developing: give language feedback (made, because)"], ok: [1], hint: "Language growth gets feedback, not a penalty." },
       ],
-      after: "Correct history, developing English: a strong content score, plus specific language feedback.",
+      after: "Correct history, developing English: a 3 or 4 on content (spelling doesn't count there), plus specific language feedback.",
     }),
     game({
       title: "Close the loop",
@@ -287,7 +286,7 @@ export const ROOM_15 = room(
       html: `<ul class="lo-takeaways">
 <li><b>Plan the evidence first</b>, matched to the domain.</li>
 <li>Use a <b>two-row rubric</b>: grade the content, coach the language.</li>
-<li>Give feedback that's <b>specific, positive and has a next step</b>.</li>
+<li>Look for content in <b>any</b> form: a drawing, L1 notes, a gesture.</li>
 <li><b>Close the loop</b>: the evidence plans tomorrow's lesson.</li></ul>
 <p class="lo-tip">📝 <b>Two-Row Rubric</b> earned. Try it: create a two-row rubric and an exit ticket for one of your objectives.</p>`,
     }),
@@ -310,7 +309,7 @@ export const ROOM_16 = room(
     order({
       title: "Unit staircase",
       say: "One lesson's objective is a step; a unit's objectives are a staircase. Put this 3-week ecosystems unit in order.",
-      learnSay: "Hi, I'm the substitute today! Mr. Drori is out, but he left the final room's lesson on the Chromebooks: objectives over time, and the Capstone.",
+      learnSay: "Hi, I'm the substitute today! Mr. Drori is out, but he left the final room's lesson on the Chromebooks: objectives over time. You'll build a unit staircase, connect integrated and designated ELD, and finish with a reclassification quick-fire and the Capstone.",
       learn: `<p>Language should <b>build</b> across a unit: from simpler to more complex functions, and from receptive to productive.</p>
 <table><tr><th>Week</th><th>Function</th><th>Demand</th><th>Domains</th></tr>
 <tr><td>1</td><td><b>Describe, classify</b></td><td><i>producer, consumer</i>; <i>is a type of</i></td><td>Listening, speaking</td></tr>
@@ -370,8 +369,8 @@ export const ROOM_16 = room(
 <li><b>Build language across units</b>: describe → explain → argue, oral → written.</li>
 <li><b>Integrated + designated ELD</b> reinforce each other.</li>
 <li>Daily objectives → <b>ELPAC growth</b> → <b>reclassification</b> (Overall Level 4).</li>
-<li><b>Collaborate:</b> content, ELD and SPED teachers co-plan objectives.</li></ul>
-<p class="lo-tip">🏆 <b>Capstone:</b> for one real lesson, plan the content objective, an exemplar, DO + USE + HOW anchored to an ELD standard, E/X/B supports, an “I can” with success criteria, talk → write, and a two-row rubric.</p>`,
+<li><b>Once RFEP, always RFEP</b>, with 4 years of monitoring.</li></ul>
+<p class="lo-tip">🏆 <b>Capstone:</b> for one real lesson, plan the content objective, an exemplar, DO + USE + HOW anchored to an ELD standard, E/X/B supports, an “I can” statement, talk → write, and a two-row rubric.</p>`,
     }),
   ]
 );

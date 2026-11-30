@@ -156,7 +156,7 @@ export const NPC_VAN_DIEST: NpcDef = {
       },
       feedback: {
         paragraphs: [
-          "If you enjoy this presentation, let me know, so we can potentially introduce this to our students!",
+          "If you enjoy this game, let me know, so we can potentially introduce this to our students!",
           "Please take a moment to complete our feedback survey by scanning the QR code below.",
         ],
         qr: { caption: "Scan with your phone to complete the feedback survey (or click it to open it here)", qrImage: SURVEY_QR_IMAGE, link: SURVEY_URL },
@@ -296,7 +296,7 @@ export const NPC_KURISU: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi! I'm Mr. Kurisu, and I teach 8th grade math here in UCLA.",
+          "Hi! I'm Mr. Kurisu, and I teach math here in 8th grade UCLA.",
           "Today I'm sharing how to teach to the objective. Students only learn the language they actually use!",
         ],
         options: [
@@ -306,7 +306,7 @@ export const NPC_KURISU: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["You'll put the gradual release in order, pick talk routines like our Math Language Routines, make the target language essential, and name teacher moves like recasts and prompts."],
+        paragraphs: ["You'll put the four steps of gradual release in order, match talk routines like our Math Language Routines to how they work, and name the teacher moves that build language: recasts, prompts, revoicing and pressing for details."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -450,7 +450,7 @@ export const NPC_BLESSING: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Graphic organizers make the relationships between ideas visible, so MLLs carry a lighter language load. You'll pick organizers by what students do with language, sort signal words, and build the language right into an organizer."],
+        paragraphs: ["Graphic organizers make the relationships between ideas visible, so MLLs carry a lighter language load. You'll turn a dense paragraph into an organizer, match each task to an organizer by what students do with language, and sort signal words by text structure."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -629,7 +629,7 @@ export const NPC_NAVARRO: NpcDef = {
       },
       volleyball: {
         paragraphs: [
-          "Yes! I lead the girls volleyball team. We practice after school, and the team works hard on teamwork, communication and never giving up on a play.",
+          "Yes! I lead the girls' volleyball team. We practice after school, and the team works hard on teamwork, communication and never giving up on a play.",
           "Come cheer us on at our next home game!",
         ],
         options: [
@@ -812,7 +812,7 @@ export const NPC_IPENA: NpcDef = {
       },
       mapTips: {
         paragraphs: [
-          "Find the yellow room on the map, close it, and walk toward it, checking the map again whenever you need to. When you get close, look for the green ! over the door, then press E to go inside.",
+          "Find a green room on the map (that's one with an assignment still to do), close the map, and walk toward it, checking the map again whenever you need to. When you get close, look for the green ! over the door, then press E to go inside.",
           "Inside, talk to the teacher or read the whiteboard to get the assignment. When you finish them all, take your work to Mrs. Carmona, the ELD Director, in the ELD classroom upstairs.",
         ],
         options: [
@@ -1027,7 +1027,7 @@ export const NPC_STAUFFER: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hey, welcome to the lab! I'm Mr. Stauffer, and I teach 6th grade science here in LMU.",
+          "Hey, welcome to the lab! I'm Mr. Stauffer, and I teach science here in 6th grade LMU.",
           "Today I'm facilitating part of our ELD PD: Using Manipulatives to Support MLLs. Hands on the tools, words in their mouths!",
         ],
         options: [
@@ -1037,7 +1037,7 @@ export const NPC_STAUFFER: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Hands-on models give MLLs something to see, touch and talk about. You'll sort real rock samples, build a water molecule from concrete to drawing to formula, turn a cell model into analogy frames, and bust some myths about manipulatives."],
+        paragraphs: ["Hands-on models give MLLs something to see, touch and talk about. You'll look closely at real rock samples and sort them, build a water molecule from concrete to drawing to formula, and turn a cell model into analogy frames."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1170,7 +1170,7 @@ export const NPC_GUERRERO: NpcDef = {
       root: {
         paragraphs: [
           "Good morning! I'm Mr. Guerrero, the Assistant Principal for our upper school, grades 7 and 8.",
-          "How's the PD going? Make sure you stop by every classroom, our teachers have some great things to share.",
+          "How's the PD going? Make sure you stop by every classroom. Our teachers have some great things to share.",
         ],
         options: [
           { label: "What does an Assistant Principal do?", next: "ap" },
@@ -1279,7 +1279,7 @@ export const NPC_NAYFELD: NpcDef = {
       handout: {
         paragraphs: [
           "I do! Here's my quick reference for our 5th grade teachers: the CA ELD Standards at a Glance for grade 5. Every Part I, II and III standard at the Emerging, Expanding and Bridging levels, on just a few pages.",
-          "Keep it handy when you write your language objectives. You can print it or save it as a PDF.",
+          "Keep it handy when you write your language objectives. You can print it or save it as a PDF. Teaching 6th grade? Ask Mr. Guerrero for his grades 6–8 version.",
         ],
         options: [
           { label: "Can I have your handout?", action: "give-eld5-handout" },
@@ -1341,7 +1341,7 @@ export const NPC_SOMOZA: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Welcome, welcome! I'm Mr. Somoza, and I teach 7th grade humanities here in LMU!",
+          "Welcome, welcome! I'm Mr. Somoza, and I teach humanities here in 7th grade LMU!",
           "I am SO excited you're here today! We're anchoring objectives in the CA ELD Standards, and it's a GAME!",
         ],
         options: [
@@ -1352,7 +1352,7 @@ export const NPC_SOMOZA: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Three quick-fire GAMES with points and streaks: Mode Match, Standard Detective, and Level Up! By the end you'll know the CA ELD Standards inside and out."],
+        paragraphs: ["Three quick-fire GAMES with points and streaks! Mode Match: sort tasks into the three modes. Standard Detective: find the Part I or Part II standard behind what students do. Level Up: listen to a student and name the level, Emerging, Expanding or Bridging."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1417,7 +1417,7 @@ export const NPC_WEBER: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi there! I'm Mrs. Weber, and I teach 7th grade English here in USC. Welcome!",
+          "Hi there! I'm Mrs. Weber, and I teach English here in 7th grade USC. Welcome!",
           "Today I'm sharing objectives across the content areas. Every subject has its own language!",
         ],
         options: [
@@ -1427,7 +1427,7 @@ export const NPC_WEBER: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["You'll race to spot the language traps in each subject, build an objective for history, and fix one for math."],
+        paragraphs: ["You'll race to match language traps to their subjects, build an objective for a history task, and pick the revision that fixes a math objective."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1629,7 +1629,7 @@ export const NPC_GILLETT: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi, welcome! I'm Ms. Gillett, and I teach 6th grade English here in USC.",
+          "Hi, welcome! I'm Ms. Gillett, and I teach English here in 6th grade USC.",
           "Today I'm sharing the quality check for language objectives. Come on in!",
         ],
         options: [
@@ -1639,7 +1639,7 @@ export const NPC_GILLETT: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["A strong language objective meets three criteria: it connects to the task, names the language, and gives students real chances to use it. You'll inspect objectives, catch common mistakes, and fix a curriculum goal."],
+        paragraphs: ["A strong language objective meets three criteria: it connects to the task, names the language, and gives students real chances to use it. You'll diagnose objectives as an inspector, match common mistakes to examples, and add what's missing to a curriculum goal."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1693,7 +1693,7 @@ export const NPC_NORORI: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hey, welcome in! I'm Mr. Norori, and I teach 6th grade humanities here in UCLA.",
+          "Hey, welcome in! I'm Mr. Norori, and I teach humanities here in 6th grade UCLA.",
           "Today I'm sharing the formula for language objectives: DO + USE + HOW. It's ready whenever you are!",
         ],
         options: [
@@ -1703,7 +1703,7 @@ export const NPC_NORORI: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Every language objective has three pieces: what students DO, the language they USE, and HOW they use it. You'll build objectives on the formula machine, fix broken ones, and write your own."],
+        paragraphs: ["Every language objective has three pieces: what students DO, the language they USE, and HOW they use it. You'll name each piece, build an objective on the formula machine, and spot which piece is missing from others."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1757,7 +1757,7 @@ export const NPC_RAMIREZ: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Welcome! I'm Mr. Ramirez, and I teach 8th grade history here in LMU.",
+          "Welcome! I'm Mr. Ramirez, and I teach history here in 8th grade LMU.",
           "Today I'm sharing how to assess the objective. If you don't check it, you don't know!",
         ],
         options: [
@@ -1767,7 +1767,7 @@ export const NPC_RAMIREZ: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["You'll plan the evidence before the lesson, score an answer on a two-row rubric, choose feedback that helps, and use the evidence to plan tomorrow."],
+        paragraphs: ["You'll match each objective to the best evidence to collect, score a student answer on a two-row rubric (content and language), and use the evidence to plan tomorrow's lesson."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1820,7 +1820,7 @@ export const NPC_MARTINEZ: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi, welcome! I'm Ms. Martinez, and I teach 7th grade math here in CSUN.",
+          "Hi, welcome! I'm Ms. Martinez, and I teach math here in 7th grade CSUN.",
           "Today I'm sharing how to plan backward with an exemplar response. Come on in!",
         ],
         options: [
@@ -1830,7 +1830,7 @@ export const NPC_MARTINEZ: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Write the great answer first, and it shows you the language students need. You'll meet your MLL Heart Student, highlight an exemplar, and turn it into a language objective."],
+        paragraphs: ["Write the great answer first, and it shows you the language students need. You'll put the four planning steps in order, highlight the words, sentences and organization in an exemplar, and turn it into a language objective."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -1884,7 +1884,7 @@ export const NPC_TRAE: NpcDef = {
       root: {
         paragraphs: [
           "Hello and welcome! I'm Mrs. Trae. I've been here since the very beginning: I'm one of Valor's founding members.",
-          "I teach 5th grade science in USC, I'm the 5th grade level lead, and I'm part of the administration team. Today's lesson is all about language functions. I left it on the whiteboard in my room upstairs!",
+          "I teach science in 5th grade USC, I'm the 5th grade level lead, and I'm part of the administration team. Today's lesson is all about language functions. I left it on the whiteboard in my room upstairs!",
         ],
         options: [
           { label: "What will I learn in this room?", next: "topic" },
@@ -1892,7 +1892,7 @@ export const NPC_TRAE: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["A language function is what students DO with language: explain, compare, predict, argue. You'll find the function hiding in a task, match each function to an organizer, and swap “understand” for something you can actually see and hear."],
+        paragraphs: ["A language function is what students DO with language: explain, compare, predict, argue. You'll sort functions from language demands, match each task to the function it asks for, and pick the verbs you can actually see and hear (so “understand” is out)."],
         options: [
           { label: "I have another question", next: "root" },
         ],
@@ -1942,7 +1942,7 @@ export const NPC_BAKOO: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi there, welcome! I'm Ms. Bakoo, and I teach 7th grade science here in UCLA.",
+          "Hi there, welcome! I'm Ms. Bakoo, and I teach science here in 7th grade UCLA.",
           "Today I'm sharing one objective, every learner. Come on in and explore!",
         ],
         options: [
@@ -1952,7 +1952,7 @@ export const NPC_BAKOO: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Same destination, different roads! You'll match objectives to proficiency levels, run a rigor check, match student profiles to the right supports, and sort accommodations from modifications."],
+        paragraphs: ["Same destination, different roads! You'll match versions of one objective to proficiency levels, run a rigor check on versions for Emerging students, and match student profiles to the supports that help most."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -2005,7 +2005,7 @@ export const NPC_GETIS: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi there, welcome! I'm Ms. Getis, and I teach 5th grade English here in UCLA.",
+          "Hi there, welcome! I'm Ms. Getis, and I teach English here in 5th grade UCLA.",
           "Today I'm sharing the four language domains, plus one. Come on in!",
         ],
         options: [
@@ -2015,7 +2015,7 @@ export const NPC_GETIS: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["You'll sort tasks into listening, speaking, reading and writing, connect them to California's three modes, and plan how to scaffold up from listening to writing. You'll also see how the domains show up on the ELPAC."],
+        paragraphs: ["You'll sort tasks into listening, speaking, reading and writing, connect them to California's three modes, and put a lesson's steps in order to scaffold up from listening to writing."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -2293,7 +2293,7 @@ export const NPC_APARICIO: NpcDef = {
     nodes: {
       root: {
         paragraphs: [
-          "Hi, welcome in! I'm Ms. Aparicio, and I teach 6th grade math here in CSUN.",
+          "Hi, welcome in! I'm Ms. Aparicio, and I teach math here in 6th grade CSUN.",
           "Today I'm sharing language demands, from words to sentences and discourse. Make yourself comfortable!",
         ],
         options: [
@@ -2303,7 +2303,7 @@ export const NPC_APARICIO: NpcDef = {
         ],
       },
       topic: {
-        paragraphs: ["Part 1 is words: you'll sort word types, choose the essential few, and visit the cognate café. Part 2 is sentences and discourse: you'll do surgery on a juicy sentence, climb the connector ladder, and put an argument in order."],
+        paragraphs: ["The language demand is the language students need to USE, at three levels. You'll sort words into four types, unpack a complex sentence, and put the parts of an argument in order."],
         options: [
           { label: "Show me the assignment!", action: "open-assignment" },
           { label: "I have another question", next: "root" },
@@ -2367,7 +2367,7 @@ export const NPC_CARRERA: NpcDef = {
       },
       role: {
         paragraphs: [
-          "I'm an Inclusion / Education Specialist Teacher: I support our students with IEPs, co-teach with the general education teachers, and make sure every lesson is accessible.",
+          "I'm an Inclusive Education Teacher, or IET: I support our students with IEPs, co-teach with the general education teachers, and make sure every lesson is accessible.",
           "Scaffolds that help my students, like visuals, sentence frames and chunked directions, help our English learners too. Good support is good teaching for everyone!",
         ],
         options: [
@@ -2442,7 +2442,7 @@ export const NPC_WILLIAMS: NpcDef = {
       },
       handout: {
         paragraphs: [
-          "It's called \"Both/And.\" About 1 in 6 of our multilingual learners also has an IEP, and they're entitled to BOTH: English language development AND special education services. One never replaces the other.",
+          "It's called \"Both/And.\" Across California, about 1 in 6 multilingual learners also has a disability, and these students are entitled to BOTH: English language development AND special education services. One never replaces the other.",
           "It covers how to tell a language difference from a disability, what an English learner's IEP must include, working with interpreters, ELPAC decisions, and classroom moves that work for these students.",
         ],
         options: [
@@ -2549,7 +2549,7 @@ export const NPC_MARIA: NpcDef = {
         ],
       },
       bye: {
-        paragraphs: ["¡De nada, mijo! Have a nice day. ¡Que te vaya bien!"],
+        paragraphs: ["¡De nada! Have a nice day. ¡Que te vaya bien!"],
         options: [{ label: "¡Adiós, Maria! Bye!" }],
       },
     },
