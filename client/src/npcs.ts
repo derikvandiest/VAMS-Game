@@ -361,32 +361,8 @@ export const NPC_HOGENDORN: NpcDef = {
           "I'm just finishing up our co-planning for next week. Pull up a chair! Ask me anything about math and our multilingual learners.",
         ],
         options: [
-          { label: "What does a math specialist do?", next: "role" },
-          { label: "How do you and Mr. Kurisu co-teach?", next: "coteach" },
           { label: "Why do word problems trip up MLLs?", next: "words" },
           { label: "What's Three Reads?", next: "reads" },
-          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
-        ],
-      },
-      role: {
-        paragraphs: [
-          "I work alongside teachers, not over them: co-planning units, co-teaching, looking at student work together, and coaching on routines that build math reasoning and math language at the same time.",
-          "I also help us look at our data, like which students are stuck on a skill and which ones need more of a challenge, so we can plan small groups and reteaching on purpose.",
-        ],
-        options: [
-          { label: "How do you and Mr. Kurisu co-teach?", next: "coteach" },
-          { label: "I have another question", next: "root" },
-          { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
-        ],
-      },
-      coteach: {
-        paragraphs: [
-          "Every week we plan together. Mr. Kurisu brings the math goals for the unit, and I look at the language students need to reach them: the words, the sentence frames, and the routines.",
-          "In class we switch roles. Sometimes he leads and I pull a small group for a pre-teach. Sometimes I run a Three Reads launch while he listens in and gathers evidence. Our students see two math teachers, not a teacher and a helper.",
-        ],
-        options: [
-          { label: "What's Three Reads?", next: "reads" },
-          { label: "I have another question", next: "root" },
           { label: "Thanks, Mrs. Hogendorn!", next: "bye" },
         ],
       },
