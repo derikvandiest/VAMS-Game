@@ -40,13 +40,28 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? "")
   .split(",")
   .map((s) => s.trim().replace(/\/$/, ""))
   .filter(Boolean);
-const io = new Server(httpServer, ALLOWED_ORIGINS.length ? { cors: { origin: ALLOWED_ORIGINS, methods: ["GET", "POST"] } } : {});
+const io = new Server(httpServer, {
+  // no game message comes close to 16 KB; a bigger one is a bug or an attack, and the connection is dropped
+  maxHttpBufferSize: 16_384,
+  ...(ALLOWED_ORIGINS.length ? { cors: { origin: ALLOWED_ORIGINS, methods: ["GET", "POST"] } } : {}),
+});
 
 /**
  * ACCESS_PASSWORD (set on the host, never in the code): only players who typed it on the game's password screen may
  * connect. Compared like the screen does: no surrounding spaces, capital letters don't matter. Unset = open (local).
  */
 const ACCESS_PASSWORD = (process.env.ACCESS_PASSWORD ?? "").trim().toLowerCase();
+if (IS_PROD && !ACCESS_PASSWORD) {
+  console.error("[server] FATAL: ACCESS_PASSWORD is not set. In production the game must not be open to anyone on the internet — set ACCESS_PASSWORD on the host and restart.");
+  process.exit(1);
+}
+if (IS_PROD && !ALLOWED_ORIGINS.length) {
+  console.warn("[server] WARNING: ALLOWED_ORIGINS is not set — game pages hosted elsewhere (e.g. the Vercel site) cannot connect.");
+}
+
+// Everything (chat, players, the shared world) lives in memory: a crash would wipe the event. Log and keep running.
+process.on("uncaughtException", (err) => console.error("[server] uncaught exception (still running):", err));
+process.on("unhandledRejection", (reason) => console.error("[server] unhandled promise rejection (still running):", reason));
 io.use((socket, next) => {
   if (!ACCESS_PASSWORD) return next();
   const key = String((socket.handshake.auth as { key?: unknown })?.key ?? "").trim().toLowerCase();
@@ -134,12 +149,64 @@ function pruneChat(): void {
   if (expired.length > 0) io.emit("chat:expire", expired);
 }
 setInterval(pruneChat, 30 * 1000);
+/** At most this many messages are kept for reaction lookup (the oldest go first), on top of the hour limit */
+const MAX_MESSAGES = 3000;
+function rememberMessage(msg: ChatMessage): void {
+  allMessages.set(msg.id, msg);
+  while (allMessages.size > MAX_MESSAGES) {
+    const oldest = allMessages.keys().next().value;
+    if (oldest === undefined) break;
+    allMessages.delete(oldest);
+  }
+}
+/** Keep a public message: in the reaction lookup and in the history late joiners get */
+function rememberPublic(msg: ChatMessage): void {
+  rememberMessage(msg);
+  messageHistory.push(msg);
+  if (messageHistory.length > 60) messageHistory.shift();
+}
 let peakPlayers = 0;
 
+const MAX_NAME = 16;
 function sanitizeName(raw: any): string {
   if (typeof raw !== "string") return "";
-  const cleaned = raw.trim().replace(/[^a-zA-Z0-9_\-\s]/g, "").slice(0, 16);
-  return cleaned;
+  return raw.replace(/[^a-zA-Z0-9_\-\s]/g, "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME).trim();
+}
+
+/** Names nobody may use (capital letters don't matter): they would look like official messages */
+const RESERVED_NAMES = new Set(["system", "admin", "server", "moderator"]);
+const isReserved = (name: string): boolean => RESERVED_NAMES.has(name.toLowerCase());
+/** Is this name (capital letters don't matter) used by a connected player other than `exceptId`? */
+function nameTaken(name: string, exceptId: string): boolean {
+  const lower = name.toLowerCase();
+  for (const p of players.values()) if (p.socketId !== exceptId && p.name.toLowerCase() === lower) return true;
+  return false;
+}
+/** No two players share a name: "Ana" taken → "Ana2", "Ana3"… (shortening the name to stay within 16 letters) */
+function uniqueName(base: string, socketId: string): string {
+  if (!nameTaken(base, socketId) && !isReserved(base)) return base;
+  for (let n = 2; ; n++) {
+    const suffix = String(n);
+    const candidate = (base.slice(0, MAX_NAME - suffix.length).trimEnd() || "Player") + suffix;
+    if (!nameTaken(candidate, socketId)) return candidate;
+  }
+}
+
+/** A small token bucket: `rate` actions a second on average, up to `burst` at once */
+class RateLimit {
+  private tokens: number;
+  private last = Date.now();
+  constructor(private readonly rate: number, private readonly burst: number) {
+    this.tokens = burst;
+  }
+  take(): boolean {
+    const now = Date.now();
+    this.tokens = Math.min(this.burst, this.tokens + ((now - this.last) / 1000) * this.rate);
+    this.last = now;
+    if (this.tokens < 1) return false;
+    this.tokens -= 1;
+    return true;
+  }
 }
 
 function sanitizeText(raw: any): string {
@@ -188,11 +255,11 @@ const presence = new Map<string, Presence>();
 /** How many players are in each classroom (zones other than the campus and the MPR); sent whenever it changes */
 let lastOccupancy = "{}";
 function occupancy(): Record<string, number> {
-  const counts: Record<string, number> = {};
+  const counts = new Map<string, number>();
   for (const p of presence.values()) {
-    if (p.zone && p.zone !== "campus" && p.zone !== "mpr") counts[p.zone] = (counts[p.zone] ?? 0) + 1;
+    if (p.zone && p.zone !== "campus" && p.zone !== "mpr") counts.set(p.zone, (counts.get(p.zone) ?? 0) + 1);
   }
-  return counts;
+  return Object.fromEntries(counts);
 }
 function broadcastOccupancy(): void {
   const counts = occupancy();
@@ -241,6 +308,25 @@ function enterZone(socket: import("socket.io").Socket, p: Presence, zone: string
   socket.to(zoneRoom(zone)).emit("presence:update", { ...publicState(socket.id, p), profile: p.profile });
   broadcastOccupancy();
 }
+/**
+ * The name on a player's 3D name tag comes from their presence profile: once they have a (unique) chat name, the
+ * profile always carries that name, so name tags and chat agree. Returns true if the profile's name was changed.
+ */
+function stampProfileName(socketId: string, p: Presence): boolean {
+  const player = players.get(socketId);
+  if (!player) return false;
+  const profile = p.profile as Record<string, string | boolean>;
+  if (profile.name === player.name) return false;
+  profile.name = player.name;
+  return true;
+}
+/** After a chat name change: fix the name in the presence profile and show it to everyone in the player's zone */
+function syncProfileName(socket: import("socket.io").Socket): void {
+  const p = presence.get(socket.id);
+  if (p && stampProfileName(socket.id, p)) {
+    socket.to(zoneRoom(p.zone)).emit("presence:update", { ...publicState(socket.id, p), profile: p.profile });
+  }
+}
 
 
 // --- Shared world: gate, elevator, cars, soccer ball, basketball ------------
@@ -251,6 +337,8 @@ type Vec = Record<string, number>;
 interface CarSync {
   driver: string | null;
   state: Vec | null;
+  /** when the driver last sent the car's position (ms): a car silent for too long is given back */
+  lastSeen?: number;
 }
 interface BallSync {
   owner: string | null;
@@ -288,12 +376,13 @@ function carSync(id: number): CarSync {
   }
   return c;
 }
+function releaseCar(id: number, car: CarSync): void {
+  car.driver = null;
+  io.emit("world:car:driver", { id, driver: null });
+}
 function releaseWorldItems(socketId: string): void {
   for (const [id, car] of world.cars) {
-    if (car.driver === socketId) {
-      car.driver = null;
-      io.emit("world:car:driver", { id, driver: null });
-    }
+    if (car.driver === socketId) releaseCar(id, car);
   }
   for (const key of ["soccer", "basket"] as const) {
     const b = world.balls[key];
@@ -304,18 +393,89 @@ function releaseWorldItems(socketId: string): void {
   }
 }
 
+// A driver whose car has sent no position for 30 s (closed laptop, background tab…) gives the car back
+const CAR_IDLE_MS = 30 * 1000;
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, car] of world.cars) {
+    if (car.driver && now - (car.lastSeen ?? 0) > CAR_IDLE_MS) releaseCar(id, car);
+  }
+}, 10 * 1000);
+
+const RATE_ERROR_TEXT = "You're sending messages too fast. Wait a moment.";
+
 io.on("connection", (socket) => {
   console.log(`[server] player connected (${socket.id})`);
   broadcastStats();
 
-  // 1) Player Registration / Join
-  socket.on("player:join", (data: { name?: string }) => {
-    let clean = sanitizeName(data?.name);
-    if (!clean) clean = generateDefaultName();
+  // Per-player rate limits: too many actions are dropped (chat says so, at most every few seconds)
+  const limits = {
+    chat: new RateLimit(1, 5),
+    react: new RateLimit(5, 10),
+    rename: new RateLimit(0.1, 2),
+    profile: new RateLimit(1, 3),
+    zone: new RateLimit(4, 4),
+    sync: new RateLimit(1, 3),
+  };
+  const worldLimits = new Map<string, RateLimit>();
+  /** gate, elevator, claims and resets: about 2 a second each (bursts of 4) */
+  const worldOk = (event: string): boolean => {
+    let l = worldLimits.get(event);
+    if (!l) worldLimits.set(event, (l = new RateLimit(2, 4)));
+    return l.take();
+  };
+  let lastRateError = 0;
+  const chatTooFast = (): void => {
+    const now = Date.now();
+    if (now - lastRateError < 3000) return;
+    lastRateError = now;
+    socket.emit("chat:error", { text: RATE_ERROR_TEXT });
+  };
+  const assigned = (name: string): void => void socket.emit("player:assigned", { name, socketId: socket.id });
 
-    players.set(socket.id, { socketId: socket.id, name: clean });
-    socket.emit("player:assigned", { name: clean, socketId: socket.id });
+  /** Give a registered player a new name (made unique), with a notice in the chat if it really changed */
+  const changeName = (player: Player, requested: string): void => {
+    const name = uniqueName(requested, socket.id);
+    if (name === player.name) {
+      assigned(name); // the client may have shown the name it asked for: confirm the real one
+      return;
+    }
+    const oldName = player.name;
+    player.name = name;
+    assigned(name);
     broadcastOnlineUsers();
+    syncProfileName(socket);
+    const sysMsg: ChatMessage = {
+      id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      senderId: "system",
+      senderName: "System",
+      text: `${oldName} is now known as @${name}`,
+      timestamp: Date.now(),
+      isPrivate: false,
+      isSystem: true,
+      reactions: { likes: [], hearts: [] },
+    };
+    rememberPublic(sysMsg);
+    io.emit("chat:message", sysMsg);
+  };
+
+  // 1) Player Registration / Join (once per connection; a second join is a rename)
+  socket.on("player:join", (data: { name?: string }) => {
+    const existing = players.get(socket.id);
+    if (existing) {
+      if (!limits.rename.take()) return assigned(existing.name);
+      const clean = sanitizeName(data?.name);
+      if (!clean || isReserved(clean)) return assigned(existing.name);
+      return changeName(existing, clean);
+    }
+    let clean = sanitizeName(data?.name);
+    if (!clean || isReserved(clean)) clean = generateDefaultName();
+    const name = uniqueName(clean, socket.id);
+
+    players.set(socket.id, { socketId: socket.id, name });
+    assigned(name);
+    broadcastOnlineUsers();
+    syncProfileName(socket); // presence may have arrived first: its name tag now shows the unique name
 
     // Send recent public messages history to the joining player (the last hour)
     pruneChat();
@@ -325,29 +485,18 @@ io.on("connection", (socket) => {
   // 2) Player Rename
   socket.on("player:rename", (data: { name?: string }) => {
     const player = players.get(socket.id);
+    if (!player) return;
     const clean = sanitizeName(data?.name);
-    if (!player || !clean || clean === player.name) return;
-
-    const oldName = player.name;
-    player.name = clean;
-    socket.emit("player:assigned", { name: clean, socketId: socket.id });
-    broadcastOnlineUsers();
-
-    // Broadcast system notification of name change
-    const sysMsg: ChatMessage = {
-      id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      senderId: "system",
-      senderName: "System",
-      text: `${oldName} is now known as @${clean}`,
-      timestamp: Date.now(),
-      isPrivate: false,
-      isSystem: true,
-      reactions: { likes: [], hearts: [] },
-    };
-    allMessages.set(sysMsg.id, sysMsg);
-    messageHistory.push(sysMsg);
-    if (messageHistory.length > 60) messageHistory.shift();
-    io.emit("chat:message", sysMsg);
+    if (!clean || clean === player.name) return assigned(player.name);
+    if (isReserved(clean)) {
+      socket.emit("chat:error", { text: `"${clean}" is reserved. Please choose another name.` });
+      return assigned(player.name);
+    }
+    if (!limits.rename.take()) {
+      socket.emit("chat:error", { text: "You're changing your name too often. Wait a few seconds and try again." });
+      return assigned(player.name);
+    }
+    changeName(player, clean);
   });
 
   // 3) Sending Chat Messages (Public or Private)
@@ -356,6 +505,7 @@ io.on("connection", (socket) => {
     (data: { text: string; isPrivate?: boolean; recipientName?: string }) => {
       const sender = players.get(socket.id);
       if (!sender) return;
+      if (!limits.chat.take()) return chatTooFast();
 
       const rawText = sanitizeText(data?.text);
       if (!rawText) return;
@@ -364,17 +514,41 @@ io.on("connection", (socket) => {
       let recipientName = sanitizeName(data?.recipientName);
       let messageText = rawText;
 
-      // Auto-detect @mention at start of message if not explicitly flagged as private
-      // e.g. "@Alex hey how are you" or "@Player_123: secret note"
-      const mentionMatch = rawText.match(/^@([a-zA-Z0-9_\-]+)[:\s]+([\s\S]*)$/);
-      if (mentionMatch) {
-        isPrivate = true;
-        recipientName = mentionMatch[1];
-        messageText = mentionMatch[2].trim();
-        if (!messageText) return;
+      // "@Name message" (or "@Name: message") is a private message. Names may contain spaces, so the text is
+      // matched against the names of the players online (longest first, capital letters don't matter).
+      if (rawText.startsWith("@")) {
+        const rest = rawText.slice(1);
+        const lowerRest = rest.toLowerCase();
+        const online = Array.from(players.values()).sort((a, b) => b.name.length - a.name.length);
+        const hit = online.find((p) => {
+          const n = p.name.toLowerCase();
+          if (!lowerRest.startsWith(n)) return false;
+          const next = rest.charAt(n.length);
+          return next === "" || next === ":" || /\s/.test(next);
+        });
+        if (hit) {
+          isPrivate = true;
+          recipientName = hit.name;
+          messageText = rest.slice(hit.name.length).replace(/^[:\s]+/, "").trim();
+          if (!messageText) return;
+        } else {
+          // nobody online by that name: say so (instead of sending the private note to everyone)
+          const mentionMatch = rawText.match(/^@([a-zA-Z0-9_\-]+)[:\s]+([\s\S]*)$/);
+          if (mentionMatch) {
+            isPrivate = true;
+            recipientName = mentionMatch[1];
+            messageText = mentionMatch[2].trim();
+            if (!messageText) return;
+          }
+        }
       }
 
-      if (isPrivate && recipientName) {
+      if (isPrivate && !recipientName) {
+        socket.emit("chat:error", { text: "Choose who your private message is for: pick an online player or type @name." });
+        return;
+      }
+
+      if (isPrivate) {
         // Find recipient in online players (case-insensitive)
         const recipient = Array.from(players.values()).find(
           (p) => p.name.toLowerCase() === recipientName.toLowerCase()
@@ -399,7 +573,7 @@ io.on("connection", (socket) => {
           reactions: { likes: [], hearts: [] },
         };
 
-        allMessages.set(msg.id, msg);
+        rememberMessage(msg);
 
         // Deliver only to sender and recipient
         socket.emit("chat:message", msg);
@@ -418,10 +592,7 @@ io.on("connection", (socket) => {
           reactions: { likes: [], hearts: [] },
         };
 
-        allMessages.set(msg.id, msg);
-        messageHistory.push(msg);
-        if (messageHistory.length > 60) messageHistory.shift();
-
+        rememberPublic(msg);
         io.emit("chat:message", msg);
       }
     }
@@ -431,8 +602,11 @@ io.on("connection", (socket) => {
   socket.on(
     "chat:react",
     (data: { messageId: string; reaction: "like" | "heart" }) => {
+      if (!limits.react.take()) return;
       const msg = allMessages.get(data?.messageId);
       if (!msg) return;
+      // a private message's reactions belong to its two people only
+      if (msg.isPrivate && socket.id !== msg.senderId && socket.id !== msg.recipientId) return;
 
       const reactionType = data.reaction;
       if (reactionType !== "like" && reactionType !== "heart") return;
@@ -472,6 +646,15 @@ io.on("connection", (socket) => {
 
   // 5) Presence (see other players in the same zone)
   socket.on("presence:join", (data: { profile?: unknown; zone?: unknown }) => {
+    const existing = presence.get(socket.id);
+    if (existing) {
+      // joined again (e.g. the scene restarted): keep the record, refresh the look, and resend the zone
+      if (!limits.profile.take()) return;
+      existing.profile = cleanProfile(data?.profile);
+      stampProfileName(socket.id, existing);
+      enterZone(socket, existing, cleanZone(data?.zone));
+      return;
+    }
     const p: Presence = {
       zone: "",
       profile: cleanProfile(data?.profile),
@@ -485,6 +668,7 @@ io.on("connection", (socket) => {
       lastTs: 0,
       t: 0,
     };
+    stampProfileName(socket.id, p); // the name tag shows the unique chat name (if the chat joined first)
     presence.set(socket.id, p);
     enterZone(socket, p, cleanZone(data?.zone));
   });
@@ -492,7 +676,9 @@ io.on("connection", (socket) => {
   socket.on("presence:profile", (data: { profile?: unknown }) => {
     const p = presence.get(socket.id);
     if (!p) return;
+    if (!limits.profile.take()) return;
     p.profile = cleanProfile(data?.profile);
+    stampProfileName(socket.id, p);
     socket.to(zoneRoom(p.zone)).emit("presence:update", { ...publicState(socket.id, p), profile: p.profile });
   });
 
@@ -513,10 +699,11 @@ io.on("connection", (socket) => {
       p.hidden = d?.hidden === true;
       p.t = num(d?.t, 0, 1e13); // when they sent it (their clock): others place the update on a smooth timeline
       const zone = cleanZone(d?.zone);
-      if (zone !== p.zone) {
+      // zone changes are limited (each one sends snapshots); extra ones are ignored, the position still goes out
+      if (zone !== p.zone && limits.zone.take()) {
         enterZone(socket, p, zone);
       } else {
-        socket.to(zoneRoom(zone)).emit("presence:update", publicState(socket.id, p));
+        socket.to(zoneRoom(p.zone)).volatile.emit("presence:update", publicState(socket.id, p));
       }
     }
   );
@@ -535,19 +722,24 @@ io.on("connection", (socket) => {
   };
   sendWorldSnapshot();
   // the game scene asks again once it is ready to listen (it starts after the connection is made)
-  socket.on("world:sync", sendWorldSnapshot);
+  socket.on("world:sync", () => {
+    if (limits.sync.take()) sendWorldSnapshot();
+  });
 
   socket.on("world:gate", (open: unknown) => {
+    if (!worldOk("gate")) return void socket.emit("world:gate", world.gate); // dropped: show them the real gate
     world.gate = open === true;
     socket.broadcast.emit("world:gate", world.gate);
   });
 
   socket.on("world:vgate", (open: unknown) => {
+    if (!worldOk("vgate")) return void socket.emit("world:vgate", world.vehicleGate);
     world.vehicleGate = open === true;
     socket.broadcast.emit("world:vgate", world.vehicleGate);
   });
 
   socket.on("world:elevator:request", (d: { dest?: unknown; call?: unknown }) => {
+    if (!worldOk("elevator")) return void socket.emit("world:elevator:denied");
     const dest = d?.dest === 1 ? 1 : 0;
     const now = Date.now();
     if (now < world.elevator.busyUntil || dest === world.elevator.level) {
@@ -565,11 +757,12 @@ io.on("connection", (socket) => {
     const id = carId(d?.id);
     if (id === null) return;
     const car = carSync(id);
-    if (car.driver && car.driver !== socket.id) {
+    if ((car.driver && car.driver !== socket.id) || !worldOk("car:claim")) {
       socket.emit("world:car:denied", { id });
       return;
     }
     car.driver = socket.id;
+    car.lastSeen = Date.now();
     io.emit("world:car:driver", { id, driver: socket.id });
   });
 
@@ -581,6 +774,7 @@ io.on("connection", (socket) => {
     const st = cleanVec(d, CAR_KEYS);
     if (!st) return;
     car.state = st;
+    car.lastSeen = Date.now();
     socket.broadcast.emit("world:car:state", { id, ...st });
   });
 
@@ -594,11 +788,11 @@ io.on("connection", (socket) => {
       car.state = st;
       socket.broadcast.emit("world:car:state", { id, ...st });
     }
-    car.driver = null;
-    io.emit("world:car:driver", { id, driver: null });
+    releaseCar(id, car);
   });
 
   socket.on("world:cars:reset", () => {
+    if (!worldOk("cars:reset")) return;
     for (const [id, car] of world.cars) {
       if (!car.driver) world.cars.set(id, { driver: null, state: null });
     }
@@ -618,6 +812,8 @@ io.on("connection", (socket) => {
   socket.on("world:ball:claim", (d: { ball?: unknown }) => {
     const key = ballKey(d?.ball);
     if (!key) return;
+    // dropped: tell them who really has the ball, so they stop simulating it
+    if (!worldOk("ball:claim")) return void socket.emit("world:ball:owner", { ball: key, owner: world.balls[key].owner });
     world.balls[key].owner = socket.id;
     io.emit("world:ball:owner", { ball: key, owner: socket.id });
   });
@@ -635,15 +831,11 @@ io.on("connection", (socket) => {
 
   // which: "soccer" (the field's reset grate) or anything else = both balls
   socket.on("world:balls:reset", (d?: { which?: unknown }) => {
+    if (!worldOk("balls:reset")) return;
     const which = d?.which === "soccer" ? "soccer" : "all";
     const keys = which === "soccer" ? (["soccer"] as const) : (["soccer", "basket"] as const);
     for (const key of keys) world.balls[key] = { owner: null, state: null };
     socket.broadcast.emit("world:balls:reset", { which });
-  });
-
-  socket.on("world:event", (d: { type?: unknown; text?: unknown }) => {
-    if ((d?.type !== "goal" && d?.type !== "bucket") || typeof d.text !== "string") return;
-    socket.broadcast.emit("world:event", { type: d.type, text: d.text.slice(0, 60) });
   });
 
   socket.on("disconnect", () => {
@@ -667,12 +859,15 @@ httpServer.listen(PORT, HOST, () => {
   if (!IS_PROD) console.log(`[server] Open http://localhost:${PORT} (built game) — or http://localhost:5173 during development.`);
 });
 
-// Hosts stop the server with SIGTERM when deploying a new version: finish open requests, tell players, then exit.
+// Hosts stop the server with SIGTERM when deploying a new version: tell players, give the message a moment to go
+// out, then close (io.close also closes the HTTP server — closing that again would throw).
+let shuttingDown = false;
 function shutdown(signal: string): void {
+  if (shuttingDown) return;
+  shuttingDown = true;
   console.log(`[server] ${signal} received, shutting down…`);
   io.emit("server:shutdown");
-  io.close();
-  httpServer.close(() => process.exit(0));
+  setTimeout(() => io.close(() => process.exit(0)), 500);
   setTimeout(() => process.exit(0), 5000).unref();
 }
 process.on("SIGTERM", () => shutdown("SIGTERM"));
