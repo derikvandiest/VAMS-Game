@@ -8416,7 +8416,7 @@ export function startPlaceholderScene(
    */
   const CHROMEBOOK_ROOMS: Record<string, [string, string]> = {
     "5th-lmu-math": ["Content vs.", "Language"], // Ms. Bautista (Room 2)
-    "8th-csun-english": ["Make It", "Visible"], // Ms. Rae (Room 13)
+    "8th-csun-english": ["Translanguaging", "& Biliteracy"], // Ms. Rae (Room 13)
     "8th-usc-science": ["Objectives", "Over Time"], // Mr. Drori (Room 16)
   };
   const isChromebookRoom = (id: string | undefined): boolean => !!id && id in CHROMEBOOK_ROOMS;

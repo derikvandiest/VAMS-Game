@@ -378,7 +378,7 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
   let sitBones: SitBones | null = null;
   /** Foot position in each shin bone's own space at rest (the foot bones are not children of the shins) */
   const footRest = { L: new THREE.Vector3(), R: new THREE.Vector3() };
-  /** Rest-pose transforms of the bones the code poses by hand, restored every frame before the mixer runs */
+  /** The bones the code poses by hand, with the pose the mixer last gave them (rest at first), restored before each update */
   let restPose: Array<[THREE.Object3D, THREE.Vector3, THREE.Quaternion]> = [];
   let legPivotHeight = 1.0 * modelScale; // standing height of the hip joint in player space
   // Locomotion: the scene reports the real ground speed and the walk/run cycles are driven from it
@@ -1524,15 +1524,19 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
     if (runAction)  runAction.weight  += (targetRun  - runAction.weight)  * lerpSpeed;
     if (waveAction) waveAction.weight += (targetWave - waveAction.weight) * lerpSpeed;
 
-    // Undo last frame's hand-made poses first; bones the clips animate are overwritten by the mixer anyway
+    // Undo the last call's hand-made poses (seat, hands, feet) by putting these bones back where the MIXER last left
+    // them, not at rest: three.js only writes a bone when its animated value differs from the previous update, so a
+    // bone reset to rest and then given the same value again (a walking player synced twice in one frame, or any
+    // repeated pose) would be left at rest for that frame: the flickering hands and feet of other players.
     for (const [o, p, q] of restPose) {
       o.position.copy(p);
       o.quaternion.copy(q);
     }
-    // Never a zero step: three.js's mixer with deltaTime 0 has no time direction and leaves the clip-driven bones
-    // in their default pose. Other players' characters are synced twice in the same instant each frame, so a zero step
-    // made them flicker between their real pose and the default one (the "vibrating" remote players).
     mixer.update(Math.max(1e-5, mixerDt));
+    for (const [o, p, q] of restPose) {
+      p.copy(o.position);
+      q.copy(o.quaternion);
+    }
 
     // Blend into / out of the procedural seated pose
     seatBlend += ((isSeated ? 1 : 0) - seatBlend) * Math.min(1, dt * 8);

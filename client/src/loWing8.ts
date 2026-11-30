@@ -6,94 +6,110 @@ import kurisuPortrait from "./assets/kurisu_portrait.png";
 import ramirezPortrait from "./assets/ramirez_portrait.png";
 import { assignmentKicker } from "./lessonEngine";
 import { SUB_PORTRAIT } from "./substitute";
-import { badge, build, choose, connect, game, multi, order, room, sort, write } from "./loKit";
+import { badge, build, choose, connect, game, order, room } from "./loKit";
 
 
 // ---------------------------------------------------------------------------------------------------------------
-// Room 13: Make It Visible (substitute for Ms. Rae, 8th CSUN, on the Chromebooks)
+// Room 13: Translanguaging & Biliteracy (substitute for Ms. Rae, 8th CSUN, on the Chromebooks)
+// Built from assets/Translanguaging-and-Biliteracy-Room-Blueprint.md (García / CUNY-NYSIEB; Steele et al., RAND 2017;
+// Umansky & Reardon 2014; Cummins; CDE biliteracy guidance).
 // ---------------------------------------------------------------------------------------------------------------
 export const ROOM_13 = room(
   {
     roomId: "8th-csun-english",
-    title: "Make It Visible",
+    title: "Translanguaging & Biliteracy",
     kicker: assignmentKicker(8),
     teacher: "Substitute Teacher",
     portrait: SUB_PORTRAIT,
     device: "chromebook",
   },
   [
+    choose({
+      title: "Flip the sign",
+      say: "Let's start with an old sign some classrooms used to have. What should it say instead?",
+      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: translanguaging and biliteracy.",
+      learn: `<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Translanguaging</b></td><td>Bilingual people use their <b>whole language repertoire</b> to think and learn; teachers use it on purpose as a resource</td></tr>
+<tr><td><b>Additive bilingualism</b></td><td>English is added while the home language is kept</td></tr>
+<tr><td><b>Subtractive bilingualism</b></td><td>English replaces the home language, and many students lose it by their teens</td></tr>
+<tr><td><b>Transfer</b></td><td>Skills learned in one language carry over to the other</td></tr></table>
+<div class="lo-key">The core shift: from “leave your language at the door” to an <b>assets-oriented</b> classroom (CA English Learner Roadmap, Principle 1).</div>`,
+      prompt: `<div class="tl-sign">🚫 ENGLISH ONLY</div>`,
+      options: [
+        "“English only, please. Leave your other languages at the door.”",
+        "“Bring all of your languages. They help you learn.”",
+        "“Use your home language only when you're in trouble.”",
+      ],
+      answer: 1,
+      wrong: "That still treats students' languages as a problem.",
+      right: "<b>Translanguaging</b> means bilingual people use their <b>whole language repertoire</b> to think and learn, and teachers use it <b>on purpose</b> as a resource. Skills learned in one language <b>transfer</b> to the other, so students never start from zero.",
+      need: "Pick the new sign",
+    }),
     game({
-      title: "Success criteria builder",
-      say: "Success criteria show what success looks and sounds like. Is each one about the product, the process, or the language?",
-      learnSay: "Hi, I'm the substitute today! Ms. Rae is out, but she left this room's lesson on the Chromebooks: making objectives visible to students.",
-      learn: `<p>The <b>learning intention</b> says what students will <b>learn</b>. The <b>success criteria</b> say how they'll <b>know</b> they learned it.</p>
-<div class="kb-ex"><b>We are learning to</b> explain how energy moves in a food web. <b>I'm successful when I…</b> ✅ name the producer and two consumers ✅ use <i>because</i> or <i>as a result</i> ✅ speak in complete sentences ✅ write two sentences</div>
-<table><tr><th>Type</th><th>Example</th></tr>
-<tr><td><b>Product</b>: what the final work includes</td><td>“My paragraph has a claim and two pieces of evidence.”</td></tr>
-<tr><td><b>Process</b>: steps to take</td><td>“I read the text twice before writing.”</td></tr>
-<tr><td><b>Language</b>: the target language</td><td>“I used <i>whereas</i> to show a difference.”</td></tr></table>
-<div class="lo-key">In grades 6–8, <b>co-create</b> criteria: show an exemplar, ask “What makes this strong?”, and turn the answers into criteria. (Success criteria: reported effect ≈ 0.88 in Visible Learning syntheses.)</div>`,
-      options: ["Product", "Process", "Language"],
+      title: "Weigh the research",
+      say: "Let's be honest about the evidence. Is each claim backed by strong evidence, or is the research still developing?",
+      learn: `<p><b>Strong evidence: bilingual programs and home-language development</b></p>
+<ul><li>A randomized (lottery) study of dual-language immersion in Portland (RAND): students were about <b>9 months ahead in English reading</b> by middle school.</li>
+<li>Umansky &amp; Reardon (2014): ELs in bilingual programs reclassified more slowly at first, but ended with <b>higher English proficiency and reclassification</b>.</li></ul>
+<p><b>Still developing: specific classroom translanguaging strategies</b></p>
+<ul><li>Studies are mostly small and qualitative. They show better participation and sense of belonging, but effects on overall English proficiency aren't proven yet.</li></ul>
+<div class="lo-key">Developing the home language <b>does not slow down English</b> in the long run; it supports it.</div>`,
+      options: ["Strong evidence", "Still developing"],
       rounds: [
-        { t: "“My paragraph has a claim, 2 pieces of evidence and a conclusion.”", a: 0 },
-        { t: "“I read the text twice and talked with my partner before writing.”", a: 1 },
-        { t: "“I used <i>although</i> to show a contrast.”", a: 2 },
-        { t: "“I named the producer and at least two consumers.”", a: 0 },
-        { t: "“I highlighted my evidence before I started writing.”", a: 1 },
-        { t: "“I used <i>because</i> or <i>as a result</i> to connect cause and effect.”", a: 2 },
+        { t: "Dual-language immersion in Portland: students were about 9 months ahead in English reading by middle school.", a: 0, why: "A randomized (lottery) study by RAND." },
+        { t: "Latino ELs in bilingual programs ended with higher English proficiency and reclassification.", a: 0, why: "Umansky & Reardon, 2014." },
+        { t: "Classroom translanguaging strategies raise overall English proficiency.", a: 1, why: "Promising, but studies are mostly small and qualitative." },
+        { t: "Translanguaging helps students participate and feel their identities are valued.", a: 1, why: "Many classroom studies, few rigorous trials." },
       ],
     }),
-    multi({
-      title: "Classroom makeover",
-      say: "Make it visible and concrete! Tap every idea that makes a language objective visible for MLLs.",
-      learn: `<p>Classrooms make the objective visible with:</p>
-<ul><li><b>“At Table 4, we are…”</b> boards with domain icons and clips marking today's domains</li>
-<li>A <b>domain cube</b> (one domain on each face) rolled to choose a practice mode</li>
-<li>Colored <b>domain keys</b> (<i>Hablar, Escuchar, Escribir, Leer</i>) next to an <b>“I CAN…”</b> chart</li>
-<li><b>Gestures</b> for domains: hand to ear = listening, hand to mouth = speaking</li></ul>
-<table><tr><th>Grade band</th><th>Idea</th></tr>
-<tr><td>5th</td><td>Icon cards, picture-supported “I can” charts</td></tr>
-<tr><td>6th–7th</td><td>Bolded target language, a criteria checklist on desks</td></tr>
-<tr><td>8th</td><td>Student-written “I can”s, goal trackers tied to ELPAC domains</td></tr></table>`,
-      prompt: "Which of these make the objective visible and concrete?",
-      items: [
-        { t: "Domain icons on the board", ok: true },
-        { t: "A bilingual objective poster", ok: true },
-        { t: "Reading it once in the morning, then never again", ok: false, why: "Revisit it: start, middle and end." },
-        { t: "A domain cube students roll", ok: true },
-        { t: "Only the standard's code, like “ELD.PI.8.11”", ok: false, why: "Students need words they understand." },
-        { t: "Gestures for each domain", ok: true },
+    game({
+      title: "The balance beam",
+      say: "Translanguaging doesn't mean less English. For each moment, does the home language help, or is it time to push for English output?",
+      learn: `<p>Use the home language with a <b>purpose</b>, and move toward English output:</p>
+<table><tr><th>The home language helps to…</th><th>Make sure students also…</th></tr>
+<tr><td>activate what they know, brainstorm, plan</td><td>speak and write in English every day</td></tr>
+<tr><td>understand a hard concept, clarify confusion</td><td>practice English forms in designated ELD</td></tr>
+<tr><td>build identity and belonging</td><td>present and publish in English, and get ready for English tests</td></tr></table>
+<div class="lo-key">Pitfalls: making bilingual students the class translators, having students interpret for their parents, translating everything for them. Ask about students' languages, including Indigenous languages like Mixteco or K'iche'.</div>`,
+      options: ["Home language helps", "Push for English"],
+      rounds: [
+        { t: "Brainstorming ideas before writing an essay", a: 0, why: "Thinking and planning in any language." },
+        { t: "Speaking practice in designated ELD", a: 1, why: "Designated ELD is time for English forms." },
+        { t: "A student is stuck understanding a hard concept", a: 0, why: "Clarify in the home language, then bring it back to English." },
+        { t: "The final presentation to the class", a: 1, why: "Present and publish in English." },
       ],
     }),
     order({
-      title: "Revisit it",
-      say: "An objective works when you come back to it. Put these moves in order through the lesson.",
-      learn: `<table><tr><th>When</th><th>Move</th></tr>
-<tr><td><b>Start</b></td><td>Read the objective together; students paraphrase it to a partner; highlight the target language</td></tr>
-<tr><td><b>Middle</b></td><td>“Which success criterion are we working on now?” Point to the visual</td></tr>
-<tr><td><b>End</b></td><td>Students self-assess (thumbs, a 1–4 rating, a checklist) and do an exit ticket using the target language</td></tr></table>
-<p><b>Self-assessment tools:</b> fist-to-five, checklists, “I used ___ today when I said ___,” and for LTELs, a <b>language goal tracker</b> tied to their ELPAC domains.</p>`,
-      prompt: "Tap the moves in lesson order.",
+      title: "The biliteracy pathway",
+      say: "Biliteracy is a goal, not a problem! Map the path for a 6th grader who speaks Spanish at home. Tap the steps in order.",
+      learn: `<p><b>Biliteracy</b> means reading and writing in two (or more) languages. California recognizes it at several points:</p>
+<ul><li><b>Spanish for Native Speakers:</b> a heritage-language course that builds reading and writing in Spanish (not beginning Spanish 1).</li>
+<li><b>Middle School Biliteracy Recognition:</b> an optional local award at the end of 8th grade. English learners can qualify by reaching ELPAC proficiency or growing one level.</li>
+<li><b>High school language courses</b>, up to AP.</li>
+<li><b>State Seal of Biliteracy:</b> on the high school diploma. California was the first state to offer it (2011).</li></ul>`,
+      prompt: "Tap the steps in order, starting in middle school.",
       items: [
-        { t: "Read it together and paraphrase it", s: "Start" },
-        { t: "“Which criterion are we working on now?”", s: "Middle" },
-        { t: "Self-assess and do the exit ticket", s: "End" },
+        { t: "Spanish for Native Speakers in middle school", s: "Not beginning Spanish 1!" },
+        { t: "Middle School Biliteracy Recognition (end of 8th)", s: "ELs can qualify by reaching ELPAC proficiency or growing one level" },
+        { t: "High school Spanish courses (toward AP)", s: "Keep building literacy in both languages" },
+        { t: "State Seal of Biliteracy on the diploma", s: "California was the first state to offer it (2011)" },
       ],
-      show: [2, 0, 1],
-      cols: 3,
+      show: [2, 0, 3, 1],
+      cols: 4,
+      after: "An English learner can be recognized as <b>on the path to biliteracy</b>. For many middle schoolers, that's a powerful motivator.",
     }),
     badge({
-      title: "You're a Visibility Pro!",
-      say: "Great work! I'll let Ms. Rae know you stopped by. Student-friendly, visual, and revisited: that's how objectives come alive.",
-      icon: "🔦",
-      name: "Visibility Pro",
-      sub: "Make It Visible",
+      title: "You're a Bridge Builder!",
+      say: "Great work! I'll let Ms. Rae know you stopped by. Remember: any teacher can do this, even if you only speak English.",
+      icon: "🌉",
+      name: "Bridge Builder",
+      sub: "Translanguaging & Biliteracy",
       html: `<ul class="lo-takeaways">
-<li>Turn objectives into <b>“I can” / “We are learning to”</b> statements, and keep the target language.</li>
-<li><b>Success criteria</b> (product, process, language) show what success looks and sounds like; co-create them.</li>
-<li>Make it <b>visual and multilingual</b>: icons, cubes, gestures, bilingual posters.</li>
-<li><b>Revisit</b> the objective at the start, middle and end; students self-assess.</li></ul>
-<p class="lo-tip">🗂️ <b>Success Criteria Builder</b> earned. Try it: post a student-friendly objective with 3 success criteria.</p>`,
+<li><b>Before:</b> brainstorm in any language; preview the topic or a short text in the home language.</li>
+<li><b>During:</b> home-language partners, then share in English; multilingual word walls with cognates; bilingual glossaries.</li>
+<li><b>After:</b> plan in any language, write in English; bilingual posters, identity texts, family interviews.</li>
+<li>Home-language use has a <b>purpose</b>, and always moves toward <b>English output</b>.</li></ul>
+<p class="lo-tip"><b>Stance, design, shifts:</b> believe students' languages belong, plan for them on purpose, and make quick moves in the moment (“Say it in Spanish first, then let's find the English together”).</p>`,
     }),
   ]
 );
