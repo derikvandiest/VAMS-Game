@@ -12,7 +12,7 @@
 
 import * as THREE from "three";
 import { GLTFLoader, GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import { transplant, recolor, matchesEntry, partName, buildProcedural, Role, RoleColors, EyeInfo } from "./accessories";
 import {
@@ -33,6 +33,7 @@ import {
   LOOKS,
   getLook,
   sanitizeProfile,
+  loadCharacterProfile,
 } from "./profile";
 
 export interface AvatarRig {
@@ -59,6 +60,11 @@ export interface AvatarRig {
   setHands?: (left: THREE.Vector3 | null, right: THREE.Vector3 | null) => void;
   /** Called at the end of every skeleton update (after the animation): adjust bones by hand here */
   postPose?: (() => void) | null;
+  /**
+   * Remote players only (createAvatarRig({ remote: true })): distance from the local player, every frame. Near ones
+   * cast shadows; far or off-screen ones animate at a lower rate.
+   */
+  setRemoteLod?: (distance: number) => void;
 }
 
 
@@ -77,14 +83,41 @@ const SKIN_MAT_NAMES = new Set(["skin", "skin_darker"]);
 // GLB loading with cache
 // ---------------------------------------------------------------------------
 
-const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath("/draco/");
+// The GLBs are meshopt-compressed (EXT_meshopt_compression, decoded by a small WASM module) with quantized
+// normals / UVs / skin weights / colors. Positions stay float: the add-on code reads them in model units.
 const gltfLoader = new GLTFLoader();
-gltfLoader.setDRACOLoader(dracoLoader);
+gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
 const glbCache = new Map<string, GLTF>();
 const glbPromises = new Map<string, Promise<GLTF>>();
-const activeRigs = new Set<() => void>();
+const activeRigs = new Set<WeakRef<() => void>>();
+
+/**
+ * Turn the quantized (normalized integer) vertex attributes back into plain Float32 ones, as in the original files:
+ * the add-on code clones and edits geometry (cuts, lengthened hair with recomputed normals, swollen boots), which
+ * assumes float attributes. skinIndex stays integer.
+ */
+function dequantize(gltf: GLTF): void {
+  gltf.scene.traverse((o) => {
+    const geo = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+    if (!(o as THREE.Mesh).isMesh || !geo || geo.userData.dequantized) return;
+    geo.userData.dequantized = true;
+    for (const [name, attr] of Object.entries(geo.attributes)) {
+      const a = attr as THREE.BufferAttribute | THREE.InterleavedBufferAttribute;
+      const interleaved = (a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute === true;
+      if (name === "skinIndex") {
+        if (interleaved) geo.setAttribute(name, (a as THREE.InterleavedBufferAttribute).clone());
+        continue;
+      }
+      if (!interleaved && !a.normalized && a.array instanceof Float32Array) continue;
+      const n = a.count;
+      const size = a.itemSize;
+      const out = new Float32Array(n * size);
+      for (let i = 0; i < n; i++) for (let c = 0; c < size; c++) out[i * size + c] = a.getComponent(i, c);
+      geo.setAttribute(name, new THREE.BufferAttribute(out, size));
+    }
+  });
+}
 
 function loadGlbUrl(url: string): Promise<GLTF> {
   if (glbCache.has(url)) return Promise.resolve(glbCache.get(url)!);
@@ -92,7 +125,7 @@ function loadGlbUrl(url: string): Promise<GLTF> {
   const p = new Promise<GLTF>((resolve, reject) => {
     gltfLoader.load(
       url,
-      (gltf) => { glbCache.set(url, gltf); resolve(gltf); },
+      (gltf) => { dequantize(gltf); glbCache.set(url, gltf); resolve(gltf); },
       undefined,
       (err) => { glbPromises.delete(url); reject(err); }
     );
@@ -101,20 +134,42 @@ function loadGlbUrl(url: string): Promise<GLTF> {
   return p;
 }
 
+/**
+ * Every live rig's refresh (rebuild once a GLB it waits for has arrived). Weak: remote players' rigs are dropped
+ * when they leave or change zone, and must not be kept (and rebuilt on every later load) forever.
+ */
+function refreshRigs(): void {
+  for (const ref of activeRigs) {
+    const refresh = ref.deref();
+    if (refresh) refresh();
+    else activeRigs.delete(ref);
+  }
+}
+
+/** URLs a rig is waiting for: one refresh of all rigs when each arrives (not one per request) */
+const awaited = new Set<string>();
+
 function getOrLoadGlb(url: string): GLTF | null {
   if (glbCache.has(url)) return glbCache.get(url)!;
-  void loadGlbUrl(url).then(() => {
-    for (const refresh of activeRigs) refresh();
-  });
+  if (!awaited.has(url)) {
+    awaited.add(url);
+    loadGlbUrl(url).then(
+      () => { awaited.delete(url); refreshRigs(); },
+      () => { awaited.delete(url); } // tried again the next time a rig asks for it
+    );
+  }
   return null;
 }
 
 // ---------------------------------------------------------------------------
-// Core outfit GLBs to preload at startup
+// Which GLBs to load when. Nothing is fetched up front for everyone: the local player's own look (and the
+// donors of its add-ons) first, while the password / start screens are up; the models the scene's NPCs and
+// other players need are fetched when their rigs ask for them; the rest of the catalog only in the background
+// once the game world is running (or right away when the character studio opens: preloadAvatarAssets).
 // ---------------------------------------------------------------------------
 
 const donorUrl = (m: string): string => `/models/quaternius/${m}.glb`;
-const CORE_QUATERNIUS_URLS: string[] = [
+const ALL_AVATAR_URLS: string[] = [
   ...new Set([
     ...LOOKS.map((l) => resolveLookUrl(l.id)),
     ...HAIR_STYLES.filter((h) => h.donor).map((h) => donorUrl(h.donor!)),
@@ -124,23 +179,72 @@ const CORE_QUATERNIUS_URLS: string[] = [
   ]),
 ];
 
+/** The GLBs one profile needs (mirrors applyAddons): its look plus borrowed hair, beard, hat, shoes and leg fill. */
+export function avatarUrlsFor(profile: CharacterProfile): string[] {
+  const p = sanitizeProfile(profile);
+  const g = p.gender;
+  const urls = [resolveLookUrl(p.look)];
+  const hair = getHairStyle(p.hairStyle);
+  if (hair.donor && !p.noHair) urls.push(donorUrl(hair.donor));
+  const fh = getFacialHair(p.facialHair);
+  if (fh.donor) urls.push(donorUrl(fh.donor));
+  const hat = getHat(p.hat);
+  if (hat.id !== "none" && hat.donors?.[g]) urls.push(donorUrl(hat.donors[g]!));
+  const shoe = getShoes(p.shoes);
+  if (shoe.donors?.[g]) urls.push(donorUrl(shoe.donors[g]!));
+  if (getLook(p.look).fillLegs) urls.push(donorUrl("Female/Formal"));
+  return [...new Set(urls)];
+}
+
 let coreAssetsReady = false;
 let preloadAllPromise: Promise<void> | null = null;
 
+/** Load the whole catalog (the character studio's thumbnails need every look and donor). */
 export function preloadAvatarAssets(): Promise<void> {
   if (preloadAllPromise) return preloadAllPromise;
 
   preloadAllPromise = Promise.all(
-    CORE_QUATERNIUS_URLS.map((u) => loadGlbUrl(u).catch(() => null))
+    ALL_AVATAR_URLS.map((u) => loadGlbUrl(u).catch(() => null))
   ).then(() => {
     coreAssetsReady = true;
-    for (const refresh of activeRigs) refresh();
+    refreshRigs();
   });
 
   return preloadAllPromise;
 }
 
-void preloadAvatarAssets();
+const whenIdle = (fn: () => void, timeout: number): void => {
+  if (typeof window === "undefined") return;
+  if ("requestIdleCallback" in window) window.requestIdleCallback(fn, { timeout });
+  else setTimeout(fn, 200);
+};
+
+// The local player's own look first: fetched while the password / start screens are up, after the page's own
+// scripts and styles (idle time), so their character is there when the game starts.
+whenIdle(() => {
+  for (const u of avatarUrlsFor(loadCharacterProfile())) void loadGlbUrl(u).catch(() => null);
+}, 1500);
+
+let backgroundStarted = false;
+/**
+ * The rest of the catalog, one file at a time so it never competes much with what the scene needs right now:
+ * started a few seconds after the game world's first frame (the first in-world rig), so a player who changes
+ * their look or meets someone in a rare outfit rarely waits for a download.
+ */
+function startBackgroundPreload(): void {
+  if (backgroundStarted || typeof window === "undefined") return;
+  backgroundStarted = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    setTimeout(async () => {
+      for (const u of ALL_AVATAR_URLS) {
+        if (glbCache.has(u)) continue;
+        await new Promise<void>((r) => whenIdle(r, 2000));
+        await loadGlbUrl(u).catch(() => null);
+      }
+      coreAssetsReady = true;
+    }, 4000);
+  }));
+}
 
 export function areAvatarAssetsReady(): boolean {
   return coreAssetsReady;
@@ -286,8 +390,25 @@ const QUAT_Y_OFFSET = 0.0;
 
 /** Time-step accumulator driving the AnimationMixer */
 
-export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}): AvatarRig {
+/**
+ * Other players' characters (createAvatarRig({ remote: true })). With 40-60 players in one room, drawing every one of
+ * them every frame, into the shadow map too, and running their skeletons every frame costs hundreds of draw calls and
+ * much of the frame. For them only (the local player and NPCs are unchanged):
+ *  - frustum culling stays on, with a generous bounding sphere (the animated limbs never pop at the screen's edge);
+ *  - only those within REMOTE_SHADOW_NEAR of the local player cast shadows;
+ *  - those farther than REMOTE_ANIM_FAR, or not drawn lately (off-screen), update their skeleton about every 4th frame.
+ */
+const REMOTE_SHADOW_NEAR = 12;
+const REMOTE_ANIM_FAR = 35;
+const REMOTE_SLOW_MS = 62; // skeleton update interval for far / off-screen remote players (~every 4th frame at 60 fps)
+const REMOTE_OFFSCREEN_MS = 250; // not drawn for this long = off-screen
+/** Bounding sphere around the whole character in model units (the models are about 1.86 tall, arms out ~1.8 wide) */
+const REMOTE_SPHERE_CENTER = new THREE.Vector3(0, 0.95, 0);
+const REMOTE_SPHERE_RADIUS = 1.6;
+
+export function createAvatarRig(opts: { nameTag?: boolean; scale?: number; remote?: boolean } = {}): AvatarRig {
   const modelScale = opts.scale ?? QUAT_SCALE;
+  const remote = !!opts.remote;
   const player = new THREE.Group();
 
   const scaleContainer = new THREE.Group();
@@ -394,6 +515,13 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
   let lastBob = 0; // torsoGroup bob already applied to bodyGroup
   let lastSyncMs = 0; // per rig: each rig has its own clock
   let seatBlend = 0; // 0 = standing animation, 1 = fully in the seated pose
+  // Remote players' level of detail (see REMOTE_SHADOW_NEAR)
+  let lodShadow = false; // cast shadows (near the local player)
+  let lodFar = false; // far away: slow skeleton updates
+  let lastDrawnMs = 0; // when one of the character's meshes was last drawn by a camera (not the shadow pass)
+  const markDrawn = (): void => {
+    lastDrawnMs = performance.now();
+  };
 
   // Auto-advancing sync trigger mesh (zero-area triangle, invisible)
   const syncTriggerGeo = new THREE.BufferGeometry();
@@ -1221,9 +1349,44 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
     // Always re-apply materials (profile colors may have changed)
     applyMaterials(p);
     recolorAddons(p);
+    applyRemoteLod();
   }
 
-  activeRigs.add(rebuildAvatarMeshes);
+  /**
+   * Remote players: culling on (with a sphere around the whole character in each skinned mesh's own space, so it
+   * covers every pose), shadows by distance, and a note of when they were last drawn (= on screen).
+   */
+  function applyRemoteLod(): void {
+    if (!remote || !armatureScene) return;
+    player.updateMatrixWorld(true);
+    const toMesh = new THREE.Matrix4();
+    modelRoot.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || m === syncTriggerMesh) return;
+      m.castShadow = lodShadow;
+      m.onBeforeRender = markDrawn;
+      const sm = m as THREE.SkinnedMesh;
+      if (sm.isSkinnedMesh) {
+        sm.frustumCulled = true;
+        toMesh.copy(sm.matrixWorld).invert().multiply(modelRoot.matrixWorld);
+        sm.boundingSphere = new THREE.Sphere(
+          REMOTE_SPHERE_CENTER.clone().applyMatrix4(toMesh),
+          REMOTE_SPHERE_RADIUS * toMesh.getMaxScaleOnAxis()
+        );
+      }
+    });
+  }
+
+  function setRemoteShadows(on: boolean): void {
+    if (on === lodShadow) return;
+    lodShadow = on;
+    modelRoot.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && o !== syncTriggerMesh) o.castShadow = on;
+    });
+  }
+
+  activeRigs.add(new WeakRef(rebuildAvatarMeshes));
+  if (opts.nameTag) startBackgroundPreload(); // an in-world rig: the game is running
 
   // ---------------------------------------------------------------------------
   // Seated pose. The Quaternius clips have no sitting animation, so while the scene
@@ -1462,6 +1625,9 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
     if (!armatureScene || !mixer) return;
 
     const nowMs = typeof performance !== "undefined" ? performance.now() : 0;
+    // Remote players far away or off-screen: skip this update unless REMOTE_SLOW_MS have passed. Nothing is touched,
+    // so the last pose simply stays; the next update gets the whole elapsed time (dt below), so they keep pace.
+    if (remote && lastSyncMs > 0 && (lodFar || nowMs - lastDrawnMs > REMOTE_OFFSCREEN_MS) && nowMs - lastSyncMs < REMOTE_SLOW_MS) return;
     const dt = lastSyncMs > 0 ? Math.min(0.1, (nowMs - lastSyncMs) * 0.001) : 0.016;
     lastSyncMs = nowMs;
 
@@ -1625,6 +1791,13 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
     seatDrop: (seatY: number) => (seatY + 0.01 + 0.095 * modelScale - legPivotHeight) / scaleContainer.scale.y,
     postPose: null,
   };
+  if (remote) {
+    rigApi.setRemoteLod = (distance: number) => {
+      lodFar = distance > REMOTE_ANIM_FAR;
+      // a little hysteresis, so a player standing right at the limit doesn't flicker their shadow
+      setRemoteShadows(lodShadow ? distance < REMOTE_SHADOW_NEAR + 0.5 : distance < REMOTE_SHADOW_NEAR - 0.5);
+    };
+  }
   return rigApi;
 }
 

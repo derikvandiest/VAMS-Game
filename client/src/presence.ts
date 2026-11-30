@@ -146,7 +146,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
     let r = remotes.get(w.id);
     if (!r) {
       if (!w.profile) return; // appearance not known yet (it arrives with the next update)
-      const rig = createAvatarRig({ nameTag: true, scale: GAME_AVATAR_SCALE });
+      const rig = createAvatarRig({ nameTag: true, scale: GAME_AVATAR_SCALE, remote: true }); // culled, shadows/animation by distance
       rig.apply(sanitizeProfile(w.profile));
       const pos = new THREE.Vector3(w.x, w.y, w.z);
       rig.player.position.copy(pos);
@@ -292,6 +292,8 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
           remotes.delete(r.id);
           continue;
         }
+        // level of detail by distance from us: shadows only nearby, slower skeleton updates far away (see avatar.ts)
+        r.rig.setRemoteLod?.(Math.hypot(r.pos.x - local.x, r.pos.z - local.z));
         // At the wheel of a shared car: sit in the driver's seat of that car (it moves with the car)
         const car = r.driving !== null ? cars?.getCar(r.driving) : null;
         if (car) {
