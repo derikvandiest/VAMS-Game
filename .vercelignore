@@ -7,3 +7,6 @@
 /server
 *.log
 .env
+# never upload secrets: local env files (Vercel CLI tokens, the access hash) and account recovery codes
+.env*
+*recovery-codes*
