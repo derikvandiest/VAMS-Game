@@ -207,6 +207,7 @@ export function startPresence(scene: THREE.Scene, cars?: CarSeats): Presence | n
 
   // testing aid: where the other players are being drawn (read-only)
   (window as any).__remotes = () => [...remotes.values()].map((r) => ({ id: r.id, x: r.pos.x, z: r.pos.z, speed: r.speed, seatY: r.seatY }));
+  (window as any).__remoteRig = (i = 0) => [...remotes.values()][i]?.rig; // testing aid
 
   return {
     update(dt: number, local: LocalPresence): void {

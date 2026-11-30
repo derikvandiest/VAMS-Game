@@ -1529,7 +1529,10 @@ export function createAvatarRig(opts: { nameTag?: boolean; scale?: number } = {}
       o.position.copy(p);
       o.quaternion.copy(q);
     }
-    mixer.update(mixerDt);
+    // Never a zero step: three.js's mixer with deltaTime 0 has no time direction and leaves the clip-driven bones
+    // in their default pose. Other players' characters are synced twice in the same instant each frame, so a zero step
+    // made them flicker between their real pose and the default one (the "vibrating" remote players).
+    mixer.update(Math.max(1e-5, mixerDt));
 
     // Blend into / out of the procedural seated pose
     seatBlend += ((isSeated ? 1 : 0) - seatBlend) * Math.min(1, dt * 8);
