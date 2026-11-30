@@ -1,23 +1,27 @@
 # Render.com blueprint: "New > Blueprint" in the Render dashboard, pick this repository, and it sets everything up.
 # (Any host that runs Node or Docker works too — see DEPLOY.md.)
+#
+# NOTE: the live Render service (named vams-game) was created by hand in the dashboard, not from this file.
+# Its dashboard settings take precedence; this blueprint documents the intended setup and is used for new services.
 services:
   - type: web
     name: eld-pd-game
     runtime: node
     plan: starter # multiplayer needs an always-on instance (the free plan sleeps when idle)
-    buildCommand: npm ci && npm run build
+    # Vercel serves the game pages, so this server only needs its dependencies (tsx, in dependencies, runs the TypeScript)
+    buildCommand: npm ci
     startCommand: npm start
+    autoDeploy: true
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
         value: "22"
-      - key: ADMIN_PASSWORD
-        generateValue: true
       # the Vercel site that hosts the game pages (comma-separated if more than one), so it may connect
       - key: ALLOWED_ORIGINS
         sync: false
-      # the game's access password (players type it on the password screen); set in the dashboard, never in code
+      # the game's access password (players type it on the password screen); set in the dashboard, never in code.
+      # Required: in production the server refuses to start without it.
       - key: ACCESS_PASSWORD
         sync: false
