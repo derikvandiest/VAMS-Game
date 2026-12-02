@@ -13,7 +13,7 @@ import { confirmAction } from "./confirm";
 import { assignmentDialog } from "./assignments";
 import { eldDoorDialog } from "./eldTurnIn";
 import { DOOR_TALK } from "./doorTalk";
-import { FRONT_DESK, NANCY, JOHANNA, FRONT_OFFICE_DOOR } from "./frontOffice";
+import { FRONT_DESK, FRONT_OFFICE_DOOR } from "./frontOffice";
 import { COUNSELORS_OFFICE, CHAVEZ, SOSA, MENDEZ, COUNSELORS_DOOR } from "./counselors";
 import { showGameComplete } from "./ending";
 import { buildCarModel, styleFor } from "./cars";
@@ -7091,17 +7091,13 @@ export function startPlaceholderScene(
     !inMprRoom && !currentClassroom && !drivingCar && !seatedChair && player.position.y < 1.5 &&
     player.position.x < FRONT_OFFICE_DOOR.x + 0.2 &&
     Math.hypot(player.position.x - FRONT_OFFICE_DOOR.x, player.position.z - FRONT_OFFICE_DOOR.z) <= 2.4;
-  /** The front desk: choose Nancy or Johanna; each can hand you over to the other */
-  function openFrontOffice(who: "desk" | "nancy" | "johanna" = "desk"): void {
+  /** The front desk (Nancy and Johanna are out of the game for now: see frontOfficeStaff.ts) */
+  function openFrontOffice(): void {
     if (!questStarted()) {
-      goToMprDialog({ name: "Front Office", title: "Nancy & Johanna" }, false);
+      goToMprDialog({ name: "Front Office", title: "Valor Academy" }, false);
       return;
     }
-    const d = who === "nancy" ? NANCY : who === "johanna" ? JOHANNA : FRONT_DESK;
-    showDialog(d.speaker, d.tree, undefined, (event) => {
-      if (event === "office:nancy") setTimeout(() => openFrontOffice("nancy"), 0);
-      if (event === "office:johanna") setTimeout(() => openFrontOffice("johanna"), 0);
-    });
+    showDialog(FRONT_DESK.speaker, FRONT_DESK.tree);
   }
   /** At the Counselors' Office door (ground floor, inside campus, under the music room) */
   const nearCounselors = (): boolean =>

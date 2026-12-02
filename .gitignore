@@ -26,3 +26,9 @@ assets/npc-photos/*
 
 # Account recovery codes and other personal secrets: never committed
 *recovery-codes*
+
+# Nancy and Johanna (front office): kept on this computer only until they give permission to appear
+client/src/assets/nancy_portrait.png
+client/src/assets/johanna_portrait.png
+assets/npc-faces/nancy.png
+assets/npc-faces/Johanna.png

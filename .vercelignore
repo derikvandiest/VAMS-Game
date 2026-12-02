@@ -10,3 +10,6 @@
 # never upload secrets: local env files (Vercel CLI tokens, the access hash) and account recovery codes
 .env*
 *recovery-codes*
+# Nancy and Johanna's portraits stay on this computer (not in the game until they give permission)
+client/src/assets/nancy_portrait.png
+client/src/assets/johanna_portrait.png
