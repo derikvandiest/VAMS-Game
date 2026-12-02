@@ -1143,7 +1143,7 @@ const GUERRERO_SHIRT = "#eef2f6";
 export const NPC_GUERRERO: NpcDef = {
   id: "npc-guerrero",
   room: "campus",
-  x: 23.4, // between the ledges in front of the 8th grade rooms, at the edge of the field (z = 10.5)
+  x: 18, // in front of 8th grade UCLA (door x = 18), on the same line as Mr. Perry and Mrs. Trae, at the edge of the field
   z: 8.7,
   rotY: 0.08, // looking out at the field
   profile: {

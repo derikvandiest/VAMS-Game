@@ -6,8 +6,8 @@ const WINGS: Record<5 | 6 | 7 | 8, string> = {
   7: "🎯 7th Grade Wing · Applying ⭐⭐⭐",
   8: "🏆 8th Grade Wing · Mastery ⭐⭐⭐⭐",
 };
-/** Every assignment's header line: its grade wing, facilitated by Mr. Van Diest (the same format in all 16 rooms) */
-export const assignmentKicker = (grade: 5 | 6 | 7 | 8): string => `${WINGS[grade]} · facilitated by Mr. Van Diest`;
+/** Every assignment's header line: its grade wing (the same format in all 16 rooms) */
+export const assignmentKicker = (grade: 5 | 6 | 7 | 8): string => WINGS[grade];
 /**
  * The interactive classroom lessons (a few quick stations a teacher walks the player through, then the assignment is
  * complete). Each lesson is a LessonDef (the 16 Learning Objectives rooms: loWing5.ts … loWing8.ts, built with
