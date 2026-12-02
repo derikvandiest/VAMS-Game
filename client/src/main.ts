@@ -218,6 +218,14 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
+// No browser right-click menu anywhere in the game (it popped up by accident over dialogs and lessons while
+// clicking and pressing E). Text boxes (chat, lesson writing) keep it, so copy and paste still work there.
+window.addEventListener("contextmenu", (e) => {
+  const t = e.target as HTMLElement | null;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+});
+
 // Automatic save on browser tab close or refresh
 window.addEventListener("beforeunload", () => {
   if (activeScene) {
