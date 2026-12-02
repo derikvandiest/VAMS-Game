@@ -43,7 +43,7 @@ export function showWelcomePopup(onClose?: () => void): void {
   overlay.innerHTML = `
     <div class="modal-card welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div class="welcome-badge">VAMS</div>
-      <h3 id="welcome-title" class="modal-title welcome-title">Welcome to the first ELD PD at VAMS!</h3>
+      <h3 id="welcome-title" class="modal-title welcome-title">Welcome to our first ELD PD of the school year!</h3>
       <p class="welcome-intro">Thanks for joining us. Here is how the day works:</p>
       <ol class="welcome-steps">
         ${STEPS.map(
